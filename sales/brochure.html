@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>StoneFlow — sales brochure</title>
+<!-- Source for StoneFlow-brochure.pdf. Regenerate with: npm run brochure -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+@page{size:A4;margin:0}
+:root{--ink:#15191a;--paper:#f6f4f0;--orange:#ff7c44;--rust:#b54e22;--line:#d9dad2;--muted:#555c58;--teal:#1f7a77;--sage:#e9ebe4;--dark:#20292a;--heading:'Space Grotesk',sans-serif;--body:'DM Sans',sans-serif}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font:10pt/1.5 var(--body);color:var(--ink);background:#888;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;background:var(--paper);position:relative;overflow:hidden;padding:18mm 17mm 16mm;margin:0 auto 10mm;page-break-after:always;break-after:page;display:flex;flex-direction:column}
+@media print{body{background:none}.page{margin:0}}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--heading);font-weight:500;letter-spacing:-.03em}
+h1{font-size:42pt;line-height:1.02;letter-spacing:-.05em}h2{font-size:24pt;line-height:1.1;margin-bottom:5mm}h3{font-size:12pt;line-height:1.25;margin-bottom:1.5mm}
+em{font-style:normal;color:var(--rust)}
+.eyebrow{font:700 7.5pt var(--body);letter-spacing:.16em;color:#3d4441;margin-bottom:4mm}
+.lead{font-size:11.5pt;line-height:1.55;color:var(--muted)}
+p{color:var(--muted)}
+.brand{display:flex;align-items:center;gap:3mm}.brand img{width:15mm;height:auto}
+.brand b{font:700 17pt var(--heading);letter-spacing:-.04em;display:block;line-height:1}.brand small{font:600 6pt var(--body);letter-spacing:.25em;display:block;margin-top:1mm}
+.foot{position:absolute;left:17mm;right:17mm;bottom:8mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#7b817c;border-top:1px solid var(--line);padding-top:2.5mm}
+.shot{background:var(--dark);border-radius:3mm;padding:2.2mm}.shot img{width:100%;display:block;border-radius:1.5mm;background:#eef1ed}
+.shot figcaption{color:#d8ded8;font-size:7pt;text-align:center;padding-top:1.6mm}
+figure{margin:0}
+.ticks{list-style:none;margin:0;padding:0}.ticks li{position:relative;padding:0 0 1.6mm 5mm;font-size:9.2pt;line-height:1.45}
+.ticks li:before{content:'✓';position:absolute;left:0;color:var(--teal);font-weight:700}
+.tag{display:inline-block;margin-left:2mm;padding:.4mm 2.2mm;border-radius:3mm;background:#efe3d6;color:#7a3f17;font:600 7pt var(--body);letter-spacing:0;vertical-align:middle}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
+.card{background:#fff;border:1px solid var(--line);border-radius:2.5mm;padding:5mm}
+.rule{border-top:1.5pt solid var(--ink);padding-top:3mm}
+.band{background:var(--sage);margin:0 -17mm;padding:9mm 17mm}
+.dark{background:var(--ink);color:var(--paper)}.dark p{color:#cdd5cf}
+
+/* Cover */
+.cover{padding-top:16mm}
+.cover .hero{margin-top:22mm}
+.cover h1{font-size:46pt;margin-bottom:7mm}
+.cover .shot{margin-top:12mm}
+.cover .points{display:flex;gap:7mm;margin-top:8mm;font-size:9.5pt;font-weight:600;color:#3d4441}
+.cover .points span:before{content:'✓';color:var(--teal);margin-right:1.6mm}
+.cover .strip{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:var(--paper);padding:7mm 17mm;display:flex;justify-content:space-between;align-items:center}
+.cover .strip span{font-size:7pt;letter-spacing:.16em;color:#c3ccc4}.cover .strip b{font:500 14pt var(--heading)}.cover .strip i{color:var(--orange);font-style:normal;margin:0 3mm}
+
+/* Workflow diagram */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:4mm}
+.flow div{position:relative;padding-right:3mm}
+.flow div:not(:last-child):after{content:'';position:absolute;top:5mm;left:11mm;right:0;height:1.2pt;background:#9aa197}
+.num{position:relative;z-index:1;width:10mm;height:10mm;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 9pt var(--heading);margin-bottom:3mm}
+.flow .opt .num{background:var(--paper);color:var(--ink);border:1.2pt dashed #7f877c}
+.flow h3{font-size:11pt}.flow p{font-size:8.3pt;line-height:1.45}
+.problem .card h3{font-size:11pt}.problem .card p{font-size:8.8pt}
+
+/* Pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.plan{background:#fff;border:1px solid var(--line);border-radius:2.5mm;padding:5mm 4.5mm}
+.plan.featured{border:1.5pt solid var(--ink);background:#f0f1e9}
+.plan .name{font:500 15pt var(--heading);letter-spacing:-.03em;color:var(--ink)}
+.plan .price{font:500 26pt var(--heading);color:var(--ink);letter-spacing:-.05em;margin:2mm 0 0}.plan .price small{font:400 8.5pt var(--body);color:var(--muted);letter-spacing:0}
+.plan .meta{font-size:7.5pt;margin-bottom:3mm}
+.plan .ticks li{font-size:8.3pt;padding-bottom:1.2mm}
+table{width:100%;border-collapse:collapse;font-size:8.5pt}th,td{text-align:left;padding:1.6mm 0;border-bottom:1px solid var(--line)}thead th{font-size:7.5pt;color:var(--muted);font-weight:600}
+.pilot{border-radius:3mm;padding:7mm}
+.pilot ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:4mm}
+.pilot li{counter-increment:p;position:relative;padding-top:10mm}
+.pilot li:before{content:counter(p);position:absolute;top:0;left:0;width:7.5mm;height:7.5mm;border-radius:50%;background:var(--orange);color:var(--ink);display:grid;place-items:center;font:600 9pt var(--heading)}
+.pilot h3{color:var(--paper);font-size:10.5pt}.pilot p{font-size:8.5pt}
+.contact{display:flex;justify-content:space-between;align-items:center;margin-top:5mm;padding-top:4mm;border-top:1px solid #3a4443}
+.cover .shot img{max-height:82mm;object-fit:cover;object-position:top}
+.contact .cta{background:var(--orange);color:var(--ink);font:700 11pt var(--body);padding:4mm 6mm;border-radius:2mm;text-decoration:none}
+.small{font-size:7.5pt;line-height:1.45}
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="page cover">
+  <div class="brand"><img src="../dist/assets/stoneflow-mark-180.png" alt=""><div><b>StoneFlow</b><small>BY PURE KNIGHT</small></div></div>
+  <div class="hero">
+    <p class="eyebrow">FOR UK PRECAST AND CAST-STONE MANUFACTURERS</p>
+    <h1>Quote faster.<br>Run every job<br>to <em>invoice.</em></h1>
+    <p class="lead" style="max-width:150mm">StoneFlow turns enquiries and drawings into priced component schedules your estimator checks against the source. Issue professional quotations customers accept online, then carry the same quantities through orders, production, despatch and invoicing.</p>
+    <div class="points"><span>AI import with reviewed evidence</span><span>Online acceptance with PO</span><span>Factory modules when you need them</span></div>
+  </div>
+  <figure class="shot"><img src="../dist/assets/multi-plot-quotation.webp" alt="StoneFlow multi-plot quotation editor"><figcaption>One quotation across several house types, with quantities and prices rolled up by plot. Example records.</figcaption></figure>
+  <div class="strip"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><b>Wetcast<i>+</i>Semi-dry<i>+</i>GRC</b></div>
+</section>
+
+<!-- 2. Problem and workflow -->
+<section class="page">
+  <p class="eyebrow">THE PROBLEM</p>
+  <h2>Where the time goes today.</h2>
+  <p class="lead" style="max-width:150mm;margin-bottom:6mm">Most cast-stone offices run on drawings, spreadsheets and inboxes. The work is skilled; the re-keying isn’t.</p>
+  <div class="grid3 problem">
+    <div class="card"><h3>Typing schedules from drawings</h3><p>Estimators count sills, heads and copings from PDFs and re-type them into a spreadsheet before a single price is worked out.</p></div>
+    <div class="card"><h3>Chasing quotes by email</h3><p>Revisions, follow-ups and the customer’s PO live in different places, so it is hard to see what was accepted and at what price.</p></div>
+    <div class="card"><h3>Losing track after the order</h3><p>What has been released, cast, passed, loaded, delivered and invoiced sits on whiteboards and in separate files.</p></div>
+  </div>
+  <div class="band" style="margin-top:11mm">
+    <p class="eyebrow">HOW STONEFLOW WORKS</p>
+    <h2>One record from enquiry to invoice.</h2>
+    <p style="max-width:150mm">Each step picks up the quantities from the last, so nothing is typed twice. Start with quoting and orders, and switch on the factory steps when you are ready.</p>
+    <div class="flow">
+      <div><span class="num">01</span><h3>Enquiry</h3><p>Forward the email, drawings or schedule. AI drafts the component schedule with evidence.</p></div>
+      <div><span class="num">02</span><h3>Quote</h3><p>Price from your library and rates. Review, then issue a branded PDF and online quotation.</p></div>
+      <div><span class="num">03</span><h3>Order</h3><p>The customer accepts online with a PO. Check it, convert to an order and release call-offs.</p></div>
+      <div class="opt"><span class="num">04</span><h3>Production</h3><p>Plan against capacity, print works orders and record pieces made and passed by QC.</p><span class="tag" style="margin:1.5mm 0 0">Optional</span></div>
+      <div class="opt"><span class="num">05</span><h3>Delivery</h3><p>Label pieces, pack pallets, load and deliver with signed proof.</p><span class="tag" style="margin:1.5mm 0 0">Optional</span></div>
+      <div><span class="num">06</span><h3>Invoice</h3><p>Invoice what was delivered, chase overdue accounts and take payment online.</p></div>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:9mm">
+    <div class="rule"><h3>Built for how stone is quoted</h3><p>Products with materials, colours and dimensions; rates by volume; mould charges; weight-based sundries; slenderness warnings; metric or imperial. Wetcast, semi-dry and GRC.</p></div>
+    <div class="rule"><h3>Built by people who draw it</h3><p>StoneFlow is made by Pure Knight, who also produce CAD drawings for UK cast-stone and GRC manufacturers.</p></div>
+  </div>
+  <div class="foot"><span>StoneFlow by Pure Knight</span><span>2</span></div>
+</section>
+
+<!-- 3. Estimating and quotations -->
+<section class="page">
+  <p class="eyebrow">ESTIMATING AND AI IMPORT</p>
+  <h2>A first draft in minutes, checked against the source.</h2>
+  <div class="grid2" style="grid-template-columns:1.1fr .9fr;align-items:start">
+    <div>
+      <p class="lead" style="font-size:10.5pt;margin-bottom:4mm">Forward the enquiry to your workspace. StoneFlow reads the email and its attachments and drafts the schedule. Your estimator stays in control of every line that reaches the customer.</p>
+      <ul class="ticks">
+        <li>Reads emails, PDFs including scans, drawings, photos, Word and Excel</li>
+        <li>A second, independent AI check highlights the values to check first</li>
+        <li>Each line keeps its source file, page and the text it came from</li>
+        <li>Draft one schedule per house type and combine them by plot</li>
+        <li>Mark openings on the drawing as counted, excluded or a repeat</li>
+        <li>Teach it your abbreviations with a workspace and customer dictionary</li>
+        <li>Customer amendments are compared with the quotation they replied to</li>
+      </ul>
+      <p class="small" style="margin-top:2mm">AI import is on the Professional and Business plans. Every plan can paste from Excel and import CSV schedules.</p>
+    </div>
+    <svg viewBox="0 0 300 250" role="img" aria-label="Schematic: an enquiry email with a drawing becomes a draft schedule with evidence and a check-first flag, which the estimator reviews before issue" style="width:100%">
+      <rect x="0" y="0" width="300" height="250" rx="10" fill="#e9ebe4"/>
+      <rect x="16" y="18" width="104" height="70" rx="6" fill="#fff" stroke="#c9cdc3"/>
+      <text x="26" y="36" font-family="DM Sans" font-size="9" font-weight="700" fill="#15191a">Enquiry email</text>
+      <rect x="26" y="44" width="70" height="4" rx="2" fill="#d6d9d1"/><rect x="26" y="53" width="58" height="4" rx="2" fill="#d6d9d1"/>
+      <rect x="26" y="64" width="28" height="16" rx="2" fill="#f2e1d5"/><text x="30" y="75" font-family="DM Sans" font-size="7" fill="#7a3f17">PDF</text>
+      <rect x="60" y="64" width="28" height="16" rx="2" fill="#dfe9e6"/><text x="64" y="75" font-family="DM Sans" font-size="7" fill="#1f5c59">XLSX</text>
+      <path d="M120 53 H150" stroke="#15191a" stroke-width="1.5" marker-end="url(#a)"/>
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15191a"/></marker></defs>
+      <rect x="154" y="18" width="130" height="150" rx="6" fill="#fff" stroke="#c9cdc3"/>
+      <text x="164" y="36" font-family="DM Sans" font-size="9" font-weight="700" fill="#15191a">Draft schedule</text>
+      <g font-family="DM Sans" font-size="7.5" fill="#15191a">
+        <text x="164" y="56">Stooled cill</text><text x="246" y="56">× 8</text>
+        <text x="164" y="76">Plain head</text><text x="246" y="76">× 4</text>
+        <text x="164" y="96">Coping stop</text><text x="246" y="96">× 2</text>
+        <text x="164" y="116">Keystone</text><text x="246" y="116">× 3</text>
+      </g>
+      <line x1="164" y1="62" x2="274" y2="62" stroke="#ecede8"/><line x1="164" y1="82" x2="274" y2="82" stroke="#ecede8"/><line x1="164" y1="102" x2="274" y2="102" stroke="#ecede8"/>
+      <rect x="160" y="87" width="118" height="14" rx="3" fill="none" stroke="#ff7c44" stroke-width="1.4"/>
+      <circle cx="268" cy="51" r="4" fill="#1f7a77"/><circle cx="268" cy="71" r="4" fill="#1f7a77"/><circle cx="268" cy="111" r="4" fill="#1f7a77"/>
+      <text x="164" y="140" font-family="DM Sans" font-size="7" fill="#7a3f17">Check first: length on drawing p.3</text>
+      <text x="164" y="154" font-family="DM Sans" font-size="7" fill="#555c58">Source: elevations.pdf, page 3</text>
+      <path d="M219 168 V192" stroke="#15191a" stroke-width="1.5" marker-end="url(#a)"/>
+      <rect x="154" y="196" width="130" height="38" rx="6" fill="#15191a"/>
+      <text x="166" y="213" font-family="DM Sans" font-size="8.5" font-weight="700" fill="#f6f4f0">Estimator reviews</text>
+      <text x="166" y="226" font-family="DM Sans" font-size="7.5" fill="#cdd5cf">then prices and issues</text>
+      <text x="16" y="120" font-family="DM Sans" font-size="7.5" fill="#555c58"><tspan x="16">Schematic, not a</tspan><tspan x="16" dy="11">screenshot.</tspan></text>
+    </svg>
+  </div>
+  <div class="band" style="margin-top:8mm">
+    <p class="eyebrow">QUOTATIONS AND CUSTOMER ACCEPTANCE</p>
+    <h2 style="margin-bottom:3mm">Quotations customers can say yes to.</h2>
+    <div class="grid2" style="grid-template-columns:.85fr 1.15fr;align-items:start">
+      <ul class="ticks">
+        <li>Branded quotation PDFs with component groups, terms and VAT</li>
+        <li>Review before issue; every issue frozen, revisions compared</li>
+        <li>Private online page: download, ask, request changes or decline</li>
+        <li>Online acceptance with purchase order and terms acknowledgement</li>
+        <li>Follow-up dates and a chase list for issued quotations</li>
+        <li>Sent from your own email domain, estimator as reply-to</li>
+        <li>Multi-plot, sectional and house-type quotations with combined PDF and Excel</li>
+      </ul>
+      <figure class="shot"><img src="../dist/assets/quotation-pdf.webp" alt="Example branded quotation PDF"><figcaption>Branded quotation PDF. Example records.</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span>StoneFlow by Pure Knight</span><span>3</span></div>
+</section>
+
+<!-- 4. Orders to invoice -->
+<section class="page">
+  <p class="eyebrow">ORDERS, FACTORY AND ACCOUNTS</p>
+  <h2>From accepted quote to paid invoice.</h2>
+  <p class="lead" style="max-width:160mm;font-size:10.5pt;margin-bottom:6mm">Track what has been released, made, despatched, delivered and invoiced on the same job. Production and despatch are optional modules, switched on when your team is ready.</p>
+  <div class="grid2" style="gap:6mm 7mm">
+    <div><figure class="shot"><img src="../dist/assets/sales-orders.webp" alt="Sales order register"></figure></div>
+    <div><h3>Orders, PO check and call-offs</h3><ul class="ticks">
+      <li>Convert an accepted quotation to a sales order, with acknowledgement</li>
+      <li>Check the customer’s PO against the issued quotation, deciding each difference</li>
+      <li>Call off by plot, section or quantity, with holds and balance close-out</li>
+      <li>Apply a revised quotation to an open order without losing progress</li>
+    </ul></div>
+    <div><h3>Production, QC and stock <span class="tag">Optional</span></h3><ul class="ticks">
+      <li>Capacity planning by material volume, mould count, curing and closure days</li>
+      <li>Works orders, frozen production packs and drawing-approval gate</li>
+      <li>Record pieces made, or scan them by QR code</li>
+      <li>QC checklists, quarantine, curing release and batch traceability</li>
+      <li>Finished stock by yard location, reserved to orders</li>
+    </ul></div>
+    <div><figure class="shot"><img src="../dist/assets/production.webp" alt="Production queue"></figure></div>
+    <div><figure class="shot"><img src="../dist/assets/invoices.webp" alt="Invoice register"></figure></div>
+    <div><h3>Labels and despatch <span class="tag">Optional</span></h3><ul class="ticks">
+      <li>Per-piece QR labels; scan pieces onto pallets and pallets onto the load</li>
+      <li>Delivery runs with driver, vehicle and stops; signatures and photos</li>
+      <li>Plot readiness, shortages and linked replacements</li>
+    </ul>
+    <h3 style="margin-top:3mm">Invoicing, accounts and payments</h3><ul class="ticks">
+      <li>Invoices from deliveries or an agreed charge schedule; credit notes</li>
+      <li>Terms, credit limits, statements, reminders and retentions</li>
+      <li>Online card and bank payment through your own Stripe account</li>
+      <li>Import files for Xero, Sage 50, QuickBooks Online, FreeAgent and KashFlow</li>
+    </ul></div>
+  </div>
+  <p class="small" style="margin-top:5mm">Screenshots use example companies and records.</p>
+  <div class="foot"><span>StoneFlow by Pure Knight</span><span>4</span></div>
+</section>
+
+<!-- 5. Security, reports and projects -->
+<section class="page">
+  <p class="eyebrow">SECURITY AND DATA PROTECTION</p>
+  <h2>Your prices and customers, protected.</h2>
+  <p class="lead" style="max-width:160mm;font-size:10.5pt;margin-bottom:6mm">Your price book and customer list are the business. StoneFlow is built so only the right people see them.</p>
+  <div class="grid3">
+    <div class="rule"><h3>Sign-in and permissions</h3><p>Two-factor sign-in for every user. Role permissions decide who can see prices, issue quotations, release work or handle accounts, with presets for accounts, production and despatch staff.</p></div>
+    <div class="rule"><h3>Separation and audit</h3><p>Each company’s records are kept apart by the database itself. The activity log records who issued, changed, sent or exported what, and can be filtered and downloaded.</p></div>
+    <div class="rule"><h3>Backups and your data</h3><p>Encrypted nightly backups with an automatic weekly restore check. Administrators can download a full export of the workspace at any time. Your data stays yours.</p></div>
+  </div>
+  <div class="band" style="margin-top:10mm">
+    <div class="grid2">
+      <div><p class="eyebrow">PROJECTS AND CORRESPONDENCE</p><h3 style="font-size:15pt;margin-bottom:3mm">The whole job in one place.</h3><ul class="ticks">
+        <li>Projects with sites, customers, contacts, notes, calls and files</li>
+        <li>Several buyer quotations on one project; competing tenders grouped</li>
+        <li>A project email address files replies and attachments automatically</li>
+        <li>Tasks, milestones, staff alerts, morning digest and calendar feed</li>
+        <li>Project team, commission rates and specified-supplier tracking</li>
+      </ul></div>
+      <div><p class="eyebrow">REPORTS AND CASH FLOW</p><h3 style="font-size:15pt;margin-bottom:3mm">Know what is coming in.</h3><ul class="ticks">
+        <li>Quotation pipeline, counting competing tenders once</li>
+        <li>Sales, production and delivery reports with branded PDFs</li>
+        <li>Aged debt and retention reports</li>
+        <li>13-week or 12-month cash-flow forecast from invoices, retentions and the order book</li>
+        <li>Filtered registers and CSV exports</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:9mm">
+    <div class="card"><h3>At the desk and on the move</h3><p>Quotations are built at the desk, where the schedule has room. From a phone, check a job, re-send a quotation or pull a report.</p></div>
+    <div class="card"><h3>Set up your way</h3><p>Your own products, materials, rates, quotation layout and terms. Metric or imperial, your tax wording, and a verified sending domain so quotations come from you.</p></div>
+  </div>
+  <div class="foot"><span>StoneFlow by Pure Knight</span><span>5</span></div>
+</section>
+
+<!-- 6. Pricing, pilot and contact -->
+<section class="page" style="padding-top:13mm">
+  <p class="eyebrow">PRE-RELEASE PRICING</p>
+  <h2 style="margin-bottom:2mm">Plans and pricing.</h2>
+  <p style="margin-bottom:5mm">Proposed UK pricing per company workspace, excluding VAT. Annual upfront: 12 months for the price of 10. Plans and allowances will be confirmed at launch.</p>
+  <div class="plans">
+    <div class="plan"><div class="name">Starter</div><div class="price">£99<small> / month</small></div><p class="meta">For teams pricing and issuing quotations by hand.</p><ul class="ticks">
+      <li>Product library, rates and mould charges</li><li>Branded quotations, revisions and online acceptance</li><li>Projects, project email and tasks</li><li>Sales orders with acknowledgements</li><li>Two-factor sign-in, roles and activity log</li></ul></div>
+    <div class="plan featured"><div class="name">Professional</div><div class="price">£199<small> / month</small></div><p class="meta">For estimators handling repeat enquiries, drawings and larger sites.</p><ul class="ticks">
+      <li>Everything in Starter</li><li>AI import with second check and source evidence</li><li>House-type drawing take-off</li><li>Multi-plot and house-type quotations</li><li>Customer PO check and staged call-offs</li><li>£19.90 of AI usage a month</li></ul></div>
+    <div class="plan"><div class="name">Business</div><div class="price">£399<small> / month</small></div><p class="meta">For manufacturers running the factory, despatch and accounts.</p><ul class="ticks">
+      <li>Everything in Professional</li><li>Production, QC and stock (optional)</li><li>Labels, pick-and-pack and despatch (optional)</li><li>Invoicing, statements, reminders and retentions</li><li>Online payments and cash-flow forecast</li><li>£39.90 of AI usage a month</li></ul></div>
+  </div>
+  <div class="grid2" style="margin-top:4mm;grid-template-columns:1.2fr .8fr;align-items:start">
+    <p class="small">AI usage included is worth 10% of the monthly fee, measured at our AI cost. Above it, scans and photos use a standard model; from 120%, new enquiries are drafted without AI until the next month unless you have credit. Credit packs are priced at 1.5× our AI cost, never expire and have VAT added at checkout. Monthly allowances: emails 250 / 1,000 / 5,000; file saves 500 / 2,500 / 10,000; storage 2 GB / 10 GB / 50 GB.</p>
+    <table><thead><tr><th>AI credit pack</th><th>AI usage added</th></tr></thead><tbody><tr><td>£10</td><td>£6.67</td></tr><tr><td>£25</td><td>£16.67</td></tr><tr><td>£50</td><td>£33.33</td></tr></tbody></table>
+  </div>
+  <div class="pilot dark" style="margin-top:5mm;padding:6mm 7mm">
+    <p class="eyebrow" style="color:#c3ccc4">FOUNDING CLIENTS</p>
+    <h2 style="font-size:19pt;margin-bottom:2mm">Start with a founding-client pilot.</h2>
+    <p style="font-size:9pt">We are working closely with a small number of UK manufacturers before general launch. Founding clients get hands-on set-up and a direct line to the people building StoneFlow.</p>
+    <ol>
+      <li><h3>Set up from your files</h3><p>We load your materials, products, customers, quotation layout and terms from the files you already have.</p></li>
+      <li><h3>Prove it on your enquiries</h3><p>We run your recent enquiries through StoneFlow with your estimator, from import to online acceptance.</p></li>
+      <li><h3>Add the rest when ready</h3><p>Start with quoting and orders. Switch on production, despatch and invoicing when your team asks.</p></li>
+    </ol>
+    <div class="contact"><p style="color:var(--paper);font-size:10pt"><b>Book a demo or ask about the pilot</b><br><span style="color:#cdd5cf">stoneflow.pureknight.co.uk/contact</span></p>
+    <a class="cta" href="https://stoneflow.pureknight.co.uk/contact/?intent=pilot">Book a demo ↗</a></div>
+  </div>
+  <div class="foot"><span>© 2026 Pure Knight Limited · Pre-release pricing, November 2026</span><span>6</span></div>
+</section>
+
+</body>
+</html>
