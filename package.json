@@ -1,1 +1,1 @@
-{"name":"stoneflow-marketing","private":true,"type":"module","scripts":{"build":"node build.mjs"}}
+{"name":"stoneflow-marketing","private":true,"type":"module","scripts":{"build":"node build.mjs","brochure":"node tools/capture.mjs pdf sales/brochure.html sales/StoneFlow-brochure.pdf"}}
