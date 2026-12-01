@@ -41,7 +41,7 @@ frequency?.addEventListener('change', () => {
     price.replaceChildren(value, document.createTextNode(annual ? ' / year upfront' : ' / month'));
     card.querySelector('[data-billing-note]').textContent = annual
       ? `Save ${pounds.format(amount * 2)} a year · excluding VAT`
-      : 'Per workspace · excluding VAT';
+      : 'Per company workspace · excluding VAT';
   }
 });
 
@@ -53,16 +53,21 @@ if (form) {
   const prepared = document.querySelector('#prepared-message');
   const recipient = 'info@pureknight.co.uk';
   if ([...plan.options].some(option => option.value === params.get('plan'))) plan.value = params.get('plan');
-  if (params.get('intent') === 'question') intent.value = 'question';
+  if ([...intent.options].some(option => option.value === params.get('intent'))) intent.value = params.get('intent');
+  const wording = {
+    demo: ['StoneFlow demo', 'I’d like to book a demo of StoneFlow.'],
+    pilot: ['StoneFlow founding-client pilot', 'I’d like to hear about the StoneFlow founding-client pilot.'],
+    question: ['StoneFlow product enquiry', 'I have a question about StoneFlow.'],
+  };
 
   form.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(form);
-    const subject = intent.value === 'question' ? 'StoneFlow product enquiry' : 'StoneFlow pre-release demo';
+    const [subject, opening] = wording[intent.value] || wording.demo;
     const message = data.get('message').trim();
     const details = [
       'Hello Pure Knight,', '',
-      intent.value === 'question' ? 'I have a question about StoneFlow.' : 'I’d like to arrange a pre-release demo of StoneFlow.', '',
+      opening, '',
       `Name: ${data.get('name').trim()}`,
       `Work email: ${data.get('email').trim()}`,
       `Company: ${data.get('company').trim()}`,
