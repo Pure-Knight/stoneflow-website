@@ -3,6 +3,9 @@ import {mkdir, writeFile} from 'node:fs/promises';
 
 export const origin = 'https://stoneflow.pureknight.co.uk';
 export const app = 'https://stoneflowapp.pureknight.co.uk/';
+export const appHelp = `${app}?page=help`;
+export const supportContact = '/contact/#support';
+export const supportEmail = 'mailto:info@pureknight.co.uk?subject=StoneFlow%20support';
 export const demo = '/contact/?intent=demo';
 export const pilot = '/contact/?intent=pilot';
 export const arrow = '<span aria-hidden="true">↗</span>';
@@ -99,6 +102,9 @@ export const groups = [
     ['Aged debt and retention reports', N, N, Y],
     ['13-week or 12-month cash-flow forecast', N, N, Y],
   ]},
+  {id:'support', title:'Support', rows:[
+    ['In-app help and support requests with Pure Knight', Y, Y, Y],
+  ]},
   {id:'security', title:'Security, backups and permissions', rows:[
     ['Sign-in with a passkey or authenticator, with recovery codes and remembered devices', Y, Y, Y],
     ['Role permissions, with Accounts, Production and Despatch presets', Y, Y, Y],
@@ -112,7 +118,7 @@ const brand = `<a class="brand" href="/" aria-label="StoneFlow home"><img src="/
 export const button = (label, href = demo, classes = '', aria = '') => `<a class="button ${classes}" href="${href}"${aria ? ` aria-label="${aria}"` : ''}>${label} ${arrow}</a>`;
 const nav = (id, label, href, current) => `<a href="${href}"${id === current ? ' aria-current="page"' : ''}>${label}</a>`;
 const header = current => `<a class="skip" href="#main">Skip to content</a><header class="header"><div class="wrap nav">${brand}<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation">${nav('home', 'Product', '/', current)}${nav('pricing', 'Pricing', '/pricing/', current)}<a href="/#pilot">Founding clients</a>${nav('contact', 'Contact', '/contact/', current)}<span class="nav-divider"></span><a href="${app}" class="login">Log in ${arrow}</a>${button('Book a demo', demo, 'small')}</nav></div></header>`;
-const footer = `<footer><div class="wrap footer-top">${brand}<p>Quotation, order, production and invoicing software<br>for cast stone and bespoke natural stone businesses.</p><div><a href="/pricing/">Pricing</a><a href="/#pilot">Founding clients</a><a href="/contact/">Contact</a><a href="${app}">App login ↗</a></div></div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Pure Knight Limited</span><a href="https://pureknight.co.uk/">A Pure Knight product ↗</a><a href="/contact/#privacy">Privacy &amp; enquiries</a></div></footer>`;
+const footer = `<footer><div class="wrap footer-top">${brand}<p>Quotation, order, production and invoicing software<br>for cast stone and bespoke natural stone businesses.</p><div><a href="/pricing/">Pricing</a><a href="/#pilot">Founding clients</a><a href="/contact/">Contact</a><a href="${supportContact}">Support</a><a href="${app}">App login ↗</a></div></div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Pure Knight Limited</span><a href="https://pureknight.co.uk/">A Pure Knight product ↗</a><a href="/contact/#privacy">Privacy &amp; enquiries</a></div></footer>`;
 const dialog = `<dialog class="image-dialog" id="image-dialog" aria-label="Enlarged screenshot"><button class="dialog-close">Close ×</button><img alt=""><p>StoneFlow with example records.</p></dialog>`;
 const jsonLd = JSON.stringify({'@context':'https://schema.org', '@graph':[
   {'@type':'Organization', '@id':`${origin}/#org`, name:'Pure Knight Limited', url:'https://pureknight.co.uk/', logo:`${origin}/assets/apple-touch-icon.png`},
@@ -220,6 +226,8 @@ const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">
 <section class="wrap section ai-pricing" aria-labelledby="ai-heading"><div><p class="eyebrow">AI USAGE</p><h2 id="ai-heading">AI included, with credit when you need more.</h2><p>Professional and Business include AI usage worth 10% of the monthly fee: ${money(plans[1].ai)} and ${money(plans[2].ai)} a month, measured at our AI cost. Administrators are emailed at 80% and 100% of the allowance.</p><p>Above the allowance, scans and photos are read with a standard model. From 120%, new enquiries are drafted without AI until the next month, unless you have credit.</p></div><div class="packs"><h3>AI credit packs</h3><p>Buy credit at any time. It is used only after the monthly allowance and never expires. Credit is priced at ${markup}× our AI cost, and VAT is added at checkout.</p><table><thead><tr><th scope="col">Pack price</th><th scope="col">AI usage added</th></tr></thead><tbody>${packs.map(pack => `<tr><td>${money(pack)}</td><td>${money(Math.round(pack / markup * 100) / 100)}</td></tr>`).join('')}</tbody></table></div></section>
 
 <section class="wrap section compare" id="features"><div class="section-heading"><h2>Every feature, by plan.</h2><p>The comparison shows proposed launch packaging. Production, QC, stock, labels and despatch are Business modules you can enable as needed.</p></div><nav class="feature-nav" aria-label="Feature categories">${[...groups, {id:'allowances', title:'Monthly allowances'}].map(group => `<a href="#g-${group.id}">${group.title}</a>`).join('')}</nav><div class="feature-groups">${groups.map(group => groupTable(group.id, group.title, group.rows, group.optional ? tag('Optional module') : '')).join('')}${groupTable('allowances', 'Monthly allowances', allowances)}</div></section>
+
+<section class="wrap contact-bottom" aria-labelledby="plan-support"><h2 id="plan-support">Support included with every plan</h2><p>Starter, Professional and Business all include support from Pure Knight. Open Help in StoneFlow to browse guidance, send a support request with screenshots and follow replies in the app.</p><div class="actions">${button('Open StoneFlow Help', appHelp, 'outline')}<a class="text-link" href="${supportContact}">Get help signing in</a></div></section>
 
 <section class="wrap section faq"><h2>Common questions.</h2><div class="faq-grid">
 <details><summary>Can I quote bespoke natural stone pieces?</summary><p>Yes. Give each piece its own description, dimensions, material and price. Keep drawings on the project or attach them to the product record for repeat work. You can quote one piece on a single schedule or work across multiple house types and plots.</p></details>
