@@ -114,11 +114,11 @@ export const groups = [
   ]},
 ];
 
-const brand = `<a class="brand" href="/" aria-label="StoneFlow home"><img src="/assets/stoneflow-mark.svg" width="40" height="40" alt=""><span>StoneFlow<small>BY PURE KNIGHT</small></span></a>`;
+const brand = (mark = 'stoneflow-mark') => `<a class="brand" href="/" aria-label="StoneFlow home"><img src="/assets/${mark}.svg" width="40" height="40" alt=""><span>StoneFlow<small>BY PURE KNIGHT</small></span></a>`;
 export const button = (label, href = demo, classes = '', aria = '') => `<a class="button ${classes}" href="${href}"${aria ? ` aria-label="${aria}"` : ''}>${label} ${arrow}</a>`;
 const nav = (id, label, href, current) => `<a href="${href}"${id === current ? ' aria-current="page"' : ''}>${label}</a>`;
-const header = current => `<a class="skip" href="#main">Skip to content</a><header class="header"><div class="wrap nav">${brand}<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation">${nav('home', 'Product', '/', current)}${nav('pricing', 'Pricing', '/pricing/', current)}<a href="/#pilot">Founding clients</a>${nav('contact', 'Contact', '/contact/', current)}<span class="nav-divider"></span><a href="${app}" class="login">Log in ${arrow}</a>${button('Book a demo', demo, 'small')}</nav></div></header>`;
-const footer = `<footer><div class="wrap footer-top">${brand}<p>Quotation, order, production and invoicing software<br>for cast stone and bespoke natural stone businesses.</p><div><a href="/pricing/">Pricing</a><a href="/#pilot">Founding clients</a><a href="/contact/">Contact</a><a href="${supportContact}">Support</a><a href="${app}">App login ↗</a></div></div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Pure Knight Limited</span><a href="https://pureknight.co.uk/">A Pure Knight product ↗</a><a href="/contact/#privacy">Privacy &amp; enquiries</a></div></footer>`;
+const header = current => `<a class="skip" href="#main">Skip to content</a><header class="header"><div class="wrap nav">${brand()}<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation">${nav('home', 'Product', '/', current)}${nav('pricing', 'Pricing', '/pricing/', current)}<a href="/#pilot">Founding clients</a>${nav('contact', 'Contact', '/contact/', current)}<span class="nav-divider"></span><a href="${app}" class="login">Log in ${arrow}</a>${button('Book a demo', demo, 'small')}</nav></div></header>`;
+const footer = `<footer><div class="wrap footer-top">${brand('stoneflow-mark-on-dark')}<p>Quotation, order, production and invoicing software<br>for cast stone and bespoke natural stone businesses.</p><div><a href="/pricing/">Pricing</a><a href="/#pilot">Founding clients</a><a href="/contact/">Contact</a><a href="${supportContact}">Support</a><a href="${app}">App login ↗</a></div></div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Pure Knight Limited</span><a href="https://pureknight.co.uk/">A Pure Knight product ↗</a><a href="/contact/#privacy">Privacy &amp; enquiries</a></div></footer>`;
 const dialog = `<dialog class="image-dialog" id="image-dialog" aria-label="Enlarged screenshot"><button class="dialog-close">Close ×</button><img alt=""><p>StoneFlow with example records.</p></dialog>`;
 const jsonLd = JSON.stringify({'@context':'https://schema.org', '@graph':[
   {'@type':'Organization', '@id':`${origin}/#org`, name:'Pure Knight Limited', url:'https://pureknight.co.uk/', logo:`${origin}/assets/apple-touch-icon.png`},
@@ -129,8 +129,8 @@ const jsonLd = JSON.stringify({'@context':'https://schema.org', '@graph':[
 function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
-<meta name="theme-color" content="#f5f7f8"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-202612"><script defer src="/site.js?v=stone-202612"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=palette-b-202612"><script defer src="/site.js?v=palette-b-202612"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -149,10 +149,10 @@ const flow = [
 const flowList = `<ol class="flow">${flow.map(([title, copy, optional], i) => `<li><span class="flow-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${title}${optional ? tag('Optional') : ''}</h3><p>${copy}</p></li>`).join('')}</ol>`;
 
 const home = `
-<section class="hero wrap">
-  <div class="hero-copy"><h1>Job management for cast stone and <em>bespoke natural stone</em></h1><p class="lead">Quote one-off pieces, repeat products and multi-plot schedules. Carry the agreed quantities through sales orders, production, delivery and invoicing.</p><div class="actions">${button('Book a demo')}<a class="text-link" href="#product">See the workflow</a></div></div>
+<div class="hero-band"><section class="hero wrap">
+  <div class="hero-copy"><p class="eyebrow pill"><span></span>CAST STONE · GRC · NATURAL STONE</p><h1>Job management for cast stone and <em>bespoke natural stone</em></h1><p class="lead">Quote one-off pieces, repeat products and multi-plot schedules. Carry the agreed quantities through sales orders, production, delivery and invoicing.</p><div class="actions">${button('Book a demo')}<a class="text-link" href="#product">See the workflow</a></div></div>
   <figure class="hero-visual">${shot('multi-plot-quotation', 'Multi-plot quotation', 'StoneFlow multi-plot quotation editor showing house types, plot allocations and rolled-up quantities', 1440, 900, true)}</figure>
-</section>
+</section></div>
 <div class="material-strip"><div class="wrap"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><div>Natural stone <i>+</i> Wetcast <i>+</i> Semi-dry <i>+</i> GRC</div></div></div>
 
 <section class="section wrap problem"><div class="section-heading"><h2>From one piece to a whole site</h2></div><div class="cards three">
@@ -192,7 +192,7 @@ const home = `
   <article><div>${shot('sign-in', 'Sign-in', 'The redesigned StoneFlow sign-in page with the split-block logo')}</div><h3>Sign-in</h3></article>
 </div></div></section>
 
-<section class="section workflow" id="security"><div class="wrap"><div class="section-heading"><h2>Your prices and customers,<br>protected.</h2><p>Your price book and customer list are the business. StoneFlow is built so only the right people see them.</p></div><div class="cards three plain">
+<section class="section dark" id="security"><div class="wrap"><div class="section-heading"><h2>Your prices and customers,<br>protected.</h2><p>Your price book and customer list are the business. StoneFlow is built so only the right people see them.</p></div><div class="cards three plain">
   <article><h3>Sign-in and permissions</h3><p>Users can secure sign-in with a passkey or authenticator app. Role permissions decide who can see prices, issue quotations, release work or handle accounts, with presets for accounts, production and despatch staff.</p></article>
   <article><h3>Separation and audit</h3><p>Each company’s records are kept apart by the database itself. The activity log records who issued, changed, sent or exported what, and can be filtered and downloaded.</p></article>
   <article><h3>Workspace exports</h3><p>Administrators can download a workspace export. Access to records and exports is controlled through workspace roles.</p></article>
