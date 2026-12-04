@@ -128,11 +128,12 @@ function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-isometric-flow"><script defer src="/site.js?v=stone-support"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+${id === 'pricing' ? `<link rel="preload" as="image" href="/assets/pricing-architecture-640.webp" media="(width <= 640px)"><link rel="preload" as="image" href="/assets/pricing-architecture-1024.webp" media="(width > 640px)">` : ''}
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-image-optimization"><script defer src="/site.js?v=stone-support"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
-const shot = (name, label, alt, width = 1440, height = 900, eager = false) => `<button class="screenshot-button" type="button" data-image="/assets/${name}.webp?v=stone-202612" aria-label="Enlarge ${label} screenshot"><img src="/assets/${name}.webp?v=stone-202612" width="${width}" height="${height}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></button>`;
+const shot = (name, label, alt, width = 1440, height = 900, eager = false) => `<button class="screenshot-button" type="button" data-image="/assets/${name}.webp?v=stone-202612" aria-label="Enlarge ${label} screenshot"><img src="/assets/${name}-768.webp" srcset="/assets/${name}-768.webp 768w, /assets/${name}.webp?v=stone-202612 ${width}w" sizes="(max-width: 680px) calc(100vw - 48px), 620px" width="${width}" height="${height}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></button>`;
 const tick = list => `<ul class="ticks">${list.map(item => `<li>${item}</li>`).join('')}</ul>`;
 const tag = text => ` <span class="tag">${text}</span>`;
 
@@ -145,8 +146,8 @@ const workflow = [
 
 const storyImage = step => step.scan ? `
  <div class="story-scan"><div class="story-label"><strong>STONEFLOW</strong><div class="story-qr"><img src="/assets/workflow-piece-qr.png" alt="Sample QR barcode for piece P000501" width="128" height="128" loading="lazy"><span class="scan-sweep" aria-hidden="true"></span></div><span>P000501</span><small>Sample piece label</small></div>
- <img class="story-phone" src="/assets/workflow-pick-pack.webp" alt="StoneFlow Pick & Pack confirms piece P000501 was packed and shows one of four pieces packed" width="780" height="1688" loading="lazy" decoding="async"></div>` : `
- <img class="story-screen" src="/assets/${step.asset}.webp?v=stone-202612" alt="${step.alt}" width="1440" height="900" loading="lazy" decoding="async">`;
+ <img class="story-phone" src="/assets/workflow-pick-pack-432.webp" alt="StoneFlow Pick & Pack confirms piece P000501 was packed and shows one of four pieces packed" width="780" height="1688" loading="lazy" decoding="async"></div>` : `
+ <img class="story-screen" src="/assets/${step.asset}-768.webp" alt="${step.alt}" width="1440" height="900" loading="lazy" decoding="async">`;
 
 const workflowStory = `<section class="workflow-story" id="workflow" aria-labelledby="workflow-heading" data-workflow-story>
  <div class="wrap"><header class="story-heading"><h2 id="workflow-heading">One job.<br><em>From drawing to invoice.</em></h2><p>Follow the job from the estimator’s desk to the yard and on to accounts.</p></header>
@@ -207,7 +208,7 @@ const home = `
      <g class="flow-step flow-production" transform="translate(547 148)">
       <path class="flow-stem" d="M0-14v-21"/>
       <g class="flow-icon" transform="translate(0 -77)">
-       <image href="/assets/hero-iso-production.webp" x="-82" y="-62" width="164" height="113" preserveAspectRatio="xMidYMid meet"/>
+       <image href="/assets/hero-iso-production.webp?v=clean-alpha" x="-82" y="-62" width="164" height="113" preserveAspectRatio="xMidYMid meet"/>
       </g>
       <circle class="flow-node-ripple" r="9"/><circle class="flow-node" r="9"/><circle class="flow-node-light" r="4"/>
       <text y="40">Production</text>
@@ -215,7 +216,7 @@ const home = `
      <g class="flow-step flow-pickpack" transform="translate(547 335)">
       <path class="flow-stem" d="M0-14v-23"/>
       <g class="flow-icon" transform="translate(0 -77)">
-       <image href="/assets/hero-iso-pickpack.webp" x="-82" y="-62" width="164" height="113" preserveAspectRatio="xMidYMid meet"/>
+       <image href="/assets/hero-iso-pickpack.webp?v=clean-alpha" x="-82" y="-62" width="164" height="113" preserveAspectRatio="xMidYMid meet"/>
       </g>
       <circle class="flow-node-ripple" r="9"/><circle class="flow-node" r="9"/><circle class="flow-node-light" r="4"/>
       <text y="40">Pick &amp; Pack</text>

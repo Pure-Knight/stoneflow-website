@@ -291,7 +291,8 @@ details p{font-size:15px;color:var(--pewter);margin:14px 48px 0 0;line-height:1.
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
 /* The same architectural photograph used on the StoneFlow sign-in screen. */
-:root{--stoneflow-photo:url('https://stoneflowapp.pureknight.co.uk/assets/architecture.png')}
+:root{--stoneflow-photo:url('/assets/pricing-architecture-1024.webp')}
+@media (max-width:640px){:root{--stoneflow-photo:url('/assets/pricing-architecture-640.webp')}}
 .hero-band{
  background:linear-gradient(90deg,#10161efc 0%,#10161ee8 26%,#12222db3 54%,#17343455 100%),var(--stoneflow-photo) center 47%/cover no-repeat #10161e;
 }
