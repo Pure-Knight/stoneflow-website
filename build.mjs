@@ -28,7 +28,7 @@ const contact = `<section class="contact-entry"><div class="wrap contact-layout"
 <section class="support-band" id="support" aria-labelledby="support-title"><div class="wrap support-layout">
  <header class="support-intro">
   <p class="eyebrow">StoneFlow support</p>
-  <h2 id="support-title">We’re here to help.</h2>
+  <h2 id="support-title">We’re here to <em>help.</em></h2>
   <p>Stuck on a job, setting up your workspace or having trouble signing in? Tell us where you got stuck and we’ll help you get moving again.</p>
  </header>
  <div class="support-options">
