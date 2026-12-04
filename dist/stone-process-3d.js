@@ -141,7 +141,8 @@
     }
     return mesh(points,values);
   })();
-  const ray = outline([[0,0,0],[-.16,-.62,-.96],[0,-.64,-.96],[.16,-.62,-.96]],[[0,1],[0,2],[0,3],[1,3]]);
+  const ray = outline([[0,0,0],[-.69,-.61,-.91],[-.55,-.64,-.91],[-.42,-.61,-.91]],[[0,1],[0,2],[0,3],[1,3]]);
+  const slings = outline([[-1.22,.06,-.52],[-1.22,.06,.52],[-1.22,.88,0],[1.22,.06,-.52],[1.22,.06,.52],[1.22,.88,0]],[[0,2],[1,2],[2,5],[3,5],[4,5]]);
 
   function draw(body, at, size, tint, opacity=1, material=0, yaw=0) {
     if (opacity <= .006) return;
@@ -216,22 +217,20 @@
     const right=normalise(cross(forward,[0,1,0]));
     const up=cross(right,forward);
     gl.uniform3fv(u.eye,eye); gl.uniform3fv(u.right,right); gl.uniform3fv(u.up,up); gl.uniform3fv(u.forward,forward);
-    gl.uniform1f(u.zoom,2.55); gl.uniform1f(u.aspect,width/height);
+    gl.uniform1f(u.zoom,2.55-.42*ease((t-14)/2.2)); gl.uniform1f(u.aspect,width/height);
 
     const wire = 1-ease((t-2.9)/1.15);
     const mould = ease((t-2.9)/.95)*(1-ease((t-8.0)/1.18));
     const loading = ease((t-11.75)/1.2);
-    const carrier = ease((t-14.5)/1.2);
+    const carrier = ease((t-15.1)/.86);
     const travel = 3.7*ease((t-16.1)/2.75);
     const deckY = carrier*.32;
     const x=travel;
     const y=.14+.93*ease((t-6.75)/1.42)*(1-ease((t-8.3)/.95))
-       + .71*loading+.30*ease((t-11.65)/.8)*(1-ease((t-12.7)/.85))+deckY;
+       + .559*loading+.30*ease((t-11.65)/.8)*(1-ease((t-12.7)/.85))+deckY;
     const end = 1-ease((t-18.15)/.75);
     const renderAlpha = opacity => opacity * end;
 
-    // The reference deck establishes scale without covering the architectural photograph.
-    box([0,-.084,0],[5.88,.03,2.98],[.20,.34,.39],.40*end);
     if (carrier>.006) {
       const ramp = x-1.1;
       box([ramp,.22,0],[5.32,.18,1.94],deck,renderAlpha(carrier));
@@ -258,6 +257,15 @@
       draw(cill.solid,[x,.32+deckY,-.04],[1,.63,1],limestone,renderAlpha(loading),.86);
       for(const z of [-.36,.34]) box([x,.669+deckY,z],[3.55,.055,.11],wood,renderAlpha(loading),.62);
     }
+    const bench = ease((t-8.55)/.65)*(1-ease((t-11.8)/.7));
+    if (bench>.006) {
+      box([0,.063,0],[3.9,.141,1.44],steel,bench);
+      for (const dx of [-1.58,1.58]) for(const z of [-.50,.50]){
+        box([dx,-.126,z],[.118,.31,.118],steel,bench);
+      }
+    }
+    const rig = ease((t-6.4)/.48)*(1-ease((t-8.12)/.67));
+    draw(slings,[x,y+.17,0],[1,1,1],[.93,.74,.55],rig*.96,-1);
     const fill = ease((t-3.5)/1.65);
     draw(cill.solid,[x,y,0],[1,.18+.82*fill,1],limestone,renderAlpha(1-wire),.94);
     draw(cill.wire,[x,y,0],[1,1,1],teal,renderAlpha(wire),-1);
@@ -267,10 +275,10 @@
     label(x+.87,y+.12,.648,renderAlpha(ease((t-9.15)/.67)));
     if(scan>.006){
       const sweep = .16*Math.sin(t*5.5);
-      box([.85+sweep, y+.80, 1.44],[.37,.22,.48],steel,scan,0,-.21);
-      box([.89+sweep, y+.57, 1.51],[.16,.33,.18],tyre,scan,0,-.21);
-      box([.84+sweep,y+.75,1.20],[.22,.094,.04],teal,scan,-1);
-      draw(ray,[.86+sweep,y+.76,1.55],[1,1,1],teal,scan*(.56+.42*Math.sin(t*6.8)**2),-1);
+      box([1.42+sweep, y+.83, 1.44],[.35,.22,.48],steel,scan,0,-.41);
+      box([1.51+sweep, y+.60, 1.48],[.15,.32,.15],tyre,scan,0,-.41);
+      box([1.38+sweep,y+.79,1.63],[.167,.054,.035],teal,scan,-1);
+      draw(ray,[1.43+sweep,y+.76,1.56],[1,1,1],teal,scan*(.56+.42*Math.sin(t*6.8)**2),-1);
     }
   }
 
@@ -278,9 +286,10 @@
   let last;
   let frame=0;
   let onscreen=true;
+  let usable=true;
 
   function schedule() {
-    if (!frame && onscreen && !pause.checked && !document.hidden && !preference.matches) {
+    if (usable && !frame && onscreen && !pause.checked && !document.hidden && !preference.matches) {
       frame=requestAnimationFrame(tick);
     }
   }
@@ -309,6 +318,7 @@
   preference.addEventListener('change',update);
   document.addEventListener('visibilitychange',update);
   canvas.addEventListener('webglcontextlost',() => {
+    usable=false;
     if(frame) cancelAnimationFrame(frame);
     frame=0;
     observer.disconnect();
