@@ -460,10 +460,6 @@ main:has(.pricing-section)>.page-heading h1{font-size:clamp(45px,7.7vw,96px);let
 .pricing-band .plan-more{color:var(--plan-glow)}
 .pricing-band .plan .button{background:var(--plan-glow);border-color:var(--plan-glow);color:#122232;box-shadow:none}
 .pricing-band .plan .button:hover{background:#efffff;border-color:#efffff}
-.stone-stack{position:relative;width:clamp(65px,10vw,122px);height:58px;flex:none}
-.stone-stack img{position:absolute;width:100%;height:auto;inset:auto 0 8px;filter:drop-shadow(0 5px 5px #051220a3);transform:rotate(-12deg)}
-.stone-stack img:nth-child(2){bottom:20px;transform:rotate(-12deg) translateX(-4px)}
-.stone-stack img:nth-child(3){bottom:33px;transform:rotate(-12deg) translateX(-9px)}
 @media(max-width:900px){
  .hero{grid-template-columns:1fr;gap:24px;max-width:690px}
  .hero h1{font-size:clamp(60px,12vw,99px)}
@@ -539,3 +535,39 @@ main:has(.pricing-section)>.page-heading h1{font-size:clamp(45px,7.7vw,96px);let
 }
 
 .enquiry-fields:not(:has([data-billing-preference]:not([hidden]))) label:has(#plan){grid-column:1/-1}
+
+/* Light travels across the stone. The shade above it keeps the copy legible. */
+.hero-light,.hero-motion-input,.hero-motion-label{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .hero-light{display:block;position:absolute;z-index:-2;inset:-18% -21% -15% 32%;pointer-events:none;
+  background:radial-gradient(ellipse at 55% 48%,#fed0a05e 0%,#ffce9b38 24%,transparent 59%);
+  mix-blend-mode:screen;animation:stone-light 8s ease-in-out infinite alternate}
+ .hero-motion-input,.hero-motion-label{display:block}
+ .hero-motion-label{position:absolute;z-index:1;right:clamp(16px,4vw,68px);bottom:13px;cursor:pointer;
+  color:#e5eeef;background:#15212ce8;padding:5px 10px;border:1px solid #c1d4dd69;border-radius:20px;font-size:11px}
+ .hero-motion-input:focus-visible+.hero-motion-label{outline:2px solid #9ff1da;outline-offset:3px}
+ .hero-motion-input:checked+.hero-motion-label{background:#183e41;color:#b7f2e4;border-color:#80ccbd}
+ .hero-motion-input:checked~.hero-light{animation-play-state:paused}
+ .hero-motion-input:checked~.hero-landscape,.hero-motion-input:checked~.hero-landscape img,.hero-motion-input:checked~.hero .hero-copy{animation:none}
+}
+@keyframes stone-light{
+ 0%{transform:translate3d(18%,10%,0) scale(.92);opacity:.22}
+ 48%{opacity:.94}
+ 100%{transform:translate3d(-25%,-13%,0) scale(1.21);opacity:.48}
+}
+
+/* Keep the contact form and customer support visually distinct. */
+.support-band{background:linear-gradient(115deg,#edf7f3,#f5f8fa 73%);border-block:1px solid #d8e8e3;padding:clamp(38px,6vw,82px) 0;scroll-margin-top:90px}
+.support-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:clamp(26px,5vw,76px);align-items:start}
+.support-intro .eyebrow{color:var(--verdigris-ink)}
+.support-intro h2{font-size:clamp(32px,4vw,53px);line-height:1;letter-spacing:-.055em;margin:0 0 16px}
+.support-intro>p:last-child,.support-option p{color:var(--pewter);margin:0}
+.support-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.support-option{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:#fff;border:1px solid #d4e4dd;border-radius:14px;padding:clamp(17px,2.35vw,27px)}
+.support-option h3{font-size:20px;margin:0}
+.support-option p{font-size:14px;padding-bottom:4px}
+.support-option .button{margin-top:auto;min-width:0}
+.support-band+.contact-bottom{border-top:0}
+@media(max-width:880px){.support-layout{grid-template-columns:1fr}.support-intro{max-width:55ch}}
+@media(max-width:520px){.support-options{grid-template-columns:1fr}.hero-band .hero{padding-bottom:64px}}
+.plan-art{display:block;flex:none;width:clamp(67px,9.2vw,118px);height:58px;object-fit:contain;filter:drop-shadow(0 4px 5px #07121d90)}
