@@ -31,19 +31,72 @@ if (dialog) {
 }
 
 const frequency = document.querySelector('#billing-frequency');
-frequency?.addEventListener('change', () => {
-  const annual = frequency.value === 'year';
-  const pounds = new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP', maximumFractionDigits:0});
-  for (const card of document.querySelectorAll('.plan')) {
-    const price = card.querySelector('[data-monthly]');
-    const amount = Number(price.dataset.monthly);
-    const value = Object.assign(document.createElement('span'), {textContent:pounds.format(annual ? amount * 10 : amount)});
-    price.replaceChildren(value, document.createTextNode(annual ? ' / year upfront' : ' / month'));
-    card.querySelector('[data-billing-note]').textContent = annual
-      ? `Save ${pounds.format(amount * 2)} a year · excluding VAT`
-      : 'Per company workspace · excluding VAT';
+if (frequency) {
+  const pounds = new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP', minimumFractionDigits:0, maximumFractionDigits:2});
+  const money = pence => pounds.format(pence / 100);
+  const cards = [...document.querySelectorAll('[data-catalogue-plan]')];
+  const preview = location.hostname.endsWith('.stoneflow-website.pages.dev');
+  const catalogueOrigin = preview ? 'https://dev-stoneflow.pureknight.co.uk' : 'https://stoneflowapp.pureknight.co.uk';
+  let catalogue;
+  const cents = value => Number.isSafeInteger(value) && value >= 0;
+  function renderPricing() {
+    const annual = frequency.value === 'year';
+    for (const card of cards) {
+      const plan = catalogue.plans.find(plan => plan.key === card.dataset.cataloguePlan);
+      card.querySelector('[data-plan-price]').textContent = annual
+        ? `${money(plan.annual_pence)} / year upfront`
+        : `${money(plan.monthly_pence)} / month`;
+      const saving = (plan.monthly_pence * 12) - plan.annual_pence;
+      card.querySelector('[data-billing-note]').textContent = annual && saving > 0
+        ? `Save ${money(saving)} a year · excluding VAT`
+        : 'Per company workspace · excluding VAT';
+    }
   }
-});
+  async function loadCatalogue() {
+    try {
+      const response = await fetch(catalogueOrigin + '/api/public/pricing', {credentials:'omit', signal:AbortSignal.timeout(5000)});
+      if (!response.ok) return;
+      const data = await response.json();
+      if (data.currency !== 'GBP' || data.tax_behavior !== 'exclusive' || !Array.isArray(data.plans) || !Array.isArray(data.ai_credit_packs)) return;
+      if (!cards.every(card => data.plans.some(plan => plan.key === card.dataset.cataloguePlan && typeof plan.name === 'string' &&
+        cents(plan.monthly_pence) && cents(plan.annual_pence) && cents(plan.ai_enquiries ?? 0)))) return;
+      catalogue = data;
+      frequency.disabled = false;
+      renderPricing();
+      for (const plan of catalogue.plans) {
+        for (const name of document.querySelectorAll('[data-catalogue-name]')) {
+          if (name.dataset.catalogueName === plan.key) name.textContent = plan.name;
+        }
+        const amount = plan.ai_enquiries ? 'About ' + plan.ai_enquiries : '—';
+        for (const entry of document.querySelectorAll('[data-ai-compare]')) {
+          if (entry.dataset.aiCompare === plan.key) entry.textContent = amount;
+        }
+        for (const entry of document.querySelectorAll('[data-ai-plan]')) {
+          if (entry.dataset.aiPlan !== plan.key) continue;
+          entry.hidden = !plan.ai_enquiries;
+          entry.textContent = amount + ' AI-read enquiries a month';
+        }
+      }
+      const table = document.querySelector('[data-credit-packs]');
+      const rows = catalogue.ai_credit_packs.filter(pack => cents(pack.price_pence) && cents(pack.credit_pence)).map(pack => {
+        const row = document.createElement('tr');
+        for (const value of [pack.price_pence, pack.credit_pence]) {
+          const cell = document.createElement('td');
+          cell.textContent = money(value);
+          row.append(cell);
+        }
+        return row;
+      });
+      table.tBodies[0].replaceChildren(...rows);
+      table.hidden = !rows.length;
+      document.querySelector('[data-signup-link]').hidden = preview || catalogue.signup_open !== true;
+    } catch {
+      // Keep the demo link available if the catalogue cannot be reached.
+    }
+  }
+  frequency.addEventListener('change', renderPricing);
+  loadCatalogue();
+}
 
 const form = document.querySelector('#enquiry-form');
 if (form) {
