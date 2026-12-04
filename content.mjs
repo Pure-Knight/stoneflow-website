@@ -119,10 +119,13 @@ const header = current => `<a class="skip" href="#main">Skip to content</a><head
 const footer = (showAnalytics) => `<footer><div class="wrap footer-top">${brand('stoneflow-mark-on-dark')}<p>Quoting, production and invoicing for cast and natural stone.</p><div><a href="/pricing/">Pricing</a><a href="/#pilot">Founding clients</a><a href="/contact/">Contact</a><a href="${supportContact}">Support</a><a href="${app}?page=changelog">What’s new</a><a href="${app}">App login ↗</a></div></div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Pure Knight Limited</span><a href="https://pureknight.co.uk/">A Pure Knight product ↗</a><a href="/contact/#privacy">Privacy &amp; enquiries</a>${showAnalytics ? '<button type="button" class="analytics-settings" data-analytics-settings>Cookie settings</button>' : ''}</div></footer>`;
 const analyticsChoice = `<section class="analytics-choice" aria-labelledby="analytics-choice-title" data-analytics-choice hidden><div><h2 id="analytics-choice-title" tabindex="-1">Analytics cookies</h2><p>Help us understand how people use StoneFlow’s website. <a href="/contact/#analytics">About analytics cookies</a></p></div><div class="analytics-actions"><button type="button" data-analytics-consent="denied">Decline analytics</button><button type="button" data-analytics-consent="granted">Allow analytics</button></div></section>`;
 const dialog = `<dialog class="image-dialog" id="image-dialog" aria-label="Enlarged screenshot"><button class="dialog-close">Close ×</button><img alt=""><p>StoneFlow with example records.</p></dialog>`;
-const jsonLd = JSON.stringify({'@context':'https://schema.org', '@graph':[
+const jsonLd = (id, title, description, path) => JSON.stringify({'@context':'https://schema.org', '@graph':[
   {'@type':'Organization', '@id':`${origin}/#org`, name:'Pure Knight Limited', url:'https://pureknight.co.uk/', logo:`${origin}/assets/apple-touch-icon.png`},
-  {'@type':'SoftwareApplication', name:'StoneFlow', applicationCategory:'BusinessApplication', operatingSystem:'Web browser', url:origin, publisher:{'@id':`${origin}/#org`},
-    description:'Quotation, order, production, despatch and invoicing software for cast stone and bespoke natural stone businesses.'},
+  {'@type':'WebSite', '@id':`${origin}/#website`, name:'StoneFlow', url:`${origin}/`, inLanguage:'en-GB', publisher:{'@id':`${origin}/#org`}},
+  {'@type':'WebPage', '@id':`${origin}${path}#webpage`, url:`${origin}${path}`, name:`${title} | StoneFlow`, description, isPartOf:{'@id':`${origin}/#website`}, inLanguage:'en-GB',
+    ...(id === 'home' ? {} : {breadcrumb:{'@type':'BreadcrumbList', itemListElement:[{'@type':'ListItem', position:1, name:'StoneFlow', item:`${origin}/`}, {'@type':'ListItem', position:2, name:title, item:`${origin}${path}`}]}})},
+  ...(id === 'home' ? [{'@type':'SoftwareApplication', name:'StoneFlow', applicationCategory:'BusinessApplication', operatingSystem:'Web browser', url:`${origin}/`, publisher:{'@id':`${origin}/#org`},
+    description:'Quotation, order, production, despatch and invoicing software for cast stone and bespoke natural stone businesses.'}] : []),
 ]});
 
 function page(id, title, description, path, content) {
@@ -130,7 +133,7 @@ function page(id, title, description, path, content) {
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
 ${id === 'pricing' ? `<link rel="preload" as="image" href="/assets/pricing-architecture-640.webp" media="(width <= 640px)"><link rel="preload" as="image" href="/assets/pricing-architecture-1024.webp" media="(width > 640px)">` : ''}
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-image-optimization"><script defer src="/site.js?v=stone-support"></script>${id !== 'error' ? '<link rel="stylesheet" href="/analytics.css"><script defer src="/analytics.js"></script>' : ''}${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-seo-202612"><script defer src="/site.js?v=stone-support"></script>${id !== 'error' ? '<link rel="stylesheet" href="/analytics.css"><script defer src="/analytics.js"></script>' : ''}${id !== 'error' ? `<script type="application/ld+json">${jsonLd(id, title, description, path)}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer(id !== 'error')}${id !== 'error' ? analyticsChoice : ''}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -141,12 +144,12 @@ const tag = text => ` <span class="tag">${text}</span>`;
 const workflow = [
   {title:'Draw it. Quote it.', label:'Estimating', text:'Start from an enquiry, drawing or schedule. Review the take-off, price it with your own material rates and issue a quotation the customer can accept online.', asset:'multi-plot-quotation', alt:'StoneFlow quotation with house types and plot quantities'},
   {title:'Release it to production.', label:'Orders and production', plan:'Business', text:'Turn the accepted quotation into a sales order, release work by plot or phase and see what’s ready to make on the production queue.', asset:'production', alt:'StoneFlow production queue showing work released to the factory'},
-  {title:'Scan it onto a pallet.', label:'Pick & Pack', plan:'Business', text:'Scan the piece’s QR barcode. StoneFlow confirms the piece and the pallet, then updates the packed quantity on the works order.', scan:true},
+  {title:'Scan it onto a pallet.', label:'Pick & Pack', plan:'Business', text:'Scan the piece’s QR code. StoneFlow confirms the piece and the pallet, then updates the packed quantity on the works order.', scan:true},
   {title:'Invoice what went out.', label:'Invoicing', plan:'Business', text:'Use deliveries to create invoice drafts for the quantities that went out. Accounts can check and issue them from the same job.', asset:'invoices', alt:'StoneFlow invoice register showing draft and issued invoices'},
 ];
 
 const storyImage = step => step.scan ? `
- <div class="story-scan"><div class="story-label"><strong>STONEFLOW</strong><div class="story-qr"><img src="/assets/workflow-piece-qr.png" alt="Sample QR barcode for piece P000501" width="128" height="128" loading="lazy"><span class="scan-sweep" aria-hidden="true"></span></div><span>P000501</span><small>Sample piece label</small></div>
+ <div class="story-scan"><div class="story-label"><strong>STONEFLOW</strong><div class="story-qr"><img src="/assets/workflow-piece-qr.png" alt="Sample QR code for piece P000501" width="128" height="128" loading="lazy"><span class="scan-sweep" aria-hidden="true"></span></div><span>P000501</span><small>Sample piece label</small></div>
  <img class="story-phone" src="/assets/workflow-pick-pack-432.webp" alt="StoneFlow Pick & Pack confirms piece P000501 was packed and shows one of four pieces packed" width="780" height="1688" loading="lazy" decoding="async"></div>` : `
  <img class="story-screen" src="/assets/${step.asset}-768.webp" alt="${step.alt}" width="1440" height="900" loading="lazy" decoding="async">`;
 
@@ -170,8 +173,7 @@ const home = `
   <div class="hero-reveal" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="hero wrap">
    <div class="hero-copy">
-    <p class="eyebrow">Cast stone · GRC · Natural stone</p>
-    <h1 id="home-title"><span class="hero-title-line">Let’s get this</span><br><em class="hero-title-line">set in stone.</em></h1>
+    <h1 id="home-title"><span class="eyebrow">Cast stone · GRC · Natural stone</span><span class="hero-title-line">Let’s get this</span><br><em class="hero-title-line">set in stone.</em></h1>
     <p class="lead">One job, from estimate to invoice. Job management for cast and natural stone.</p>
     <div class="actions">${trialButton()}<a class="text-link" href="#workflow">See it in action <span aria-hidden="true">↓</span></a><a class="text-link" data-trial-open hidden href="/contact/">Talk to us</a></div>
     ${trialNote}
@@ -242,7 +244,7 @@ const home = `
    </figure>
   </div>
  </section>
- <div class="material-strip"><div class="wrap"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><div>Natural stone <i>+</i> Wetcast <i>+</i> Semi-dry <i>+</i> GRC</div></div></div>
+ <div class="material-strip"><div class="wrap"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><div>Natural stone <i>+</i> Wet-cast <i>+</i> Semi-dry <i>+</i> GRC</div></div></div>
 
 ${workflowStory}
 
@@ -342,9 +344,9 @@ export async function writeSite(contact) {
   await mkdir('dist/pricing', {recursive:true});
   await mkdir('dist/contact', {recursive:true});
   await Promise.all([
-    writeFile('dist/index.html', page('home', 'Job Management Software for Cast Stone and Natural Stone', 'Quote cast stone and bespoke natural stone, from one-off pieces to multi-plot schedules. Manage orders, production, deliveries and invoicing in StoneFlow.', '/', home)),
-    writeFile('dist/pricing/index.html', page('pricing', 'Plans, Pricing and Features', 'Compare StoneFlow’s Starter, Professional and Business plans: every estimating, quotation, order, production, despatch, invoicing and security feature, plus AI allowances and credit packs.', '/pricing/', pricing)),
-    writeFile('dist/contact/index.html', page('contact', 'Talk to Us or Ask About the Pilot', 'Get help choosing a StoneFlow plan or ask about a founding-client pilot for your cast stone, GRC or bespoke natural stone business.', '/contact/', contact)),
+    writeFile('dist/index.html', page('home', 'Job Management Software for Cast & Natural Stone', 'Quote cast stone and bespoke natural stone, from one-off pieces to multi-plot schedules. Manage orders, production, deliveries and invoicing in StoneFlow.', '/', home)),
+    writeFile('dist/pricing/index.html', page('pricing', 'Plans, Pricing and Features', 'Compare StoneFlow’s Starter, Professional and Business plans for stone businesses: features, AI allowances, credit packs and support, priced per workspace.', '/pricing/', pricing)),
+    writeFile('dist/contact/index.html', page('contact', 'Contact Us: Demos, Trials and Support', 'Get help choosing a StoneFlow plan or ask about a founding-client pilot for your cast stone, GRC or bespoke natural stone business.', '/contact/', contact)),
     writeFile('dist/404.html', page('error', 'Page not found', 'This page could not be found.', '/404', `<section class="wrap page-heading not-found"><p class="eyebrow">404</p><h1>This page has<br><em>crumbled.</em></h1><p class="lead">Even stone wears away. Let’s get you back on solid ground.</p>${button('Back to the homepage', '/')}</section>`)),
     writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`),
     writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/pricing/', '/contact/'].map(path => `<url><loc>${origin}${path}</loc></url>`).join('')}</urlset>\n`),
