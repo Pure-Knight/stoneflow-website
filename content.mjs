@@ -128,7 +128,7 @@ function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-open-job"><script defer src="/site.js?v=stone-support"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-workshop-film"><script defer src="/site.js?v=stone-support"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -159,13 +159,20 @@ const workflowStory = `<section class="workflow-story" id="workflow" aria-labell
 const home = `
 <section class="hero-band" aria-labelledby="home-title">
   <input class="hero-motion-input sr-only" type="checkbox" id="hero-motion">
-  <label class="hero-motion-label" for="hero-motion">Pause background motion</label>
+  <label class="hero-motion-label" for="hero-motion">Pause the stonework film</label>
   <div class="hero-landscape" aria-hidden="true"><div class="hero-landscape-frame">
    <picture>
    <img src="/assets/architectural-hero-1600.webp" srcset="/assets/architectural-hero-840.webp 840w, /assets/architectural-hero-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high">
    </picture>
+   <div class="hero-film">
+    <div class="hero-film-stage hero-film-estimate"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><img class="hero-film-photo" src="/assets/multi-plot-quotation.webp?v=stone-202612" width="1440" height="900" alt="" decoding="async"></picture><span class="hero-film-caption">Estimate</span></div>
+    <div class="hero-film-stage hero-film-cast"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><img class="hero-film-photo" src="/assets/hero-process-cast.webp" width="840" height="560" alt="" decoding="async"></picture><span class="hero-film-caption">Cast</span></div>
+    <div class="hero-film-stage hero-film-demould"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><img class="hero-film-photo" src="/assets/hero-process-demould.webp" width="840" height="560" alt="" decoding="async"></picture><span class="hero-film-caption">Out of the mould</span></div>
+    <div class="hero-film-stage hero-film-scan"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><img class="hero-film-photo" src="/assets/hero-process-scan.webp" width="840" height="560" alt="" decoding="async"></picture><span class="hero-film-caption">Scan</span></div>
+    <div class="hero-film-stage hero-film-pack"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><img class="hero-film-photo" src="/assets/hero-process-pack.webp" width="1200" height="800" alt="" decoding="async"></picture><span class="hero-film-caption">Onto the pallet</span></div>
+    <div class="hero-film-stage hero-film-deliver"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><img class="hero-film-photo" src="/assets/hero-process-deliver.webp" width="840" height="560" alt="" decoding="async"></picture><span class="hero-film-caption">Deliver</span></div>
+   </div>
   </div></div>
-  <div class="hero-reveal" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="hero wrap">
    <div class="hero-copy">
     <p class="eyebrow">Cast stone · GRC · Natural stone</p>
@@ -174,38 +181,6 @@ const home = `
     <div class="actions">${trialButton()}<a class="text-link" href="#workflow">See it in action <span aria-hidden="true">↓</span></a><a class="text-link" data-trial-open hidden href="/contact/">Talk to us</a></div>
     ${trialNote}
    </div>
-   <section class="hero-job" aria-labelledby="hero-job-heading">
-    <header class="hero-job-head">
-     <h2 id="hero-job-heading">Follow a stone job</h2>
-     <p>Example job · 48 cast-stone cills</p>
-    </header>
-    <fieldset class="hero-job-switch">
-     <legend class="sr-only">Choose a job stage</legend>
-     <input class="sr-only" type="radio" name="hero-job-stage" id="hero-job-quote" aria-controls="hero-quote-scene" checked>
-     <label for="hero-job-quote">Quote</label>
-     <input class="sr-only" type="radio" name="hero-job-stage" id="hero-job-cast" aria-controls="hero-cast-scene">
-     <label for="hero-job-cast">Cast</label>
-     <input class="sr-only" type="radio" name="hero-job-stage" id="hero-job-despatch" aria-controls="hero-despatch-scene">
-     <label for="hero-job-despatch">Despatch</label>
-     <div class="hero-job-scenes">
-      <div id="hero-quote-scene" class="hero-job-scene">
-       <p class="hero-job-status">Quote accepted</p>
-       <p class="hero-job-result">48 <small>cills quoted</small></p>
-       <p>Build the quote from a product schedule and send it to the customer for online acceptance.</p>
-      </div>
-      <div id="hero-cast-scene" class="hero-job-scene">
-       <p class="hero-job-status">Production complete</p>
-       <p class="hero-job-result">48 <small>of 48 made</small></p>
-       <p>Release the order in call-offs, then mark each piece made against its works order.</p>
-      </div>
-      <div id="hero-despatch-scene" class="hero-job-scene">
-       <p class="hero-job-status">Despatched</p>
-       <p class="hero-job-result">2 <small>pallets scanned</small></p>
-       <p>Scan the packed pieces onto their pallets and confirm which pallets went on the load.</p>
-      </div>
-     </div>
-    </fieldset>
-   </section>
   </div>
  </section>
  <div class="material-strip"><div class="wrap"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><div>Natural stone <i>+</i> Wetcast <i>+</i> Semi-dry <i>+</i> GRC</div></div></div>
