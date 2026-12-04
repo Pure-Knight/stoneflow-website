@@ -739,11 +739,11 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 .flow-icon .flow-check{stroke:#e3fff1;stroke-width:2.6px;fill:none}
 .flow-icon .flow-tyre{fill:#0d202a;stroke:#b0cfc7;stroke-width:1.7px}
 .hero-flow-map .flow-pound{font-size:22px;stroke:none;fill:#e5fff0}
-.flow-estimate{--flow-delay:.5s}
-.flow-order{--flow-delay:2.7s}
-.flow-production{--flow-delay:4.9s}
-.flow-delivery{--flow-delay:7.5s}
-.flow-invoice{--flow-delay:9.6s}
+.flow-estimate{--flow-delay:0.43s}
+.flow-order{--flow-delay:2.28s}
+.flow-production{--flow-delay:4.11s}
+.flow-delivery{--flow-delay:8.14s}
+.flow-invoice{--flow-delay:9.99s}
 @media(prefers-reduced-motion:no-preference){
  .flow-route-live{animation:trace-job-route 12.4s linear infinite both}
  .flow-node-light{animation:activate-flow-node 12.4s linear var(--flow-delay) infinite both}
@@ -807,4 +807,44 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
  4%{opacity:1}
  84%{stroke-dashoffset:-100;opacity:1}
  87%,100%{stroke-dashoffset:-100;opacity:0}
+}
+
+/* Illuminate each handoff as the moving highlight reaches its node. */
+.flow-node-ripple{fill:none;stroke:#f5d3ae;stroke-width:1.2px;opacity:0;transform-origin:0 0}
+.flow-icon .flow-draft{fill:#193f42;stroke:#caf2e2;stroke-width:1.65px}
+.flow-icon .flow-details{fill:none;stroke:#e1b58e;stroke-width:1.4px}
+.flow-icon .flow-invoice-seal{fill:#6f472f;stroke:#ffe0b8}
+.flow-icon .flow-wheel-hub{fill:#85b8af;stroke:none}
+@media(prefers-reduced-motion:no-preference){
+ .flow-node-ripple{animation:flow-handoff-ripple 12.4s ease-out var(--flow-delay) infinite both}
+ .flow-step > text{animation:flow-handoff-label 12.4s ease-out var(--flow-delay) infinite both}
+ .flow-step > .flow-icon{animation:flow-handoff-art 12.4s ease-out var(--flow-delay) infinite both}
+}
+@keyframes flow-handoff-ripple{
+ 0%{opacity:0;transform:scale(.78)}
+ 1%{opacity:.86}
+ 9%,100%{opacity:0;transform:scale(2.22)}
+}
+@keyframes flow-handoff-label{
+ 0%,15%,100%{fill:#f0faf7}
+ 4%,8%{fill:#ffe3bf}
+}
+@keyframes flow-handoff-art{
+ 0%,16%,100%{translate:0 0;filter:none}
+ 5%,8%{translate:0 -4px;filter:drop-shadow(0 0 3px #a9f5dd86)}
+}
+
+.flow-pickpack{--flow-delay:6.3s}
+
+.flow-icon .flow-qr-modules{fill:#214b44}
+.flow-icon .flow-scan-guide{fill:none;stroke:#91d6c3;stroke-width:1.5px}
+.flow-icon .flow-scan-line{fill:none;stroke:#e5ffe9;stroke-width:2px;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .flow-scan-line{animation:scan-pallet-label 12.4s ease-out var(--flow-delay) infinite both}
+}
+@keyframes scan-pallet-label{
+ 0%,100%{opacity:0;translate:0 0}
+ 1%{opacity:1}
+ 9%{opacity:1;translate:0 19px}
+ 12%{opacity:0;translate:0 19px}
 }
