@@ -709,9 +709,12 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 /* Let visitors step through the same stone job without leaving the hero. */
 .hero-band .hero{display:grid;align-items:center;gap:clamp(30px,5vw,65px)}
 .hero-job{
- width:min(100%,390px);isolation:isolate;padding:clamp(18px,2.05vw,27px);
- border:1px solid #c4e9de69;border-radius:22px;color:#f6fbfa;
- background:linear-gradient(145deg,#253d48f5,#101b23fa 66%);box-shadow:0 24px 64px #08131ca8
+ position:relative;width:min(100%,390px);isolation:isolate;padding:clamp(14px,2.05vw,27px) 0;
+ color:#f6fbfa
+}
+.hero-job::before{
+ content:'';position:absolute;z-index:-1;inset:-28% -28% -27%;pointer-events:none;
+ background:radial-gradient(ellipse at 49% 55%,#0c1822 0%,#12212bee 35%,#12212b77 62%,transparent 76%);
 }
 .hero-job-head h2{font-size:clamp(26px,2.35vw,36px);letter-spacing:-.045em;line-height:1.02;margin:0 0 .44rem}
 .hero-job-head p{font-size:13px;color:#c1d4d9;margin:0 0 18px}
@@ -741,7 +744,7 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 @media(min-width:960px){
  .hero-band .hero{grid-template-columns:minmax(0,1fr) minmax(282px,30%);gap:clamp(24px,3.5vw,56px)}
  .hero-band .hero h1{font-size:clamp(68px,8.9vw,143px)}
- .hero-job{justify-self:end;align-self:center}
+ .hero-job{justify-self:end;align-self:end;padding-left:clamp(10px,1.1vw,16px);padding-bottom:12px}
 }
 @media(max-width:959px){
  .hero-band .hero{padding-bottom:68px}
