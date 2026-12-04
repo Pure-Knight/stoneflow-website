@@ -686,8 +686,6 @@ main:has(.pricing-section)>.page-heading h1{font-size:clamp(45px,7.7vw,96px);let
 .closing h2{margin-bottom:18px}
 /* Pilot */
 .pilot-card{box-shadow:var(--glow)}
-/* Footer: giant outlined wordmark */
-.footer-word{font:700 clamp(64px,17vw,280px)/.8 var(--heading);letter-spacing:-.07em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(142,224,212,.28);margin:10px 0 -.08em;user-select:none;overflow:hidden;white-space:nowrap}
 /* Pricing: larger hero and carved plan cards */
 main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height:.95;letter-spacing:-.055em}
 .pricing-band .plan{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.35),0 30px 60px -30px #000;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
