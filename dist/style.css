@@ -705,81 +705,95 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
  .hero-reveal span:nth-child(3){--lhs:72%;--rhs:100%;--bottom-left:58%;--bottom-right:100%}
 }
 
-/* Follow one job through the actual StoneFlow workflow. */
-.hero-band .hero{display:grid;align-items:center;gap:clamp(28px,4vw,56px)}
-.hero-job-flow{position:relative;isolation:isolate;width:min(100%,474px)}
-.hero-job-flow::before{
- content:'';position:absolute;z-index:-1;inset:-23% -15% -24%;
- background:radial-gradient(ellipse,#0e1c26eb,#142732a8 45%,transparent 73%);pointer-events:none
+
+/* Follow one stone job on a single animated route. */
+.hero-band .hero{display:grid;align-items:center;gap:clamp(25px,3.5vw,52px)}
+.hero-flow-figure{
+ position:relative;isolation:isolate;margin:0;width:min(100%,660px);min-width:0
 }
-.hero-job-motion{width:100%}
-.hero-job-mast{
- display:flex;align-items:center;gap:9px;margin-bottom:11px;color:#d8ebe6;
- font-size:12px;font-weight:600;line-height:1.3
+.hero-flow-figure::before{
+ content:'';position:absolute;z-index:-1;inset:-13% -12% -14%;
+ background:radial-gradient(ellipse at 53% 50%,#101f2ae8,#132831b0 46%,transparent 74%);pointer-events:none
 }
-.hero-job-mast strong{color:#fff;font-family:ui-monospace,Consolas,monospace;font-size:13px}
-.hero-job-mast span:last-child{margin-left:auto;color:#d0dedb}
-.hero-job-sheets{
- position:relative;min-height:200px;overflow:hidden;isolation:isolate;
- background:linear-gradient(146deg,#fffdf6,#e9f0eb);
- color:#203430;border-radius:9px;box-shadow:0 27px 64px #08151ca6,0 0 0 1px #ecfff37d inset
+.hero-flow-map{display:block;width:100%;height:auto;overflow:visible}
+.hero-flow-map text{
+ text-anchor:middle;font:600 21px/1 var(--heading);letter-spacing:-.015em;fill:#f0faf7;
+ paint-order:stroke;stroke:#14252fd9;stroke-width:3px;stroke-linejoin:round
 }
-.job-sheet{position:absolute;inset:0;opacity:0;pointer-events:none;padding:clamp(15px,2.1vw,26px)}
-.job-sheet:first-child{opacity:1}
-.job-sheet-head{
- display:flex;align-items:center;justify-content:space-between;gap:7px;padding-bottom:11px;
- border-bottom:1px solid #99b3aa7a
-}
-.job-sheet-head strong{font:600 clamp(26px,2.65vw,39px)/.96 var(--heading);letter-spacing:-.055em;color:#142c2a}
-.job-sheet-head span{font-size:clamp(9px,1vw,12px);line-height:1.2;color:#245447;background:#cce5d8b3;border-radius:4px;padding:5px 7px;text-align:center}
-.job-sheet dl{margin:7px 0 0}
-.job-sheet dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid #9db5a84d}
-.job-sheet dl div:last-child{border-bottom:0}
-.job-sheet dt{font-size:13px;color:#425d55}
-.job-sheet dd{font:600 clamp(16px,2vw,26px)/1 var(--heading);margin:0;white-space:nowrap;letter-spacing:-.035em}
-.job-estimate-layout{display:grid;grid-template-columns:1.25fr minmax(122px,1fr);gap:8px;align-items:center}
-.job-cill-drawing{display:block;width:100%;color:#35675c}
-.job-estimate-layout dt{font-size:11px}
-.job-estimate-layout dd{font-size:clamp(15px,1.7vw,23px)}
-.job-production-count{color:#284d42;font-size:15px;margin:12px 0 5px}
-.job-production-count strong{font:600 29px/1 var(--heading);letter-spacing:-.055em}
-.job-production-bar{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:7px 0 8px}
-.job-production-bar i{height:4px;border-radius:2px;background:#418e79}
-.job-sheet p{font-size:12px;color:#425d55;margin:0}
-.hero-job-progress{list-style:none;display:grid;grid-template-columns:.9fr 1.17fr 1.14fr .9fr .86fr;gap:7px;padding:0;margin:13px 0 0}
-.hero-job-progress li{
- min-width:0;border-top:2px solid #b0ccc270;text-align:center;padding-top:6px;
- color:#d9e8e2;font-size:clamp(9px,1vw,12px);white-space:nowrap
-}
-.hero-job-progress li:first-child{border-color:#b2fbe3;color:#f9ffff}
-.job-phase-estimate{--job-delay:0s}
-.job-phase-order{--job-delay:3.6s}
-.job-phase-production{--job-delay:7.2s}
-.job-phase-delivery{--job-delay:10.8s}
-.job-phase-invoice{--job-delay:14.4s}
+.flow-route-base,.flow-route-live{fill:none;stroke-width:3px}
+.flow-route-base{stroke:#8ab5b282}
+.flow-route-live{stroke:url(#flow-signal);stroke-dasharray:100 100}
+.flow-route-arrows{stroke:#eef9f3;stroke-width:2px;opacity:.73}
+.flow-node{fill:#1b373e;stroke:#c5eae0;stroke-width:2px}
+.flow-node-light{fill:#a9f5dd}
+.flow-stem{fill:none;stroke:#aad4ccad;stroke-width:1.5px}
+.flow-icon path,.flow-icon circle{stroke-linecap:round;stroke-linejoin:round}
+.flow-icon .flow-metal{fill:url(#flow-metal);stroke:#a6d2cb;stroke-width:1.7px}
+.flow-icon .flow-paper{fill:#f0eee1;stroke:#b9d8cf;stroke-width:1.6px}
+.flow-icon .flow-stone{fill:url(#flow-stone);stroke:#ffe6c6;stroke-width:1.4px}
+.flow-icon .flow-ink{fill:none;stroke:#bbe4d9;stroke-width:1.45px}
+.flow-order .flow-ink,.flow-invoice .flow-ink{stroke:#4e756d}
+.flow-icon .flow-ghost{fill:none;stroke:#70a19870;stroke-width:.8px}
+.flow-icon .flow-hot{fill:#b2fbe3}
+.flow-icon .flow-seal{fill:#235549;stroke:#beffe8;stroke-width:1.7px}
+.flow-icon .flow-check{stroke:#e3fff1;stroke-width:2.6px;fill:none}
+.flow-icon .flow-tyre{fill:#0d202a;stroke:#b0cfc7;stroke-width:1.7px}
+.hero-flow-map .flow-pound{font-size:22px;stroke:none;fill:#e5fff0}
+.flow-estimate{--flow-delay:.5s}
+.flow-order{--flow-delay:2.7s}
+.flow-production{--flow-delay:4.9s}
+.flow-delivery{--flow-delay:7.5s}
+.flow-invoice{--flow-delay:9.6s}
 @media(prefers-reduced-motion:no-preference){
- .job-sheet{animation:hero-job-cycle 18s linear var(--job-delay) infinite both}
- .hero-job-progress li{animation:hero-job-indicator 18s linear var(--job-delay) infinite both}
- .hero-motion-input:checked~.hero :is(.job-sheet,.hero-job-progress li){animation-play-state:paused}
+ .flow-route-live{animation:trace-job-route 12.4s linear infinite both}
+ .flow-node-light{animation:activate-flow-node 12.4s linear var(--flow-delay) infinite both}
+ .flow-estimate-stone{animation:sketch-cill 12.4s ease-out var(--flow-delay) infinite both}
+ .flow-check{stroke-dasharray:1;animation:draw-flow-check 12.4s ease-out var(--flow-delay) infinite both}
+ .flow-lift{animation:lift-flow-cill 12.4s ease-in-out var(--flow-delay) infinite both}
+ .flow-truck{animation:move-flow-delivery 12.4s ease-in-out var(--flow-delay) infinite both}
+ .flow-invoice-seal{animation:confirm-flow-invoice 12.4s ease-out var(--flow-delay) infinite both;transform-origin:32px 23px}
+ .hero-motion-input:checked~.hero .hero-flow-map *{animation-play-state:paused}
 }
-@keyframes hero-job-cycle{
- 0%{opacity:0;transform:translate3d(10px,8px,0);clip-path:inset(0 100% 0 0)}
- 2.6%,19.1%{opacity:1;transform:none;clip-path:inset(0)}
- 21.4%,100%{opacity:0;transform:translate3d(-7px,-5px,0);clip-path:inset(0)}
+@keyframes trace-job-route{
+ 0%{stroke-dashoffset:100;opacity:0}
+ 3%{opacity:1}
+ 84%,93%{stroke-dashoffset:0;opacity:1}
+ 100%{stroke-dashoffset:0;opacity:0}
 }
-@keyframes hero-job-indicator{
- 0%,23%,100%{border-color:#b0ccc270;color:#d9e8e2}
- 2.6%,19.2%{border-color:#b2fbe3;color:#fff}
+@keyframes activate-flow-node{
+ 0%,17%,100%{opacity:.36}
+ 4%,10%{opacity:1}
+}
+@keyframes sketch-cill{
+ 0%,15%,100%{transform:none}
+ 6%{transform:translateY(-7px)}
+}
+@keyframes draw-flow-check{
+ 0%,93%,100%{stroke-dashoffset:1}
+ 7%,88%{stroke-dashoffset:0}
+}
+@keyframes lift-flow-cill{
+ 0%,18%,100%{transform:translateY(4px)}
+ 7%,12%{transform:translateY(-13px)}
+}
+@keyframes move-flow-delivery{
+ 0%,18%,100%{transform:none}
+ 9%{transform:translateX(18px)}
+}
+@keyframes confirm-flow-invoice{
+ 0%,17%,100%{transform:scale(1)}
+ 7%{transform:scale(1.19)}
 }
 @media(min-width:960px){
- .hero-band .hero{grid-template-columns:minmax(0,1fr) minmax(330px,37%)}
- .hero-band .hero h1{font-size:clamp(68px,8.35vw,136px)}
- .hero-job-flow{justify-self:end;align-self:center}
+ .hero-band .hero{grid-template-columns:minmax(0,1fr) minmax(380px,49%);column-gap:clamp(23px,3vw,47px)}
+ .hero-band .hero h1{font-size:clamp(66px,7.8vw,127px)}
+ .hero-flow-figure{justify-self:end}
 }
 @media(max-width:959px){
- .hero-band .hero{padding-block:clamp(50px,9svh,100px) 68px}
+ .hero-band .hero{padding-block:clamp(52px,8svh,96px) 66px}
 }
 @media(max-width:525px){
- .hero-job-sheets{min-height:169px}
- .hero-job-progress{gap:4px}
+ .hero-flow-map text{font-size:24px}
+ .hero-flow-map .flow-pound{font-size:23px}
+ .hero-flow-figure{width:calc(100% + 16px);margin-left:-8px}
 }
