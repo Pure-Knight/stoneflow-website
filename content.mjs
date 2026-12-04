@@ -133,7 +133,7 @@ ${id === 'pricing' ? `<link rel="preload" as="image" href="/assets/pricing-archi
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
-const shot = (name, label, alt, width = 1440, height = 900, eager = false) => `<button class="screenshot-button" type="button" data-image="/assets/${name}.webp?v=stone-202612" aria-label="Enlarge ${label} screenshot"><img src="/assets/${name}.webp?v=stone-202612" width="${width}" height="${height}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></button>`;
+const shot = (name, label, alt, width = 1440, height = 900, eager = false) => `<button class="screenshot-button" type="button" data-image="/assets/${name}.webp?v=stone-202612" aria-label="Enlarge ${label} screenshot"><img src="/assets/${name}-768.webp" srcset="/assets/${name}-768.webp 768w, /assets/${name}.webp?v=stone-202612 ${width}w" sizes="(max-width: 680px) calc(100vw - 48px), 620px" width="${width}" height="${height}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></button>`;
 const tick = list => `<ul class="ticks">${list.map(item => `<li>${item}</li>`).join('')}</ul>`;
 const tag = text => ` <span class="tag">${text}</span>`;
 
