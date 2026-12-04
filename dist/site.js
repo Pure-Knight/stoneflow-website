@@ -257,10 +257,10 @@ if (story) {
 // Bolder layer: reveal headings, cards and screenshots as they scroll into view.
 (() => {
   if (!matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
-  const groups = document.querySelectorAll('.section-heading,.feature-copy,.feature-shot,.cards,.workflow-shots,.pilot-copy,.pilot-card,.closing,.plans,.faq-grid,.not-found');
+  const groups = document.querySelectorAll('.section-heading,.feature-copy,.feature-shot,.cards,.workflow-shots,.pilot-copy,.pilot-card,.closing,.plan-support-copy,.support-points,.plans,.faq-grid,.not-found');
   const items = [];
   for (const group of groups) {
-    const children = group.matches('.cards,.workflow-shots,.plans,.faq-grid') ? [...group.children] : [group];
+    const children = group.matches('.cards,.workflow-shots,.plans,.faq-grid,.support-points') ? [...group.children] : [group];
     children.forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--reveal-delay', (i % 4) * 0.09 + 's'); items.push(el); });
   }
   const observer = new IntersectionObserver(entries => {
