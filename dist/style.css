@@ -656,19 +656,18 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 .support-points p{margin:0;font-size:15px;color:var(--on-dark-muted);line-height:1.6}
 @media(max-width:860px){.plan-support{grid-template-columns:1fr;margin-top:48px;border-radius:20px}}
 
-/* Let construction lines trace the stone façade, then reveal its colour. */
+/* Reveal fine setting-out lines over the photograph and hold the alignment. */
 @media(prefers-reduced-motion:no-preference){
  .hero-drawing{
   display:block;position:absolute;inset:0;pointer-events:none;
-  background:url('/assets/hero-setting-out-fine.webp') 65% center / cover no-repeat;
-  animation:facade-drawing 3.18s linear both;opacity:0
+  background:url('/assets/hero-setting-out-visible.webp') 65% center / cover no-repeat;
+  filter:drop-shadow(0 0 1px #07242eb3) drop-shadow(0 0 2px #77f1ce70);
+  animation:facade-drawing 2.15s cubic-bezier(.27,.6,.36,1) both
  }
  .hero-motion-input:checked~.hero-landscape .hero-drawing{visibility:hidden;animation:none}
 }
 @media(max-width:850px){.hero-drawing{background-position:73% center}}
 @keyframes facade-drawing{
- 0%{clip-path:inset(0 100% 0 0);opacity:0;animation-timing-function:cubic-bezier(.2,.62,.36,1)}
- 15%{opacity:1}
- 48%,60%{clip-path:inset(0);opacity:1}
- 100%{clip-path:inset(0 0 0 100%);opacity:0}
+ from{clip-path:inset(0 100% 0 0)}
+ to{clip-path:inset(0)}
 }
