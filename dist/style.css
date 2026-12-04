@@ -705,3 +705,53 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
  .hero-reveal span:nth-child(2){--lhs:43%;--rhs:72%;--bottom-left:29%;--bottom-right:58%}
  .hero-reveal span:nth-child(3){--lhs:72%;--rhs:100%;--bottom-left:58%;--bottom-right:100%}
 }
+
+/* Let visitors step through the same stone job without leaving the hero. */
+.hero-band .hero{display:grid;align-items:center;gap:clamp(30px,5vw,65px)}
+.hero-job{
+ width:min(100%,390px);isolation:isolate;padding:clamp(18px,2.05vw,27px);
+ border:1px solid #c4e9de69;border-radius:22px;color:#f6fbfa;
+ background:linear-gradient(145deg,#253d48f5,#101b23fa 66%);box-shadow:0 24px 64px #08131ca8
+}
+.hero-job-head h2{font-size:clamp(26px,2.35vw,36px);letter-spacing:-.045em;line-height:1.02;margin:0 0 .44rem}
+.hero-job-head p{font-size:13px;color:#c1d4d9;margin:0 0 18px}
+.hero-job-switch{min-width:0;border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.hero-job-switch label{
+ color:#c4d9df;font-size:14px;line-height:1.2;font-weight:650;text-align:center;
+ cursor:pointer;padding:10px 4px;border:1px solid #7f9ba34d;border-radius:8px;background:#0e1d25
+}
+.hero-job-switch label:hover{background:#284651;color:#f3ffff}
+.hero-job-switch input:focus-visible+label{outline:2px solid #f4c2aa;outline-offset:2px}
+.hero-job-switch input:checked+label{background:#b2fbe3;border-color:#b2fbe3;color:#10252a}
+.hero-job-scenes{grid-column:1/-1;display:grid;margin-top:7px;padding-top:12px;border-top:1px solid #63828b59}
+.hero-job-scene{
+ --stage:#aff8e3;grid-area:1/1;visibility:hidden;padding-top:1px;color:#d6e2e5;
+ display:flex;flex-direction:column;gap:7px
+}
+#hero-job-quote:checked~.hero-job-scenes #hero-quote-scene,
+#hero-job-cast:checked~.hero-job-scenes #hero-cast-scene,
+#hero-job-despatch:checked~.hero-job-scenes #hero-despatch-scene{visibility:visible}
+#hero-cast-scene{--stage:#ffcba2}
+#hero-despatch-scene{--stage:#a8d9ff}
+.hero-job .hero-job-status{font-size:13px;line-height:1.35;font-weight:650;color:var(--stage);margin:0}
+.hero-job-status::before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:currentColor;vertical-align:1px}
+.hero-job .hero-job-result{margin:0;color:var(--stage);font:600 clamp(41px,4.2vw,65px)/1 var(--heading);letter-spacing:-.055em}
+.hero-job-result small{font:600 15px/1.25 var(--body);letter-spacing:0;color:#f0f7f8}
+.hero-job-scene p:last-child{margin:0;font-size:14px;line-height:1.42}
+@media(min-width:960px){
+ .hero-band .hero{grid-template-columns:minmax(0,1fr) minmax(282px,30%);gap:clamp(24px,3.5vw,56px)}
+ .hero-band .hero h1{font-size:clamp(68px,8.9vw,143px)}
+ .hero-job{justify-self:end;align-self:center}
+}
+@media(max-width:959px){
+ .hero-band .hero{padding-bottom:68px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero-job{animation:hero-job-arrives .62s cubic-bezier(.16,.78,.26,1) .64s backwards}
+ .hero-job-switch label{transition:background .2s,color .2s}
+ .hero-motion-input:checked~.hero .hero-job{animation:none}
+}
+@keyframes hero-job-arrives{
+ from{opacity:.25;transform:translateY(17px)}
+ to{opacity:1;transform:none}
+}
