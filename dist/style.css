@@ -524,92 +524,25 @@ main:has(.pricing-section)>.page-heading h1{font-size:clamp(45px,7.7vw,96px);let
 .enquiry-fields:not(:has([data-billing-preference]:not([hidden]))) label:has(#plan){grid-column:1/-1}
 
 
-/* A three-piece cast-stone sculpture, lit against the architectural photograph. */
-.hero-sculpture{
- --unit:clamp(1px,.118vw,1.85px);
- position:absolute;z-index:-1;right:clamp(15px,6vw,120px);top:50%;
- width:min(43vw,620px);height:min(40vw,540px);translate:0 -50%;
- pointer-events:none;isolation:isolate
-}
-.sculpture-aura,.sculpture-shadow{position:absolute;pointer-events:none}
-.sculpture-aura{inset:-9% -6%;background:radial-gradient(ellipse,#ed9f573e 1%,#d5994e24 29%,transparent 64%)}
-.sculpture-shadow{inset:auto 8% 4%;height:24%;background:radial-gradient(ellipse,#040a10b5,transparent 68%);transform:rotate(-6deg)}
-.sculpture-world,.sculpture-turn,.sculpture-angle,.stone-course{position:absolute;inset:0;transform-style:preserve-3d}
-.sculpture-world{perspective:calc(690 * var(--unit))}
-.sculpture-angle{transform:rotateX(-19deg) rotateY(-31deg)}
-.stone-course{
- --w:calc(var(--width) * var(--unit));--h:calc(51 * var(--unit));--d:calc(114 * var(--unit));
- --x:calc(var(--step) * var(--unit));--y:calc(var(--row) * var(--unit));
- transform:translate3d(var(--x),var(--y),0)
-}
-.stone-course:nth-child(1){--width:187;--step:37;--row:-53;--dx:92;--dy:-79;--dz:-32;--twist:14deg;--tint:#fff0ce}
-.stone-course:nth-child(2){--width:210;--step:3;--row:0;--dx:-93;--dy:5;--dz:56;--twist:-13deg;--tint:#ffe1b3}
-.stone-course:nth-child(3){--width:231;--step:-33;--row:53;--dx:63;--dy:81;--dz:30;--twist:12deg;--tint:#e5be99}
-.stone-face{
- position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);
- background:linear-gradient(142deg,#ffe3ba66,#63361768),url('/assets/stoneflow-cast-grain.webp') center / calc(91 * var(--unit)) auto, var(--tint);
- box-shadow:inset 0 1px 1px #fff5d3af,inset 0 -2px 4px #4b2d2870;border-radius:1px;backface-visibility:hidden
-}
-.stone-face--front{transform:translate(-50%,-50%) translateZ(calc(var(--d) / 2))}
-.stone-face--back{transform:translate(-50%,-50%) rotateY(180deg) translateZ(calc(var(--d) / 2));filter:brightness(.65)}
-.stone-face--left,.stone-face--right{width:var(--d);filter:brightness(.68)}
-.stone-face--right{transform:translate(-50%,-50%) rotateY(90deg) translateZ(calc(var(--w) / 2))}
-.stone-face--left{transform:translate(-50%,-50%) rotateY(-90deg) translateZ(calc(var(--w) / 2))}
-.stone-face--top,.stone-face--bottom{height:var(--d)}
-.stone-face--top{transform:translate(-50%,-50%) rotateX(90deg) translateZ(calc(var(--h) / 2));filter:brightness(1.21)}
-.stone-face--bottom{transform:translate(-50%,-50%) rotateX(-90deg) translateZ(calc(var(--h) / 2));filter:brightness(.55)}
-.hero-band::before{background:linear-gradient(88deg,#101b25f5 0%,#101b25ed 28%,#10202bd4 57%,#17232ca8 100%)}
+/* Stagger the headline over the full-bleed photograph. */
 .hero-motion-input,.hero-motion-label{display:none}
 @media(prefers-reduced-motion:no-preference){
  .hero-band .hero-copy h1{animation:none}
  .hero-title-line{display:inline-block;animation:hero-line-in .88s cubic-bezier(.18,.75,.28,1) .16s backwards}
- .hero-title-line + br + .hero-title-line{animation-delay:.73s}
- .sculpture-angle{animation:stone-angle-in 1.72s cubic-bezier(.18,.68,.25,1) both}
- .stone-course{animation:stone-assemble 1.62s linear both}
- .sculpture-turn{animation:stone-idle 8s ease-in-out 1.75s infinite alternate}
- .sculpture-aura{animation:stone-catchlight 1.75s ease-out both}
- .hero-motion-input,.hero-motion-label{display:block}
- .hero-motion-label{position:absolute;z-index:1;right:clamp(16px,4vw,68px);bottom:13px;cursor:pointer;
-  color:#e5eeef;background:#15212ce8;padding:5px 10px;border:1px solid #c1d4dd69;border-radius:20px;font-size:11px}
- .hero-motion-input:focus-visible+.hero-motion-label{outline:2px solid #9ff1da;outline-offset:3px}
- .hero-motion-input:checked+.hero-motion-label{background:#183e41;color:#b7f2e4;border-color:#80ccbd}
- .hero-motion-input:checked~.hero-sculpture,.hero-motion-input:checked~.hero-sculpture *,
- .hero-motion-input:checked~.hero-landscape,.hero-motion-input:checked~.hero-landscape img,
- .hero-motion-input:checked~.hero .hero-copy,.hero-motion-input:checked~.hero .hero-title-line{animation:none}
+ .hero-title-line + br + .hero-title-line{animation-delay:.45s}
  @supports(animation-timeline:scroll()){
-  .hero-sculpture{animation:sculpture-passes linear both;animation-timeline:scroll(root block);animation-range:0px 80vh}
+  .hero-motion-input,.hero-motion-label{display:block}
+  .hero-motion-label{position:absolute;z-index:1;right:clamp(16px,4vw,68px);bottom:13px;cursor:pointer;
+   color:#e5eeef;background:#15212ce8;padding:5px 10px;border:1px solid #c1d4dd69;border-radius:20px;font-size:11px}
+  .hero-motion-input:focus-visible+.hero-motion-label{outline:2px solid #9ff1da;outline-offset:3px}
+  .hero-motion-input:checked+.hero-motion-label{background:#183e41;color:#b7f2e4;border-color:#80ccbd}
+  .hero-motion-input:checked~.hero-landscape,.hero-motion-input:checked~.hero-landscape img,
+  .hero-motion-input:checked~.hero .hero-copy,.hero-motion-input:checked~.hero .hero-title-line{animation:none}
  }
 }
 @keyframes hero-line-in{
  from{transform:translate3d(0,.38em,0);opacity:.28}
  to{transform:translate3d(0,0,0);opacity:1}
-}
-@keyframes stone-angle-in{
- 0%{transform:rotateX(-9deg) rotateY(-61deg) scale(.78)}
- 100%{transform:rotateX(-19deg) rotateY(-31deg) scale(1)}
-}
-@keyframes stone-assemble{
- 0%{transform:translate3d(var(--x),var(--y),0);animation-timing-function:cubic-bezier(.22,.74,.24,1)}
- 51%{transform:translate3d(calc((var(--step) + var(--dx)) * var(--unit)),calc((var(--row) + var(--dy)) * var(--unit)),calc(var(--dz) * var(--unit))) rotateY(var(--twist));animation-timing-function:cubic-bezier(.5,.05,.43,1)}
- 91%{transform:translate3d(var(--x),var(--y),0)}
- 95%{transform:translate3d(var(--x),calc(var(--y) - 1.5px),0)}
- 100%{transform:translate3d(var(--x),var(--y),0)}
-}
-@keyframes stone-idle{from{transform:rotateY(0)}to{transform:rotateY(10deg) rotateX(-3deg)}}
-@keyframes stone-catchlight{0%,55%{opacity:.26}85%{opacity:1}100%{opacity:.68}}
-@keyframes sculpture-passes{0%{transform:none;opacity:1}70%{opacity:.9}100%{transform:translate3d(22%, -42%,0) scale(1.23);opacity:0}}
-@media(min-width:851px) and (max-width:1140px){
- .hero-band .hero h1{font-size:clamp(62px,8.2vw,98px)}
- .hero-sculpture{right:2.4vw}
-}
-@media(max-width:850px){
- .hero-sculpture{--unit:clamp(.83px,.17vw,1.14px);top:22px;right:50%;translate:50% 0;width:min(94vw,520px);height:236px}
- .hero-band .hero{padding-top:273px;padding-bottom:74px}
- .hero-band::before{background:linear-gradient(180deg,#101b25b0 0%,#101b25cf 40%,#101b25ef 100%)}
-}
-@media(max-width:525px){
- .hero-sculpture{--unit:clamp(.7px,.202vw,1px);height:207px;top:17px}
- .hero-band .hero{padding-top:228px}
 }
 
 /* StoneFlow support */
