@@ -113,15 +113,19 @@ if (trialButtons.length) {
         }
       }
       const table = document.querySelector('[data-credit-packs]');
-      const rows = catalogue.ai_credit_packs.filter(pack => cents(pack.price_pence) && cents(pack.credit_pence)).map(pack => {
+      // Show packs as enquiries, using the plans' own allowance per enquiry, rounded to the nearest 5.
+      const rated = catalogue.plans.filter(plan => plan.ai_enquiries > 0 && plan.ai_allowance_pence > 0);
+      const penceEach = rated.length ? rated.reduce((sum, plan) => sum + plan.ai_allowance_pence / plan.ai_enquiries, 0) / rated.length : 0;
+      const rows = penceEach ? catalogue.ai_credit_packs.filter(pack => cents(pack.price_pence) && cents(pack.credit_pence)).map(pack => {
         const row = document.createElement('tr');
-        for (const value of [pack.price_pence, pack.credit_pence]) {
+        const enquiries = Math.max(5, Math.round(pack.credit_pence / penceEach / 5) * 5);
+        for (const text of [money(pack.price_pence), 'About ' + enquiries]) {
           const cell = document.createElement('td');
-          cell.textContent = money(value);
+          cell.textContent = text;
           row.append(cell);
         }
         return row;
-      });
+      }) : [];
       table.tBodies[0].replaceChildren(...rows);
       table.hidden = !rows.length;
     } catch {
