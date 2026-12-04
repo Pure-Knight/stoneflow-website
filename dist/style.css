@@ -324,3 +324,43 @@ main:has(.contact-grid)>.page-heading{padding-block:54px 40px}
  main:has(.pricing-section,.contact-grid)>.page-heading{padding-inline:24px}
  main:has(.contact-grid)>.page-heading{padding-block:38px 26px}
 }
+
+/* Keep movement tied to the first view and to scrolling. */
+@keyframes site-copy-in{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes site-product-in{
+ from{opacity:.35;transform:translate(14px,22px) scale(.97)}
+ to{opacity:1;transform:none}
+}
+@keyframes site-photo-in{
+ from{background-position:52% 47%}
+ to{background-position:center 47%}
+}
+@keyframes site-card-in{
+ from{opacity:.55;transform:translateY(18px)}
+ to{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero-copy>*{animation:site-copy-in .64s cubic-bezier(.2,.75,.25,1) backwards}
+ .hero-copy h1{animation-delay:90ms}
+ .hero-copy .lead{animation-delay:160ms}
+ .hero-copy .actions{animation-delay:230ms}
+ .hero-copy .trial-note{animation-delay:300ms}
+ .hero-visual{animation:site-product-in .95s cubic-bezier(.2,.75,.25,1) 110ms backwards}
+ main:has(.pricing-section,.contact-grid)>.page-heading h1{animation:site-copy-in .55s ease-out backwards}
+ @media(min-width:701px){.hero-band{animation:site-photo-in 1.35s cubic-bezier(.2,.75,.25,1)}}
+ @supports(animation-timeline:view()){
+  .problem .cards>article,.flow>li,.workflow-shots>article{
+   animation:site-card-in linear backwards;
+   animation-timeline:view();
+   animation-range:entry 0% entry 65%;
+  }
+  .problem .cards>article:focus-within,.flow>li:focus-within,.workflow-shots>article:focus-within{animation:none}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hero-band :is(.button,.text-link),.problem .cards>article,.workflow-shots>article{transition:none}
+}
