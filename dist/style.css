@@ -715,7 +715,7 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
  content:'';position:absolute;z-index:-1;inset:-13% -12% -14%;
  background:radial-gradient(ellipse at 53% 50%,#101f2ae8,#132831b0 46%,transparent 74%);pointer-events:none
 }
-.hero-flow-map{--flow-cycle:8.1s;display:block;width:100%;height:auto;overflow:visible}
+.hero-flow-map{--flow-cycle:5s;display:block;width:100%;height:auto;overflow:visible}
 .hero-flow-map text{
  text-anchor:middle;font:600 21px/1 var(--heading);letter-spacing:-.015em;fill:#f0faf7;
  paint-order:stroke;stroke:#14252fd9;stroke-width:3px;stroke-linejoin:round
@@ -727,11 +727,11 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 .flow-node{fill:#1b373e;stroke:#c5eae0;stroke-width:2px}
 .flow-node-light{fill:#a9f5dd}
 .flow-stem{fill:none;stroke:#aad4ccad;stroke-width:1.5px}
-.flow-estimate{--flow-delay:0.28s}
-.flow-order{--flow-delay:1.49s}
-.flow-production{--flow-delay:2.68s}
-.flow-delivery{--flow-delay:5.32s}
-.flow-invoice{--flow-delay:6.53s}
+.flow-estimate{--flow-delay:0.17s}
+.flow-order{--flow-delay:0.92s}
+.flow-production{--flow-delay:1.65s}
+.flow-delivery{--flow-delay:3.28s}
+.flow-invoice{--flow-delay:4.03s}
 @media(prefers-reduced-motion:no-preference){
  .flow-route-live{animation:trace-job-route var(--flow-cycle) linear infinite both}
  .flow-node-light{animation:activate-flow-node var(--flow-cycle) linear var(--flow-delay) infinite both}
@@ -776,7 +776,7 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 @media(prefers-reduced-motion:no-preference){
  .flow-node-ripple{animation:flow-handoff-ripple var(--flow-cycle) ease-out var(--flow-delay) infinite both}
  .flow-step > text{animation:flow-handoff-label var(--flow-cycle) ease-out var(--flow-delay) infinite both}
- .flow-step > .flow-icon{animation:flow-handoff-art var(--flow-cycle) ease-out var(--flow-delay) infinite both}
+ .flow-step .flow-icon image{transform-box:fill-box;transform-origin:center;animation:flow-handoff-art var(--flow-cycle) ease-in-out var(--flow-delay) infinite both}
 }
 @keyframes flow-handoff-ripple{
  0%{opacity:0;transform:scale(.78)}
@@ -788,11 +788,11 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
  4%,8%{fill:#ffe3bf}
 }
 @keyframes flow-handoff-art{
- 0%,16%,100%{translate:0 0;filter:none}
- 5%,8%{translate:0 -4px;filter:drop-shadow(0 0 3px #a9f5dd86)}
+ 0%,16%,100%{transform:scale(1);filter:drop-shadow(0 3px 4px #07171e90)}
+ 5%,8%{transform:scale(1.13);filter:drop-shadow(0 4px 6px #a9f5dd65)}
 }
 
-.flow-pickpack{--flow-delay:4.12s}
+.flow-pickpack{--flow-delay:2.54s}
 
 
 
