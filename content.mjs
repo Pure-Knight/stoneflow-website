@@ -223,7 +223,7 @@ const home = `
      <g class="flow-step flow-delivery" transform="translate(320 335)">
       <path class="flow-stem" d="M0-14v-23"/>
       <g class="flow-icon" transform="translate(0 -77)">
-       <image href="/assets/hero-iso-delivery.webp" x="-82" y="-62" width="164" height="113" preserveAspectRatio="xMidYMid meet"/>
+       <image href="/assets/hero-iso-delivery.webp" x="-70" y="-45" width="140" height="96" preserveAspectRatio="xMidYMid meet"/>
       </g>
       <circle class="flow-node-ripple" r="9"/><circle class="flow-node" r="9"/><circle class="flow-node-light" r="4"/>
       <text y="40">Delivery</text>
