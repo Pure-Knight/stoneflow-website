@@ -128,7 +128,7 @@ function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-process-3d"><script defer src="/site.js?v=stone-support"></script>${id === 'home' ? '<script defer src="/stone-process-3d.js?v=1"></script>' : ''}${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-cinematic-opening"><script defer src="/site.js?v=stone-support"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -159,16 +159,13 @@ const workflowStory = `<section class="workflow-story" id="workflow" aria-labell
 const home = `
 <section class="hero-band" aria-labelledby="home-title">
   <input class="hero-motion-input sr-only" type="checkbox" id="hero-motion">
-  <label class="hero-motion-label" for="hero-motion">Pause the 3D animation</label>
+  <label class="hero-motion-label" for="hero-motion">Pause background motion</label>
   <div class="hero-landscape" aria-hidden="true"><div class="hero-landscape-frame">
    <picture>
    <img src="/assets/architectural-hero-1600.webp" srcset="/assets/architectural-hero-840.webp 840w, /assets/architectural-hero-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high">
    </picture>
   </div></div>
-  <div class="hero-stone-scene" data-stone-scene aria-hidden="true">
-   <canvas width="640" height="480"></canvas>
-   <div class="hero-stone-caption" data-stone-caption><strong>Estimate</strong><span>1,200 × 450 mm · cill profile</span></div>
-  </div>
+  <div class="hero-reveal" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="hero wrap">
    <div class="hero-copy">
     <p class="eyebrow">Cast stone · GRC · Natural stone</p>
