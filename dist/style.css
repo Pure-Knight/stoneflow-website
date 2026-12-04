@@ -801,3 +801,4 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 .flow-icon{--drawing-edge:#c6f0df;--drawing-accent:#f4c99e;--drawing-muted:#83b3ae}
 
 .flow-icon image{filter:drop-shadow(0 3px 4px #07171e90)}
+.hero h1 .eyebrow{display:block;font:700 12px/1.6 var(--body);letter-spacing:.14em;margin:0 0 18px;animation:none}
