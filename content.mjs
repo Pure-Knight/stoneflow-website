@@ -128,7 +128,7 @@ function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-cinematic-opening"><script defer src="/site.js?v=stone-support"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-follow-a-job"><script defer src="/site.js?v=stone-support"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -174,6 +174,38 @@ const home = `
     <div class="actions">${trialButton()}<a class="text-link" href="#workflow">See it in action <span aria-hidden="true">↓</span></a><a class="text-link" data-trial-open hidden href="/contact/">Talk to us</a></div>
     ${trialNote}
    </div>
+   <section class="hero-job" aria-labelledby="hero-job-heading">
+    <header class="hero-job-head">
+     <h2 id="hero-job-heading">Follow a stone job</h2>
+     <p>Example job · 48 cast-stone cills</p>
+    </header>
+    <fieldset class="hero-job-switch">
+     <legend class="sr-only">Choose a job stage</legend>
+     <input class="sr-only" type="radio" name="hero-job-stage" id="hero-job-quote" aria-controls="hero-quote-scene" checked>
+     <label for="hero-job-quote">Quote</label>
+     <input class="sr-only" type="radio" name="hero-job-stage" id="hero-job-cast" aria-controls="hero-cast-scene">
+     <label for="hero-job-cast">Cast</label>
+     <input class="sr-only" type="radio" name="hero-job-stage" id="hero-job-despatch" aria-controls="hero-despatch-scene">
+     <label for="hero-job-despatch">Despatch</label>
+     <div class="hero-job-scenes">
+      <div id="hero-quote-scene" class="hero-job-scene">
+       <p class="hero-job-status">Quote accepted</p>
+       <p class="hero-job-result">48 <small>cills quoted</small></p>
+       <p>Build the quote from a product schedule and send it to the customer for online acceptance.</p>
+      </div>
+      <div id="hero-cast-scene" class="hero-job-scene">
+       <p class="hero-job-status">Production complete</p>
+       <p class="hero-job-result">48 <small>of 48 made</small></p>
+       <p>Release the order in call-offs, then mark each piece made against its works order.</p>
+      </div>
+      <div id="hero-despatch-scene" class="hero-job-scene">
+       <p class="hero-job-status">Despatched</p>
+       <p class="hero-job-result">2 <small>pallets scanned</small></p>
+       <p>Scan the packed pieces onto their pallets and confirm which pallets went on the load.</p>
+      </div>
+     </div>
+    </fieldset>
+   </section>
   </div>
  </section>
  <div class="material-strip"><div class="wrap"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><div>Natural stone <i>+</i> Wetcast <i>+</i> Semi-dry <i>+</i> GRC</div></div></div>
