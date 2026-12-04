@@ -9,22 +9,16 @@ export const supportEmail = 'mailto:info@pureknight.co.uk?subject=StoneFlow%20su
 export const demo = '/contact/?intent=demo';
 export const pilot = '/contact/?intent=pilot';
 export const arrow = '<span aria-hidden="true">↗</span>';
-const money = amount => `£${amount.toLocaleString('en-GB', {minimumFractionDigits: Number.isInteger(amount) ? 0 : 2})}`;
 
-// Launch packaging approved 4 December 2026 and enforced in the app (SF-PLAT-02). Every plan includes AI usage worth
-// 10% of its monthly fee, described as AI-read enquiries (the app's estimate of about 32p per enquiry, rounded down).
+// Billing amounts and AI allowances are loaded from StoneFlow’s published Stripe catalogue.
 export const plans = [
-  {id:'starter', name:'Starter', price:99, desc:'For teams quoting bespoke pieces and repeat products.', limits:['250', '500', '2 GB'],
-    summary:['Product library, material rates and mould charges', 'Branded quotations, revisions and online acceptance', 'Projects, customers, project email and tasks', 'Sales orders with acknowledgements', 'AI reads enquiries, drawings and scans, with a second check', 'About 30 AI-read enquiries a month', 'Two-factor sign-in, roles and activity log']},
-  {id:'professional', name:'Professional', price:199, desc:'For estimators handling repeat enquiries, drawings and larger sites.', limits:['1,000', '2,500', '10 GB'],
-    summary:['Everything in Starter', 'Multi-plot and house-type quotations', 'Customer PO check and order revisions', 'Scheduled quotation follow-ups', 'About 60 AI-read enquiries a month']},
-  {id:'business', name:'Business', price:449, desc:'For teams managing production, stock, deliveries and accounts.', limits:['5,000', '10,000', '50 GB'],
-    summary:['Everything in Professional', 'Call-offs, works orders, production planning, QC and stock', 'Piece labels, pick-and-pack and delivery runs', 'Invoicing, statements, reminders and retentions', 'Online invoice payments and cash-flow forecast', 'About 140 AI-read enquiries a month']},
+  {id:'starter', name:'Starter', desc:'For teams quoting bespoke pieces and repeat products.', limits:['250', '500', '2 GB'],
+    summary:['Product library, material rates and mould charges', 'Branded quotations, revisions and online acceptance', 'Projects, customers, project email and tasks', 'Sales orders with acknowledgements', 'AI reads enquiries, drawings and scans, with a second check', 'Two-factor sign-in, roles and activity log']},
+  {id:'professional', name:'Professional', desc:'For estimators handling repeat enquiries, drawings and larger sites.', limits:['1,000', '2,500', '10 GB'],
+    summary:['Everything in Starter', 'Multi-plot and house-type quotations', 'Customer PO check and order revisions', 'Scheduled quotation follow-ups']},
+  {id:'business', name:'Business', desc:'For teams managing production, stock, deliveries and accounts.', limits:['5,000', '10,000', '50 GB'],
+    summary:['Everything in Professional', 'Call-offs, works orders, production planning, QC and stock', 'Piece labels, pick-and-pack and delivery runs', 'Invoicing, statements, reminders and retentions', 'Online invoice payments and cash-flow forecast']},
 ];
-const enquiries = {starter:30, professional:60, business:140};
-plans.forEach(plan => { plan.ai = plan.price / 10; plan.enquiries = enquiries[plan.id]; });
-const packs = [25, 50];
-const markup = 1.5;
 
 // Full feature list by area. Columns: Starter, Professional, Business.
 const Y = 'y', N = 'n';
@@ -132,7 +126,7 @@ function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=palette-b-202612"><script defer src="/site.js?v=palette-b-202612"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=palette-b-202612"><script defer src="/site.js?v=shared-pricing-1"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -172,7 +166,7 @@ const home = `
   'Draft one schedule per house type and combine them by plot',
   'Teach it your abbreviations with a workspace and customer dictionary',
   'Customer amendments are compared with the quotation they replied to',
-])}<p class="small-print">AI import is on every plan, with about 30, 60 or 140 AI-read enquiries a month included. You can also work from your product library, Excel paste and CSV import.</p></div>
+])}<p class="small-print">AI import is on every plan. <a href="/pricing/#g-allowances">Compare the included AI allowances</a>. You can also work from your product library, Excel paste and CSV import.</p></div>
 <div class="feature-shot">${shot('quotations', 'Quotations', 'StoneFlow quotation register with status tabs, project references and quote values')}</div></section>
 
 <section class="section workflow"><div class="wrap"><div class="section-heading"><h2>Quotations customers<br>can say yes to.</h2><p>Issue a branded PDF and a private online page. The customer can download it, ask a question, request changes, or accept with their purchase order.</p></div><div class="workflow-shots">
@@ -209,23 +203,23 @@ const home = `
 <section class="closing wrap"><div><h2>See it on a job<br>like yours.</h2><p>Send us a recent enquiry and tell us how you quote and release work. We’ll walk through it in StoneFlow.</p></div><div>${button('Book a demo')}<a class="text-link" href="/pricing/">Compare plans ${arrow}</a></div></section>`;
 
 const cell = value => value === Y ? '<td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td>' : value === N ? '<td><span class="no" aria-hidden="true">—</span><span class="sr-only">Not included</span></td>' : `<td>${value}</td>`;
-const planHead = `<thead><tr><th scope="col"><span class="sr-only">Feature</span></th>${plans.map(plan => `<th scope="col">${plan.name}</th>`).join('')}</tr></thead>`;
+const planHead = `<thead><tr><th scope="col"><span class="sr-only">Feature</span></th>${plans.map(plan => `<th scope="col" data-catalogue-name="${plan.id}">${plan.name}</th>`).join('')}</tr></thead>`;
 const groupTable = (id, title, rows, note = '') => `<section class="feature-group" aria-labelledby="g-${id}"><h3 id="g-${id}">${title}${note}</h3><table>${planHead}<tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${label}</th>${cells.map(cell).join('')}</tr>`).join('')}</tbody></table></section>`;
 const planArt = plan => `<div class="plan-art plan-art--${plan.id}" aria-hidden="true"><i></i><i></i><i></i></div>`;
-const cards = plans.map((plan, index) => `<article class="plan ${index === 1 ? 'featured' : ''}">
-${planArt(plan)}<h2 class="plan-name">${plan.name}</h2><p class="plan-desc">${plan.desc}</p><p class="price" data-monthly="${plan.price}"><span>${money(plan.price)}</span> / month</p><p class="plan-meta" data-billing-note>Per company workspace · excluding VAT</p>
-${button('Book a demo', `${demo}&amp;plan=${plan.id}`, index === 1 ? '' : 'outline', `Book a demo about the ${plan.name} plan`)}${tick(plan.summary)}<a class="plan-more" href="#features">See every feature</a></article>`).join('');
+const cards = plans.map((plan, index) => `<article class="plan ${index === 1 ? 'featured' : ''}" data-catalogue-plan="${plan.id}">
+${planArt(plan)}<h2 class="plan-name" data-catalogue-name="${plan.id}">${plan.name}</h2><p class="plan-desc">${plan.desc}</p><p class="price" data-plan-price>Ask for pricing</p><p class="plan-meta" data-billing-note>Per company workspace · excluding VAT</p>
+${button('Book a demo', `${demo}&amp;plan=${plan.id}`, index === 1 ? '' : 'outline', `Book a demo about the ${plan.name} plan`)}${tick(plan.summary)}<p data-ai-plan="${plan.id}" hidden></p><a class="plan-more" href="#features">See every feature</a></article>`).join('');
 const allowances = [
   ['Emails per month (quotations and follow-ups are always sent)', ...plans.map(plan => plan.limits[0])],
   ['File saves per month', ...plans.map(plan => plan.limits[1])],
   ['Retained attachment storage', ...plans.map(plan => plan.limits[2])],
-  ['AI-read enquiries included each month', ...plans.map(plan => `About ${plan.enquiries}`)],
-  ['AI credit packs (£25 and £50)', Y, Y, Y],
+  ['AI-read enquiries included each month', ...plans.map(plan => `<span data-ai-compare="${plan.id}">See plan</span>`)],
+  ['AI credit packs', Y, Y, Y],
 ];
-const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">PLANS AND PRICING</p><h1>StoneFlow plans and pricing</h1><p class="lead">UK pricing per company workspace, excluding VAT. Compare what each plan includes, from quotations to production and accounts.</p><p>${button('Start a trial', `${app}signup`)}</p></section>
-<section class="wrap pricing-section"><label class="billing-frequency">View pricing <select id="billing-frequency"><option value="month">Monthly</option><option value="year">Annual upfront</option></select></label><div class="plans">${cards}</div><p class="pricing-footnote">Annual upfront pricing covers 12 months for the price of 10 monthly payments, so Business is £4,490 a year. Usage and AI allowances stay monthly. Unlimited users on every plan, and no setup fee.</p></section>
+const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">PLANS AND PRICING</p><h1>StoneFlow plans and pricing</h1><p class="lead">UK pricing per company workspace, excluding VAT. Compare what each plan includes, from quotations to production and accounts.</p><p data-signup-link hidden>${button('Start a trial', `${app}signup`)}</p></section>
+<section class="wrap pricing-section"><label class="billing-frequency">View pricing <select id="billing-frequency" disabled><option value="month">Monthly</option><option value="year">Annual upfront</option></select></label><div class="plans">${cards}</div><p class="pricing-footnote">Annual upfront pricing covers 12 months. Usage and AI allowances stay monthly. Unlimited users on every plan, and no setup fee.</p></section>
 
-<section class="wrap section ai-pricing" aria-labelledby="ai-heading"><div><p class="eyebrow">AI ENQUIRY IMPORT</p><h2 id="ai-heading">AI on every plan, with credit when you need more.</h2><p>Every plan includes AI enquiry import: about ${plans[0].enquiries} AI-read enquiries a month on Starter, ${plans[1].enquiries} on Professional and ${plans[2].enquiries} on Business. Large scanned drawing packs use more than a short email. Administrators are emailed at 80% of the allowance.</p><p>Above the allowance, scans and photos are read with a standard model. From 120%, new enquiries are drafted without AI until the next month, unless you have credit.</p><p class="small-print">The allowance is AI usage worth 10% of the monthly fee (${plans.map(plan => money(plan.ai)).join(', ')}), measured at our AI cost.</p></div><div class="packs"><h3>AI credit packs</h3><p>Buy credit on any plan, at any time. It is used only after the monthly allowance and never expires. Credit is priced at ${markup}× our AI cost, and VAT is added at checkout.</p><table><thead><tr><th scope="col">Pack price</th><th scope="col">AI usage added</th></tr></thead><tbody>${packs.map(pack => `<tr><td>${money(pack)}</td><td>${money(Math.round(pack / markup * 100) / 100)}</td></tr>`).join('')}</tbody></table></div></section>
+<section class="wrap section ai-pricing" aria-labelledby="ai-heading"><div><p class="eyebrow">AI ENQUIRY IMPORT</p><h2 id="ai-heading">AI on every plan, with credit when you need more.</h2><p>Every plan includes AI enquiry import. Large scanned drawing packs use more than a short email. Administrators are emailed at 80% of the allowance.</p><p>Above the allowance, scans and photos are read with a standard model. From 120%, new enquiries are drafted without AI until the next month, unless you have credit.</p><p class="small-print">See the monthly allowances in the comparison below.</p></div><div class="packs"><h3>AI credit packs</h3><p>Buy credit on any plan, at any time. It is used only after the monthly allowance and never expires. VAT is added at checkout.</p><table data-credit-packs hidden><thead><tr><th scope="col">Pack price</th><th scope="col">AI usage added</th></tr></thead><tbody></tbody></table></div></section>
 
 <section class="wrap section compare" id="features"><div class="section-heading"><h2>Every feature, by plan.</h2><p>Production, QC, stock, labels and despatch are Business modules you can enable as needed. If you move to a smaller plan, records from features it doesn’t include stay available to view and export.</p></div><nav class="feature-nav" aria-label="Feature categories">${[...groups, {id:'allowances', title:'Monthly allowances'}].map(group => `<a href="#g-${group.id}">${group.title}</a>`).join('')}</nav><div class="feature-groups">${groups.map(group => groupTable(group.id, group.title, group.rows, group.optional ? tag('Optional module') : '')).join('')}${groupTable('allowances', 'Monthly allowances', allowances)}</div></section>
 
