@@ -128,7 +128,7 @@ function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-cinematic-opening"><script defer src="/site.js?v=stone-support"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-job-lifecycle"><script defer src="/site.js?v=stone-support"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -159,7 +159,7 @@ const workflowStory = `<section class="workflow-story" id="workflow" aria-labell
 const home = `
 <section class="hero-band" aria-labelledby="home-title">
   <input class="hero-motion-input sr-only" type="checkbox" id="hero-motion">
-  <label class="hero-motion-label" for="hero-motion">Pause background motion</label>
+  <label class="hero-motion-label" for="hero-motion">Pause hero animation</label>
   <div class="hero-landscape" aria-hidden="true"><div class="hero-landscape-frame">
    <picture>
    <img src="/assets/architectural-hero-1600.webp" srcset="/assets/architectural-hero-840.webp 840w, /assets/architectural-hero-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high">
@@ -170,10 +170,65 @@ const home = `
    <div class="hero-copy">
     <p class="eyebrow">Cast stone · GRC · Natural stone</p>
     <h1 id="home-title"><span class="hero-title-line">Let’s get this</span><br><em class="hero-title-line">set in stone.</em></h1>
-    <p class="lead">From the first quote to the last pallet. Job management for cast and natural stone.</p>
+    <p class="lead">One job, from estimate to invoice. Job management for cast and natural stone.</p>
     <div class="actions">${trialButton()}<a class="text-link" href="#workflow">See it in action <span aria-hidden="true">↓</span></a><a class="text-link" data-trial-open hidden href="/contact/">Talk to us</a></div>
     ${trialNote}
    </div>
+   <section class="hero-job-flow" aria-label="Example StoneFlow job">
+    <p class="sr-only">One example job moves from Estimate to Sales Order, Production, Delivery and Invoice.</p>
+    <div class="hero-job-motion" aria-hidden="true">
+     <div class="hero-job-mast"><span>Example job</span><strong>SF-0248</strong><span>Cast-stone cills</span></div>
+     <div class="hero-job-sheets">
+      <div class="job-sheet job-phase-estimate">
+       <div class="job-sheet-head"><strong>Estimate</strong><span>Prepared</span></div>
+       <div class="job-estimate-layout">
+        <svg class="job-cill-drawing" viewBox="0 0 238 86" aria-hidden="true">
+         <g fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M18 22v45M218 22v45M18 32h200M13 36l10-8m190 8 10-8"/>
+          <path d="M24 47h188v14H24zM24 56h188M31 61v6h174v-6"/>
+          <path d="M30 73h177" stroke-dasharray="3 4"/>
+         </g>
+         <text x="118" y="24" text-anchor="middle" fill="currentColor" font-size="11">1,200 mm</text>
+        </svg>
+        <dl><div><dt>Quantity</dt><dd>48</dd></div><div><dt>Net estimate</dt><dd>£2,304</dd></div></dl>
+       </div>
+      </div>
+      <div class="job-sheet job-phase-order">
+       <div class="job-sheet-head"><strong>Sales Order</strong><span>Confirmed</span></div>
+       <dl class="job-sheet-rows">
+        <div><dt>Customer PO</dt><dd>PO-3872</dd></div>
+        <div><dt>Confirmed quantity</dt><dd>48 cills</dd></div>
+       </dl>
+      </div>
+      <div class="job-sheet job-phase-production">
+       <div class="job-sheet-head"><strong>Production</strong><span>Ready for despatch</span></div>
+       <div class="job-production-count"><strong>48</strong> of 48 pieces cast</div>
+       <div class="job-production-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>2 pallets packed and scanned</p>
+      </div>
+      <div class="job-sheet job-phase-delivery">
+       <div class="job-sheet-head"><strong>Delivery</strong><span>Signed on site</span></div>
+       <dl class="job-sheet-rows">
+        <div><dt>Delivered quantity</dt><dd>48 cills</dd></div>
+        <div><dt>Proof of delivery</dt><dd>Signed</dd></div>
+       </dl>
+      </div>
+      <div class="job-sheet job-phase-invoice">
+       <div class="job-sheet-head"><strong>Invoice</strong><span>Draft ready</span></div>
+       <dl class="job-sheet-rows">
+        <div><dt>Delivered quantity</dt><dd>48 cills</dd></div>
+        <div><dt>Net invoice</dt><dd class="job-invoice-total">£2,304</dd></div>
+       </dl>
+      </div>
+     </div>
+     <ol class="hero-job-progress">
+      <li class="job-phase-estimate">Estimate</li>
+      <li class="job-phase-order">Sales Order</li>
+      <li class="job-phase-production">Production</li>
+      <li class="job-phase-delivery">Delivery</li>
+      <li class="job-phase-invoice">Invoice</li>
+     </ol>
+    </div>
+   </section>
   </div>
  </section>
  <div class="material-strip"><div class="wrap"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><div>Natural stone <i>+</i> Wetcast <i>+</i> Semi-dry <i>+</i> GRC</div></div></div>
