@@ -458,7 +458,10 @@ main:has(.pricing-section)>.page-heading h1{font-size:clamp(45px,7.7vw,96px);let
 /* Full-width architectural opening */
 .hero-band{isolation:isolate;display:grid;align-items:center;min-height:calc(100svh - 76px);background:#0e1a22;position:relative;overflow:hidden}
 .hero-landscape{position:absolute;z-index:-3;inset:-6% 0 -11%;display:block}
-.hero-landscape img{width:100%;height:100%;object-fit:cover;object-position:65% center;display:block}
+.hero-landscape-frame{position:absolute;inset:0}
+.hero-landscape picture,.hero-landscape img{width:100%;height:100%;display:block}
+.hero-landscape img{object-fit:cover;object-position:65% center}
+.hero-drawing{display:none}
 .hero-band::before,.hero-band::after{content:'';display:block;position:absolute;z-index:-2;inset:0;pointer-events:none;mask-image:none}
 .hero-band::before{background:linear-gradient(88deg,#101b25f5 0%,#101b25db 26%,#10202b8a 53%,#13263017 79%)}
 .hero-band::after{background:linear-gradient(0deg,#101b27 0%,transparent 31%)}
@@ -477,7 +480,7 @@ main:has(.pricing-section)>.page-heading h1{font-size:clamp(45px,7.7vw,96px);let
 @media(prefers-reduced-motion:no-preference){
  .hero-landscape{animation:land-reveal 1.3s cubic-bezier(.17,.62,.28,1) both}
  @supports(animation-timeline:scroll()){
-  .hero-landscape img{animation:land-drift linear both;animation-timeline:scroll(root block);animation-range:0px 95vh}
+  .hero-landscape-frame{animation:land-drift linear both;animation-timeline:scroll(root block);animation-range:0px 95vh}
   .hero-band .hero-copy{animation:hero-copy-drift linear both;animation-timeline:scroll(root block);animation-range:0px 80vh}
  }
 }
@@ -536,7 +539,8 @@ main:has(.pricing-section)>.page-heading h1{font-size:clamp(45px,7.7vw,96px);let
    color:#e5eeef;background:#15212ce8;padding:5px 10px;border:1px solid #c1d4dd69;border-radius:20px;font-size:11px}
   .hero-motion-input:focus-visible+.hero-motion-label{outline:2px solid #9ff1da;outline-offset:3px}
   .hero-motion-input:checked+.hero-motion-label{background:#183e41;color:#b7f2e4;border-color:#80ccbd}
-  .hero-motion-input:checked~.hero-landscape,.hero-motion-input:checked~.hero-landscape img,
+  .hero-motion-input:checked~.hero-landscape,
+  .hero-motion-input:checked~.hero-landscape :is(.hero-landscape-frame,.hero-drawing),
   .hero-motion-input:checked~.hero .hero-copy,.hero-motion-input:checked~.hero .hero-title-line{animation:none}
  }
 }
@@ -651,3 +655,20 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 .support-points h3{color:#fff;font-size:19px;margin-bottom:4px}
 .support-points p{margin:0;font-size:15px;color:var(--on-dark-muted);line-height:1.6}
 @media(max-width:860px){.plan-support{grid-template-columns:1fr;margin-top:48px;border-radius:20px}}
+
+/* Let construction lines trace the stone façade, then reveal its colour. */
+@media(prefers-reduced-motion:no-preference){
+ .hero-drawing{
+  display:block;position:absolute;inset:0;pointer-events:none;
+  background:url('/assets/hero-setting-out.webp') 65% center / cover no-repeat;
+  animation:facade-drawing 3.18s linear both;opacity:0
+ }
+ .hero-motion-input:checked~.hero-landscape .hero-drawing{visibility:hidden;animation:none}
+}
+@media(max-width:850px){.hero-drawing{background-position:73% center}}
+@keyframes facade-drawing{
+ 0%{clip-path:inset(0 100% 0 0);opacity:0;animation-timing-function:cubic-bezier(.2,.62,.36,1)}
+ 15%{opacity:1}
+ 48%,60%{clip-path:inset(0);opacity:1}
+ 100%{clip-path:inset(0 0 0 100%);opacity:0}
+}
