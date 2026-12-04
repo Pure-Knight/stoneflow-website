@@ -112,7 +112,7 @@ export const groups = [
 
 const brand = (mark = 'stoneflow-mark') => `<a class="brand" href="/" aria-label="StoneFlow home"><img src="/assets/${mark}.svg" width="40" height="40" alt=""><span>StoneFlow<small>BY PURE KNIGHT</small></span></a>`;
 export const button = (label, href = demo, classes = '', aria = '') => `<a class="button ${classes}" href="${href}"${aria ? ` aria-label="${aria}"` : ''}>${label} ${arrow}</a>`;
-const trialButton = (label = 'Talk to us', classes = '', plan = '') => `<a class="button ${classes}" data-trial-cta${plan ? ` data-trial-plan="${plan}"` : ''} href="/contact/${plan ? '?plan='+plan : ''}"><span class="button-label">${label}</span> ${arrow}</a>`;
+const trialButton = (label = 'Talk to us', classes = '', plan = '') => `<a class="button ${classes}" data-trial-cta${plan ? ` data-trial-plan="${plan}"` : ''} href="/contact/${plan ? '?intent=trial&amp;plan='+plan+'#enquiry-form' : ''}"><span class="button-label">${label}</span> ${arrow}</a>`;
 const trialNote = '<p class="trial-note" data-trial-open hidden>14-day free trial for eligible companies. Your paid plan starts automatically unless you cancel before the trial ends.</p>';
 const nav = (id, label, href, current) => `<a href="${href}"${id === current ? ' aria-current="page"' : ''}>${label}</a>`;
 const header = current => `<a class="skip" href="#main">Skip to content</a><header class="header"><div class="wrap nav">${brand()}<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation">${nav('home', 'Product', '/', current)}${nav('pricing', 'Pricing', '/pricing/', current)}<a href="/#pilot">Founding clients</a>${nav('contact', 'Contact', '/contact/', current)}<span class="nav-divider"></span><a href="${app}" class="login">Log in ${arrow}</a>${trialButton('Talk to us', 'small')}</nav></div></header>`;
@@ -128,7 +128,7 @@ function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-motion"><script defer src="/site.js?v=stone-motion"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-editorial"><script defer src="/site.js?v=stone-editorial"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -157,28 +157,21 @@ const workflowStory = `<section class="workflow-story" id="workflow" aria-labell
  </div></section>`;
 
 const home = `
-<div class="hero-band"><section class="hero wrap">
-  <div class="hero-copy"><p class="eyebrow pill"><span></span>CAST STONE · GRC · NATURAL STONE</p><h1>Draw it.<br>Make it.<br><em>Move it.</em></h1><p class="lead">Job management for cast stone and bespoke natural stone. Quote one-off pieces, repeat products and multi-plot schedules, then carry the agreed quantities right through to invoicing.</p><div class="actions">${trialButton()}<a class="text-link" href="#workflow">See the workflow</a><a class="text-link" data-trial-open hidden href="/contact/">Talk to us</a></div>${trialNote}</div>
-  <section class="motion-demo" aria-label="See a cast stone piece move through StoneFlow" data-stone-demo data-scene="draw">
-   <div class="motion-stage">
-    <div class="motion-stage-top"><span>Piece P000501</span><strong data-scene-label>Drawing</strong></div>
-    <div class="motion-grid" aria-hidden="true"></div>
-    <div class="motion-drawing" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="motion-piece"><img class="cast-stone" src="/assets/cast-stone-cill.webp" alt="Pale cast stone window cill" width="1000" height="249" fetchpriority="high"><span class="motion-piece-label" aria-hidden="true"><img src="/assets/workflow-piece-qr.png" width="42" height="42" alt="">P000501</span></div>
-    <div class="motion-scan" aria-hidden="true"></div>
-    <div class="motion-status"><span class="motion-status-dot" aria-hidden="true"></span><div><strong data-scene-status>Ready to make</strong><small data-scene-detail>Window cill · South elevation</small></div></div>
+<section class="hero-band" aria-labelledby="home-title">
+  <picture class="hero-landscape" aria-hidden="true">
+   <img src="/assets/architectural-hero-1600.webp" srcset="/assets/architectural-hero-840.webp 840w, /assets/architectural-hero-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high">
+  </picture>
+  <div class="hero wrap">
+   <div class="hero-copy">
+    <p class="eyebrow">Cast stone · GRC · Natural stone</p>
+    <h1 id="home-title">Let’s get this<br><em>set in stone.</em></h1>
+    <p class="lead">Job management for cast and natural stone. Keep quotes, production and deliveries together before the paperwork gets monumental.</p>
+    <div class="actions">${trialButton()}<a class="text-link" href="#workflow">See how it works <span aria-hidden="true">↓</span></a><a class="text-link" data-trial-open hidden href="/contact/">Talk to us</a></div>
+    ${trialNote}
    </div>
-   <div class="motion-controls" hidden>
-    <div class="motion-steps" role="group" aria-label="Choose a workflow stage">
-     <button type="button" data-scene-step="0" aria-pressed="true">Draw</button>
-     <button type="button" data-scene-step="1" aria-pressed="false">Scan</button>
-     <button type="button" data-scene-step="2" aria-pressed="false">Pack</button>
-    </div>
-    <button type="button" class="motion-pause" data-scene-play aria-label="Pause workflow animation"><span aria-hidden="true">Ⅱ</span></button>
-   </div>
-  </section>
-</section></div>
-<div class="material-strip"><div class="wrap"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><div>Natural stone <i>+</i> Wetcast <i>+</i> Semi-dry <i>+</i> GRC</div></div></div>
+  </div>
+ </section>
+ <div class="material-strip"><div class="wrap"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><div>Natural stone <i>+</i> Wetcast <i>+</i> Semi-dry <i>+</i> GRC</div></div></div>
 
 ${workflowStory}
 
@@ -239,7 +232,7 @@ const groupTable = (id, title, rows, note = '') => `<section class="feature-grou
 const planArt = plan => `<div class="stone-stack" aria-hidden="true">${Array.from({length:{starter:1,professional:2,business:3}[plan.id]},()=>'<img src="/assets/cast-stone-cill.webp" width="1000" height="249" alt="" loading="lazy" decoding="async">').join('')}</div>`;
 const cards = plans.map((plan, index) => `<article class="plan ${index === 1 ? 'featured' : ''}" data-catalogue-plan="${plan.id}">
 <div class="plan-heading"><h2 class="plan-name" data-catalogue-name="${plan.id}">${plan.name}</h2>${planArt(plan)}</div><p class="price" data-plan-price data-loading><span class="sr-only">Loading prices…</span></p><noscript><p>Enable JavaScript to see current prices or <a href="/contact/">talk to us</a>.</p></noscript><p class="plan-meta" data-billing-note>Per company workspace · excluding VAT</p><p class="plan-desc">${plan.desc}</p>
-${trialButton('Talk to us about '+plan.name, index === 1 ? '' : 'outline', plan.id)}${tick(plan.summary)}<p data-ai-plan="${plan.id}" hidden></p><a class="plan-more" href="#features">See every feature</a></article>`).join('');
+${trialButton('Request a free trial', index === 1 ? '' : 'outline', plan.id)}${tick(plan.summary)}<p data-ai-plan="${plan.id}" hidden></p><a class="plan-more" href="#features">See every feature</a></article>`).join('');
 const allowances = [
   ['Emails per month (quotations and follow-ups are always sent)', ...plans.map(plan => plan.limits[0])],
   ['File saves per month', ...plans.map(plan => plan.limits[1])],
