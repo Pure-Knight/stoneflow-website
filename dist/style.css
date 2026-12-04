@@ -547,24 +547,25 @@ main:has(.pricing-section)>.page-heading h1{font-size:clamp(45px,7.7vw,96px);let
 
 /* StoneFlow support */
 .support-band{
- background:radial-gradient(ellipse at 0 100%,#6b392e 0%,transparent 66%),linear-gradient(118deg,#302525 0%,#24222a 59%,#232936);
- border-top:4px solid #d28b62;padding:clamp(48px,7vw,96px) 0;scroll-margin-top:90px
+ background-color:var(--night);background-image:radial-gradient(700px 400px at 0% 0%,rgba(92,192,181,.22),transparent 60%),radial-gradient(600px 380px at 100% 100%,rgba(31,111,107,.28),transparent 60%);
+ padding:clamp(48px,7vw,96px) 0;scroll-margin-top:90px
 }
 .support-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:clamp(26px,5vw,76px);align-items:center}
-.support-intro .eyebrow{color:#ffd2ad}
-.support-intro h2{font-size:clamp(44px,5vw,70px);line-height:.97;letter-spacing:-.06em;margin:0 0 16px;color:#fff7ef}
-.support-intro h2 em{color:#ffbd90}
-.support-intro>p:last-child{color:#f0dcd3;margin:0;max-width:34ch}
+.support-intro .eyebrow{color:var(--verdigris)}
+.support-intro h2{font-size:clamp(44px,5vw,70px);line-height:.97;letter-spacing:-.06em;margin:0 0 16px;color:#fff}
+.support-intro h2 em{color:var(--verdigris)}
+.support-intro>p:last-child{color:var(--on-dark-muted);margin:0;max-width:34ch}
 .support-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.support-option{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:#fff4e6;border:1px solid #e1b895;border-top:4px solid #d28b62;border-radius:18px;padding:clamp(17px,2.35vw,27px);box-shadow:0 12px 30px #160f1840}
-.support-option+.support-option{background:#f8eee9;border-color:#d9ac99;border-top-color:#b25946}
-.support-option h3{font-size:20px;margin:0;color:#482b24}
-.support-option p{color:#51403c;margin:0;padding-bottom:4px;font-size:14px}
-.support-option .button{margin-top:auto;min-width:0;background:#7e3c30;border-color:#7e3c30;color:#fff9f2}
-.support-option .button:hover{background:#612e27;border-color:#612e27}
-.support-option .button.outline{background:transparent;border-color:#8e4537;color:#73372e}
-.support-option .button.outline:hover{background:#f0d9cf}
-.support-option .button:focus-visible{outline-color:#793b30}
+.support-option{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(142,224,212,.22);border-radius:18px;padding:clamp(17px,2.35vw,27px);transition:border-color .2s}
+.support-option:hover{border-color:rgba(142,224,212,.55)}
+.support-option h3{font-size:20px;margin:0;color:#fff}
+.support-option p{color:var(--on-dark-muted);margin:0;padding-bottom:4px;font-size:14px}
+.support-option p strong{color:#fff}
+.support-option .button{margin-top:auto;min-width:0;background:var(--verdigris);border-color:var(--verdigris);color:var(--night)}
+.support-option .button:hover{background:#91d8d0;border-color:#91d8d0}
+.support-option .button.outline{background:transparent;border-color:rgba(142,224,212,.55);color:var(--on-dark)}
+.support-option .button.outline:hover{background:rgba(92,192,181,.12);border-color:var(--verdigris)}
+.support-band :focus-visible{outline-color:var(--verdigris)}
 .support-band+.contact-bottom{border-top:0}
 @media(max-width:880px){.support-layout{grid-template-columns:1fr}.support-intro{max-width:55ch}}
 @media(max-width:520px){.support-options{grid-template-columns:1fr}.hero-band .hero{padding-bottom:64px}}
@@ -573,7 +574,7 @@ main:has(.pricing-section)>.page-heading h1{font-size:clamp(45px,7.7vw,96px);let
 .plan-art{display:block;flex:none;width:clamp(64px,8vw,103px);height:clamp(57px,6vw,79px);object-fit:cover;object-position:center;filter:drop-shadow(0 6px 6px #07121d99)}
 @media(max-width:540px){.plan-art{width:88px;height:66px}}
 
-/* ===== Bolder layer (Dec 2026): bigger type, dark/light rhythm, marquee, reveals, carved cards ===== */
+/* ===== Bolder layer (Dec 2026): bigger type, dark/light rhythm, reveals, carved cards ===== */
 :root{--display:clamp(44px,6.4vw,96px);--glow:0 0 0 1px rgba(92,192,181,.28),0 40px 90px -30px rgba(92,192,181,.45)}
 /* Section headlines: big, tight and two-tone */
 .section-heading h2,.story-heading h2,.pilot-copy h2,.closing h2,.feature-copy h2,.faq>h2,.compare .section-heading h2{font-size:var(--display);line-height:.95;letter-spacing:-.055em;font-weight:600}
@@ -597,14 +598,6 @@ main:has(.pricing-section)>.page-heading h1{font-size:clamp(45px,7.7vw,96px);let
 .product-band .workflow-shots article>div:hover{box-shadow:var(--glow);transform:translateY(-6px) scale(1.01)}
 .product-band .workflow-shots .text-card{background:linear-gradient(160deg,rgba(92,192,181,.14),rgba(255,255,255,.02) 70%);border-color:rgba(142,224,212,.25)}
 .product-band .tag{background:rgba(92,192,181,.14);border-color:rgba(142,224,212,.4);color:#bdf0e8}
-/* Material strip becomes a marquee */
-.hero-band+.material-strip,.material-strip{padding:0;background:var(--verdigris);color:var(--night);border:0;overflow:hidden}
-.material-strip .marquee-track span{font:inherit;letter-spacing:inherit;color:var(--night)}
-.material-strip .marquee-track i{font:400 .6em/1 var(--body);font-style:normal;color:var(--verdigris-ink)}
-.marquee{display:flex;overflow:hidden;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee-track{display:flex;flex-shrink:0;align-items:center;gap:28px;padding-right:28px;font:600 clamp(22px,2.6vw,34px)/1 var(--heading);letter-spacing:-.03em;white-space:nowrap}
-@media(prefers-reduced-motion:no-preference){.marquee-track{animation:marquee 38s linear infinite}.material-strip:hover .marquee-track{animation-play-state:paused}}
-@keyframes marquee{to{transform:translateX(-50%)}}
 /* Problem cards: oversized numerals */
 .problem .cards article{padding:36px 32px 34px;border-radius:20px}
 .problem .cards article:before{width:auto;height:auto;background:none;place-items:start;font:700 clamp(64px,7vw,104px)/.85 var(--heading);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--verdigris-deep);margin-bottom:26px;transition:color .3s}
@@ -640,3 +633,21 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
   .closing{border-radius:20px}
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.ai-band .feature-shot{transform:none}}
+
+/* Pricing: support panel directly under the plans */
+.plan-support{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:center;margin-top:72px;padding:clamp(36px,5vw,64px);border-radius:28px;color:var(--on-dark);background-color:var(--night);background-image:radial-gradient(700px 400px at 0% 0%,rgba(92,192,181,.22),transparent 60%),radial-gradient(600px 380px at 100% 100%,rgba(31,111,107,.28),transparent 60%);box-shadow:var(--glow);overflow:hidden}
+.plan-support h2{font-size:clamp(40px,5vw,72px);line-height:.95;letter-spacing:-.055em;font-weight:600}
+.plan-support em,.plan-support .eyebrow{color:var(--verdigris)}
+.plan-support-copy>p:not(.eyebrow){color:var(--on-dark-muted);font-size:17px;max-width:460px}
+.plan-support .button{background:var(--verdigris);border-color:var(--verdigris);color:var(--night)}
+.plan-support .button:hover{background:#91d8d0;border-color:#91d8d0}
+.plan-support .text-link{color:var(--on-dark);text-decoration-color:rgba(142,224,212,.5)}
+.plan-support .text-link:hover{color:var(--verdigris)}
+.plan-support :focus-visible{outline-color:var(--verdigris)}
+.support-points{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:sp}
+.support-points li{counter-increment:sp;position:relative;padding:22px 24px 22px 76px;border:1px solid rgba(142,224,212,.22);border-radius:18px;background:rgba(255,255,255,.04);transition:border-color .2s,transform .2s}
+.support-points li:hover{border-color:rgba(142,224,212,.55);transform:translateX(4px)}
+.support-points li:before{content:counter(sp,decimal-leading-zero);position:absolute;left:24px;top:20px;font:700 30px/1 var(--heading);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--verdigris)}
+.support-points h3{color:#fff;font-size:19px;margin-bottom:4px}
+.support-points p{margin:0;font-size:15px;color:var(--on-dark-muted);line-height:1.6}
+@media(max-width:860px){.plan-support{grid-template-columns:1fr;margin-top:48px;border-radius:20px}}

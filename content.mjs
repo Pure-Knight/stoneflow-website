@@ -128,7 +128,7 @@ function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-landscape"><script defer src="/site.js?v=stone-bold"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-landscape"><script defer src="/site.js?v=stone-support"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -173,7 +173,7 @@ const home = `
    </div>
   </div>
  </section>
- <div class="material-strip"><p class="sr-only">Set up with your own products, materials and rates: natural stone, wetcast, semi-dry and GRC.</p><div class="marquee" aria-hidden="true"><div class="marquee-track">${Array(2).fill(`<span>Natural stone</span><i>✦</i><span>Wetcast</span><i>✦</i><span>Semi-dry</span><i>✦</i><span>GRC</span><i>✦</i><span>Your materials</span><i>✦</i><span>Your rates</span><i>✦</i>`.repeat(2)).join('')}</div></div></div>
+ <div class="material-strip"><div class="wrap"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><div>Natural stone <i>+</i> Wetcast <i>+</i> Semi-dry <i>+</i> GRC</div></div></div>
 
 ${workflowStory}
 
@@ -245,11 +245,17 @@ const allowances = [
 const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">PLANS AND PRICING</p><h1>Built for the way<br><em>you work stone.</em></h1><p class="lead">Start with estimating. Add multi-plot quoting, factory planning or accounts as your team needs them. Pricing is per company workspace, excluding VAT.</p>${trialNote}</section>
 <div class="pricing-band"><section class="wrap pricing-section"><div class="pricing-controls"><fieldset class="billing-frequency" id="billing-frequency" disabled><legend class="sr-only">Billing frequency</legend><label><input type="radio" name="billing-frequency" value="month" checked><span>Monthly</span></label><label><input type="radio" name="billing-frequency" value="year"><span>Annual upfront</span></label></fieldset><p class="pricing-saving" data-pricing-saving hidden></p><span class="sr-only" data-billing-announcement role="status"></span></div><div class="plans">${cards}</div><p class="pricing-footnote">Annual upfront pricing covers 12 months. Usage and AI allowances stay monthly. Unlimited users on every plan, and no setup fee.</p></section></div>
 
+<section class="wrap plan-support" aria-labelledby="plan-support"><div class="plan-support-copy"><p class="eyebrow">SUPPORT ON EVERY PLAN</p><h2 id="plan-support">Stuck?<br><em>We’ve got you.</em></h2><p>Starter, Professional and Business all get the same support from Pure Knight, the team building StoneFlow. No support tiers and no extra charge.</p><div class="actions">${button('Open StoneFlow Help', appHelp)}<a class="text-link" href="${supportContact}">Get help signing in ${arrow}</a></div></div>
+<ul class="support-points">
+ <li><h3>Help inside the app</h3><p>Step-by-step guidance for each part of StoneFlow, without leaving the app.</p></li>
+ <li><h3>Support requests</h3><p>Send a request with screenshots from StoneFlow and follow our replies in the app.</p></li>
+ <li><h3>Sign-in help</h3><p>Locked out? Email us with your company and sign-in email and we’ll get you back in.</p></li>
+</ul></section>
+
 <section class="wrap section ai-pricing" aria-labelledby="ai-heading"><div><p class="eyebrow">AI ENQUIRY IMPORT</p><h2 id="ai-heading">AI on every plan, with credit when you need more.</h2><p>Every plan includes AI enquiry import. Large scanned drawing packs use more than a short email. Administrators are emailed at 80% of the allowance.</p><p>Above the allowance, scans and photos are read with a standard model. From 120%, new enquiries are drafted without AI until the next month, unless you have credit.</p><p class="small-print">See the monthly allowances in the comparison below.</p></div><div class="packs"><h3>AI credit packs</h3><p>Buy credit on any plan, at any time. A company administrator buys packs in StoneFlow under Settings › Subscription & billing › Workspace usage, and pays online. Credit is used only after the monthly allowance and never expires. VAT is added at checkout.</p><table data-credit-packs hidden><thead><tr><th scope="col">Pack price</th><th scope="col">Extra AI-read enquiries</th></tr></thead><tbody></tbody></table></div></section>
 
 <section class="wrap section compare" id="features"><div class="section-heading"><h2>Every feature, by plan.</h2><p>Production, QC, stock, labels and despatch are Business modules you can enable as needed. If you move to a smaller plan, records from features it doesn’t include stay available to view and export.</p></div><nav class="feature-nav" aria-label="Feature categories">${[...groups, {id:'allowances', title:'Monthly allowances'}].map(group => `<a href="#g-${group.id}">${group.title}</a>`).join('')}</nav><div class="feature-groups">${groups.map(group => groupTable(group.id, group.title, group.rows, group.optional ? tag('Optional module') : '')).join('')}${groupTable('allowances', 'Monthly allowances', allowances)}</div></section>
 
-<section class="wrap contact-bottom" aria-labelledby="plan-support"><h2 id="plan-support">Support included with every plan</h2><p>Starter, Professional and Business all include support from Pure Knight. Open Help in StoneFlow to browse guidance, send a support request with screenshots and follow replies in the app.</p><div class="actions">${button('Open StoneFlow Help', appHelp, 'outline')}<a class="text-link" href="${supportContact}">Get help signing in</a></div></section>
 
 <section class="wrap section faq"><h2>Common questions.</h2><div class="faq-grid">
 <details><summary>Can I quote bespoke natural stone pieces?</summary><p>Yes. Give each piece its own description, dimensions, material and price. Keep drawings on the project or attach them to the product record for repeat work. You can quote one piece on a single schedule or work across multiple house types and plots.</p></details>
