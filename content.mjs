@@ -156,11 +156,15 @@ const workflowStory = `<section class="workflow-story" id="workflow" aria-labell
  </div>
  </div></section>`;
 
+const stoneCourse = '<div class="stone-course">' + ['front', 'back', 'left', 'right', 'top', 'bottom'].map(face => `<i class="stone-face stone-face--${face}"></i>`).join('') + '</div>';
 const home = `
 <section class="hero-band" aria-labelledby="home-title">
   <input class="hero-motion-input sr-only" type="checkbox" id="hero-motion">
   <label class="hero-motion-label" for="hero-motion">Pause background motion</label>
-  <span class="hero-light" aria-hidden="true"></span>
+  <div class="hero-sculpture" aria-hidden="true">
+   <div class="sculpture-aura"></div><div class="sculpture-shadow"></div>
+   <div class="sculpture-world"><div class="sculpture-turn"><div class="sculpture-angle">${stoneCourse.repeat(3)}</div></div></div>
+  </div>
   <picture class="hero-landscape" aria-hidden="true">
    <img src="/assets/architectural-hero-1600.webp" srcset="/assets/architectural-hero-840.webp 840w, /assets/architectural-hero-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high">
   </picture>
