@@ -180,7 +180,6 @@ main:has(.pricing-section)>.page-heading .eyebrow{margin-bottom:10px}
 
 /* Pricing */
 .billing-frequency{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 18px;font-weight:600;font-size:15px}
-.billing-frequency select{padding:10px 40px 10px 16px;border:1px solid var(--mist-2);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235A6672' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") right 16px center/12px no-repeat;appearance:none;-webkit-appearance:none;max-width:100%;box-shadow:var(--shadow-sm)}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
 .plan{position:relative;border:1px solid var(--mist);background:#fff;padding:30px 28px;border-radius:18px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:box-shadow .2s,transform .2s}
 .plan:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
@@ -411,3 +410,57 @@ main:has(.contact-grid)>.page-heading{padding-block:54px 40px}
  .story-phone{width:min(47%,185px)}.story-label{width:min(37%,138px)}
  .workflow-story{scroll-margin-top:14px}
 }
+
+/* Product previews and billing controls */
+.hero-reel{position:relative;isolation:isolate;min-width:0;padding:12px;border:1px solid #b8e3e35c;border-radius:23px;background:linear-gradient(155deg,#233740,#111e28);box-shadow:0 30px 70px #060f17c7,0 0 46px #5cc0b521}
+.hero-reel::before{content:'';position:absolute;z-index:-1;inset:-22px -17px;background:radial-gradient(ellipse at 76% 35%,#70cfc54d,transparent 69%);filter:blur(18px);pointer-events:none}
+.hero-reel-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 10px}
+.hero-reel [hidden],.pricing-saving[hidden]{display:none}
+.hero-reel-views{display:flex;gap:4px;flex-wrap:wrap}
+.hero-reel-views button,.reel-pause{border:1px solid transparent;border-radius:8px;color:#d5e6ed;background:transparent;padding:7px 11px;font-size:13px;font-weight:650}
+.hero-reel-views button[aria-pressed=true]{color:#9aebdf;background:#31565e;border-color:#83cbc44f}
+.hero-reel-views button:hover,.reel-pause:hover{background:#31565e}
+.reel-pause{width:35px;min-width:35px;background:#172631;line-height:1.25}
+.hero-reel-stage{position:relative;aspect-ratio:1.56;overflow:hidden;border:1px solid #9ac5cf43;border-radius:14px;background:radial-gradient(ellipse at 65% 38%,#315763,#172b36 65%,#101b25)}
+.hero-reel-panel{margin:0;display:grid;place-items:center;position:absolute;inset:0;padding:9px}
+.hero-reel-panel .screenshot-button{width:100%;max-height:100%;object-fit:contain}
+.hero-reel-panel .screenshot-button img{width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;background:#eef2f4}
+.hero-scan-panel .story-scan{height:100%;width:100%;min-height:0}
+.hero-scan-panel .story-phone{width:clamp(116px,23vw,185px)}
+.hero-scan-panel .story-label{width:clamp(84px,13vw,125px)}
+.pricing-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 18px;margin:21px 0 20px}
+.billing-frequency{position:relative;min-width:0;display:inline-flex;flex-direction:row;align-items:stretch;gap:4px;margin:0;padding:4px;border:1px solid var(--mist-2);border-radius:13px;background:#e6ebef;box-shadow:inset 0 1px 4px #273c5112}
+.billing-frequency label{position:relative;cursor:pointer}
+.billing-frequency input{position:absolute;opacity:0;width:1px;height:1px}
+.billing-frequency span{display:block;border-radius:9px;padding:9px 16px;font-size:14px;color:#384752;white-space:nowrap}
+.billing-frequency input:checked+span{background:white;color:#153f43;box-shadow:0 2px 7px #182a3829}
+.billing-frequency input:focus-visible+span{outline:2px solid var(--verdigris-deep);outline-offset:1px}
+.billing-frequency:disabled{opacity:.65}
+.pricing-saving{color:#1e5859;margin:0;font-weight:650;font-size:14px}
+.plan{--plan-ink:#31485d;--plan-light:#dbe6ee;--plan-line:#5b7f99;min-width:0;border-top:4px solid var(--plan-line);background:linear-gradient(155deg,var(--plan-light),#fff 38%);padding-top:23px}
+.plan.featured{--plan-ink:#195852;--plan-light:#d9eee8;--plan-line:#278274;border:1px solid #79ac9a;border-top:4px solid var(--plan-line);background:linear-gradient(155deg,var(--plan-light),#fff 45%);padding-top:23px}
+.plan[data-catalogue-plan=business]{--plan-ink:#473d62;--plan-light:#e8e2ef;--plan-line:#766891}
+.plan-name,.price>span:not(.sr-only){color:var(--plan-ink)}
+.plan-art{width:69px;height:43px;background:var(--plan-light);border-color:#34485422;gap:4px}
+.plan-art i{background:var(--plan-line);box-shadow:inset -3px 0 #151b2433}
+.plan-art--professional i:nth-child(2),.plan-art--business i:nth-child(2){background:var(--plan-ink)}
+.plan:hover{border-top-color:var(--plan-line)}
+@keyframes reel-view-in{from{opacity:.55;transform:translateY(10px) scale(.987)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .hero-reel-panel:not([hidden]){animation:reel-view-in .46s cubic-bezier(.2,.72,.3,1) both}
+ .hero-scan-panel:not([hidden]) .scan-sweep{display:block;animation:story-scan-sweep 1.1s ease-in-out .25s both}
+}
+@media(max-width:730px){
+ .hero-reel{padding:8px;border-radius:15px}
+ .hero-reel-panel{padding:5px}
+ .hero-reel-controls{padding:0 0 7px}
+ .hero-reel-views button,.reel-pause{padding:6px 8px;font-size:12px}
+ .pricing-controls{align-items:center;justify-content:flex-start}
+ .plan-art{width:55px}
+}
+
+.plan{isolation:isolate;overflow:hidden}
+.plan::before{content:'';position:absolute;z-index:-1;inset:0 0 auto 35%;height:118px;background:repeating-linear-gradient(125deg,transparent 0 11px,var(--plan-line) 12px 13px,transparent 14px 21px);opacity:.11;mask-image:linear-gradient(145deg,transparent,#000 38%,transparent 92%);pointer-events:none}
+.plan-art{background:linear-gradient(150deg,var(--plan-line),var(--plan-ink));border-color:#162f432b}
+.plan-art i{background:#e9f2f5;box-shadow:inset -3px 0 #83a0ad66}
+.plan-art--professional i:nth-child(2),.plan-art--business i:nth-child(2){background:#b4ded9}

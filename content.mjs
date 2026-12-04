@@ -128,7 +128,7 @@ function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=workflow-1"><script defer src="/site.js?v=workflow-1"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=showcase-1"><script defer src="/site.js?v=showcase-1"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -159,7 +159,21 @@ const workflowStory = `<section class="workflow-story" id="workflow" aria-labell
 const home = `
 <div class="hero-band"><section class="hero wrap">
   <div class="hero-copy"><p class="eyebrow pill"><span></span>CAST STONE · GRC · NATURAL STONE</p><h1>From first drawing<br>to <em>final delivery.</em></h1><p class="lead">Job management for cast stone and bespoke natural stone. Quote one-off pieces, repeat products and multi-plot schedules, then carry the agreed quantities right through to invoicing.</p><div class="actions">${trialButton()}<a class="text-link" href="#workflow">See the workflow</a><a class="text-link" data-trial-open hidden href="/contact/">Talk to us</a></div>${trialNote}</div>
-  <figure class="hero-visual">${shot('multi-plot-quotation', 'Multi-plot quotation', 'StoneFlow multi-plot quotation editor showing house types, plot allocations and rolled-up quantities', 1440, 900, true)}</figure>
+  <section class="hero-reel" aria-label="See StoneFlow in action" data-hero-reel>
+  <div class="hero-reel-controls" hidden>
+   <div class="hero-reel-views" role="group" aria-label="Product view">
+    <button type="button" data-hero-view="0" aria-pressed="true">Quoting</button>
+    <button type="button" data-hero-view="1" aria-pressed="false">Pick &amp; Pack</button>
+    <button type="button" data-hero-view="2" aria-pressed="false">Invoicing</button>
+   </div>
+   <button type="button" class="reel-pause" data-hero-play aria-label="Pause product preview"><span aria-hidden="true">Ⅱ</span></button>
+  </div>
+  <div class="hero-reel-stage">
+   <figure class="hero-reel-panel" data-hero-panel>${shot('multi-plot-quotation', 'Multi-plot quotation', 'StoneFlow quotation showing house types and plot quantities', 1440, 900, true)}</figure>
+   <figure class="hero-reel-panel hero-scan-panel" data-hero-panel hidden>${storyImage(workflow[2])}</figure>
+   <figure class="hero-reel-panel" data-hero-panel hidden>${shot('invoices', 'Invoices', 'StoneFlow invoice register showing draft and issued invoices')}</figure>
+  </div>
+ </section>
 </section></div>
 <div class="material-strip"><div class="wrap"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><div>Natural stone <i>+</i> Wetcast <i>+</i> Semi-dry <i>+</i> GRC</div></div></div>
 
@@ -230,8 +244,8 @@ const allowances = [
   ['AI-read enquiries included each month', ...plans.map(plan => `<span data-ai-compare="${plan.id}">See plan</span>`)],
   ['AI credit packs, bought when needed', '£25 or £50', '£25 or £50', '£25 or £50'],
 ];
-const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">PLANS AND PRICING</p><h1>StoneFlow plans and pricing</h1><p class="lead">UK pricing per company workspace, excluding VAT. Compare what each plan includes, from quotations to production and accounts.</p>${trialNote}</section>
-<section class="wrap pricing-section"><label class="billing-frequency">View pricing <select id="billing-frequency" disabled><option value="month">Monthly</option><option value="year">Annual upfront</option></select></label><div class="plans">${cards}</div><p class="pricing-footnote">Annual upfront pricing covers 12 months. Usage and AI allowances stay monthly. Unlimited users on every plan, and no setup fee.</p></section>
+const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">PLANS AND PRICING</p><h1>StoneFlow plans and pricing</h1><p class="lead">Start with estimating. Add multi-plot quoting, factory planning or accounts as your team needs them. Pricing is per company workspace, excluding VAT.</p>${trialNote}</section>
+<section class="wrap pricing-section"><div class="pricing-controls"><fieldset class="billing-frequency" id="billing-frequency" disabled><legend class="sr-only">Billing frequency</legend><label><input type="radio" name="billing-frequency" value="month" checked><span>Monthly</span></label><label><input type="radio" name="billing-frequency" value="year"><span>Annual upfront</span></label></fieldset><p class="pricing-saving" data-pricing-saving hidden></p><span class="sr-only" data-billing-announcement role="status"></span></div><div class="plans">${cards}</div><p class="pricing-footnote">Annual upfront pricing covers 12 months. Usage and AI allowances stay monthly. Unlimited users on every plan, and no setup fee.</p></section>
 
 <section class="wrap section ai-pricing" aria-labelledby="ai-heading"><div><p class="eyebrow">AI ENQUIRY IMPORT</p><h2 id="ai-heading">AI on every plan, with credit when you need more.</h2><p>Every plan includes AI enquiry import. Large scanned drawing packs use more than a short email. Administrators are emailed at 80% of the allowance.</p><p>Above the allowance, scans and photos are read with a standard model. From 120%, new enquiries are drafted without AI until the next month, unless you have credit.</p><p class="small-print">See the monthly allowances in the comparison below.</p></div><div class="packs"><h3>AI credit packs</h3><p>Buy credit on any plan, at any time. A company administrator buys packs in StoneFlow under Settings › Subscription & billing › Workspace usage, and pays online. Credit is used only after the monthly allowance and never expires. VAT is added at checkout.</p><table data-credit-packs hidden><thead><tr><th scope="col">Pack price</th><th scope="col">AI usage added</th></tr></thead><tbody></tbody></table></div></section>
 

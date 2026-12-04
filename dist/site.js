@@ -31,6 +31,7 @@ if (dialog) {
 }
 
 const frequency = document.querySelector('#billing-frequency');
+const annualSelected = () => frequency?.querySelector('input:checked')?.value === 'year';
 const trialButtons = [...document.querySelectorAll('[data-trial-cta]')];
 if (trialButtons.length) {
   const pounds = new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP', maximumFractionDigits:0});
@@ -46,7 +47,7 @@ if (trialButtons.length) {
       const destination = new URL('/signup', catalogueOrigin);
       const plan = catalogue.plans.find(item => item.key === link.dataset.trialPlan);
       if (plan) destination.searchParams.set('plan', plan.key);
-      if (frequency?.value === 'year') destination.searchParams.set('billing_interval', 'year');
+      if (annualSelected()) destination.searchParams.set('billing_interval', 'year');
       link.href = destination.href;
       link.querySelector('.button-label').textContent = 'Start a free trial';
       if (plan) link.setAttribute('aria-label', 'Start a free trial of '+plan.name);
@@ -54,10 +55,15 @@ if (trialButtons.length) {
     for (const item of document.querySelectorAll('[data-trial-open]')) item.hidden = false;
   }
   const cents = value => Number.isSafeInteger(value) && value >= 0;
-  function renderPricing() {
+  function renderPricing(event) {
     renderTrialLinks();
     if (!frequency) return;
-    const annual = frequency.value === 'year';
+    const annual = annualSelected();
+    const maximumSaving = Math.max(0, ...catalogue.plans.map(plan => 12 * plan.monthly_pence - plan.annual_pence));
+    const savingNote = document.querySelector('[data-pricing-saving]');
+    savingNote.hidden = !maximumSaving;
+    savingNote.textContent = maximumSaving ? `Save up to ${money(maximumSaving)} a year with annual upfront` : '';
+    if (event) document.querySelector('[data-billing-announcement]').textContent = annual ? 'Showing annual upfront pricing' : 'Showing monthly pricing';
     for (const card of cards) {
       const plan = catalogue.plans.find(plan => plan.key === card.dataset.cataloguePlan);
       const price = card.querySelector('[data-plan-price]');
@@ -65,6 +71,9 @@ if (trialButtons.length) {
       amount.textContent = money(annual ? plan.annual_pence : plan.monthly_pence);
       price.replaceChildren(amount, annual ? ' / year upfront' : ' / month');
       price.removeAttribute('data-loading');
+      if (event && matchMedia('(prefers-reduced-motion: no-preference)').matches && amount.animate) {
+        amount.animate([{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
+      }
       const saving = (plan.monthly_pence * 12) - plan.annual_pence;
       card.querySelector('[data-billing-note]').textContent = annual && saving > 0
         ? `Save ${money(saving)} a year · excluding VAT`
@@ -216,4 +225,44 @@ if (story) {
   motion.addEventListener('change', configureStory);
   desktop.addEventListener('change', configureStory);
   configureStory();
+}
+
+const reel = document.querySelector('[data-hero-reel]');
+if (reel) {
+  const panels = [...reel.querySelectorAll('[data-hero-panel]')];
+  const views = [...reel.querySelectorAll('[data-hero-view]')];
+  const play = reel.querySelector('[data-hero-play]');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  let current = 0, rotating = motion.matches, inView = false, hovered = false, timer;
+  function schedule() {
+    clearTimeout(timer);
+    if (rotating && motion.matches && inView && !hovered && !document.hidden) {
+      timer = setTimeout(() => show((current + 1) % panels.length), 4700);
+    }
+  }
+  function show(index) {
+    current = index;
+    panels.forEach((panel, i) => {panel.hidden = i !== index;});
+    views.forEach((view, i) => view.setAttribute('aria-pressed', String(i === index)));
+    schedule();
+  }
+  function setRotation(enabled) {
+    rotating = enabled;
+    play.setAttribute('aria-label', enabled ? 'Pause product preview' : 'Play product preview');
+    play.firstElementChild.textContent = enabled ? 'Ⅱ' : '▶';
+    schedule();
+  }
+  views.forEach((view, index) => view.addEventListener('click', () => {setRotation(false);show(index);}));
+  reel.addEventListener('focusin', event => {if (!play.contains(event.target)) setRotation(false);});
+  reel.addEventListener('pointerenter', event => {if(event.pointerType==='mouse'){hovered=true;schedule();}});
+  reel.addEventListener('pointerleave', () => {hovered=false;schedule();});
+  play.addEventListener('click', () => setRotation(!rotating));
+  document.addEventListener('visibilitychange', schedule);
+  motion.addEventListener('change', () => {play.hidden = !motion.matches;setRotation(false);});
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {inView = entry.isIntersecting;schedule();}, {threshold:.35}).observe(reel);
+  } else inView = true;
+  play.hidden = !motion.matches;
+  reel.querySelector('.hero-reel-controls').hidden = false;
+  schedule();
 }
