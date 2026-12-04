@@ -4,9 +4,9 @@ The public marketing site is https://stoneflow.pureknight.co.uk/. Existing users
 
 ## Pre-release site
 
-The homepage, pricing and contact pages are public. All plan calls to action lead to the demo enquiry page. Old `intent=trial` and `intent=purchase` contact links also open the demo form. The form prepares an email to `info@pureknight.co.uk` and provides a copy fallback. The visitor sends it from their own email app.
+The homepage, pricing and contact pages are public. The pricing page’s primary Start a trial button goes to the StoneFlow app’s signup page. Book a demo remains available, including on each plan card. Old `intent=trial` and `intent=purchase` contact links also open the demo form. The form prepares an email to `info@pureknight.co.uk` and provides a copy fallback. The visitor sends it from their own email app.
 
-The indicative UK prices are £99, £199 and £399 per company workspace per month, excluding VAT. Annual upfront pricing uses ten monthly payments. The plans and feature comparison in `content.mjs` describe the proposed launch packaging. Application entitlements and billing are managed in the separate StoneFlow app. Public checkout and trial signup are held at the app until launch approval.
+The UK prices are £99, £199 and £449 per company workspace per month, excluding VAT (Business £4,490 a year upfront). Annual upfront pricing uses ten monthly payments. The plans and feature comparison in `content.mjs` match the packaging the app enforces (SF-PLAT-02, approved 4 December 2026). Founding-client terms are not published until Dominic confirms them. Application entitlements and billing are managed in the separate StoneFlow app. Coordinate publication of the pricing page with launch approval and verification that the app’s public trial signup is open.
 
 The workflow images were captured from the redesigned StoneFlow application at app revision `19c0f9d`, using an isolated workspace with fictional companies and records. The quotation PDF is from that same example workflow. Do not add customer records, private attachments or secrets to this public repository.
 
