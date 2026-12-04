@@ -31,7 +31,8 @@ if (dialog) {
 }
 
 const frequency = document.querySelector('#billing-frequency');
-if (frequency) {
+const trialButtons = [...document.querySelectorAll('[data-trial-cta]')];
+if (trialButtons.length) {
   const pounds = new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP', maximumFractionDigits:0});
   const withPence = new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP'});
   const money = pence => (pence % 100 ? withPence : pounds).format(pence / 100);
@@ -39,14 +40,31 @@ if (frequency) {
   const preview = location.hostname.endsWith('.stoneflow-website.pages.dev');
   const catalogueOrigin = preview ? 'https://dev-stoneflow.pureknight.co.uk' : 'https://stoneflowapp.pureknight.co.uk';
   let catalogue;
+  function renderTrialLinks() {
+    if (preview || catalogue?.signup_open !== true) return;
+    for (const link of trialButtons) {
+      const destination = new URL('/signup', catalogueOrigin);
+      const plan = catalogue.plans.find(item => item.key === link.dataset.trialPlan);
+      if (plan) destination.searchParams.set('plan', plan.key);
+      if (frequency?.value === 'year') destination.searchParams.set('billing_interval', 'year');
+      link.href = destination.href;
+      link.querySelector('.button-label').textContent = 'Start a free trial';
+      if (plan) link.setAttribute('aria-label', 'Start a free trial of '+plan.name);
+    }
+    for (const item of document.querySelectorAll('[data-trial-open]')) item.hidden = false;
+  }
   const cents = value => Number.isSafeInteger(value) && value >= 0;
   function renderPricing() {
+    renderTrialLinks();
+    if (!frequency) return;
     const annual = frequency.value === 'year';
     for (const card of cards) {
       const plan = catalogue.plans.find(plan => plan.key === card.dataset.cataloguePlan);
-      card.querySelector('[data-plan-price]').textContent = annual
-        ? `${money(plan.annual_pence)} / year upfront`
-        : `${money(plan.monthly_pence)} / month`;
+      const price = card.querySelector('[data-plan-price]');
+      const amount = document.createElement('span');
+      amount.textContent = money(annual ? plan.annual_pence : plan.monthly_pence);
+      price.replaceChildren(amount, annual ? ' / year upfront' : ' / month');
+      price.removeAttribute('data-loading');
       const saving = (plan.monthly_pence * 12) - plan.annual_pence;
       card.querySelector('[data-billing-note]').textContent = annual && saving > 0
         ? `Save ${money(saving)} a year · excluding VAT`
@@ -56,14 +74,15 @@ if (frequency) {
   async function loadCatalogue() {
     try {
       const response = await fetch(catalogueOrigin + '/api/public/pricing', {credentials:'omit', signal:AbortSignal.timeout(5000)});
-      if (!response.ok) return;
+      if (!response.ok) throw Error('Pricing unavailable');
       const data = await response.json();
-      if (data.currency !== 'GBP' || data.tax_behavior !== 'exclusive' || !Array.isArray(data.plans) || !Array.isArray(data.ai_credit_packs)) return;
+      if (data.currency !== 'GBP' || data.tax_behavior !== 'exclusive' || !Array.isArray(data.plans) || !Array.isArray(data.ai_credit_packs)) throw Error('Invalid pricing');
       if (!cards.every(card => data.plans.some(plan => plan.key === card.dataset.cataloguePlan && typeof plan.name === 'string' &&
-        cents(plan.monthly_pence) && cents(plan.annual_pence) && cents(plan.ai_enquiries ?? 0)))) return;
+        cents(plan.monthly_pence) && cents(plan.annual_pence) && cents(plan.ai_enquiries ?? 0)))) throw Error('Invalid plan pricing');
       catalogue = data;
-      frequency.disabled = false;
+      if (frequency) frequency.disabled = false;
       renderPricing();
+      if (!frequency) return;
       for (const plan of catalogue.plans) {
         for (const name of document.querySelectorAll('[data-catalogue-name]')) {
           if (name.dataset.catalogueName === plan.key) name.textContent = plan.name;
@@ -90,12 +109,14 @@ if (frequency) {
       });
       table.tBodies[0].replaceChildren(...rows);
       table.hidden = !rows.length;
-      document.querySelector('[data-signup-link]').hidden = preview || catalogue.signup_open !== true;
     } catch {
-      // Keep the demo link available if the catalogue cannot be reached.
+      for (const price of document.querySelectorAll('[data-plan-price][data-loading]')) {
+        price.removeAttribute('data-loading');
+        price.textContent = 'Price temporarily unavailable';
+      }
     }
   }
-  frequency.addEventListener('change', renderPricing);
+  frequency?.addEventListener('change', renderPricing);
   loadCatalogue();
 }
 
