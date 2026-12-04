@@ -227,42 +227,53 @@ if (story) {
   configureStory();
 }
 
-const reel = document.querySelector('[data-hero-reel]');
-if (reel) {
-  const panels = [...reel.querySelectorAll('[data-hero-panel]')];
-  const views = [...reel.querySelectorAll('[data-hero-view]')];
-  const play = reel.querySelector('[data-hero-play]');
+
+const demo = document.querySelector('[data-stone-demo]');
+if (demo) {
+  const stages = [
+    {key:'draw', title:'Drawing', status:'Ready to make', detail:'Window cill · South elevation'},
+    {key:'scan', title:'QR scan', status:'Piece identified', detail:'P000501 · Window cill'},
+    {key:'pack', title:'Pick & Pack', status:'Packed on pallet P01', detail:'1 of 4 pieces packed'},
+  ];
+  const buttons = [...demo.querySelectorAll('[data-scene-step]')];
+  const play = demo.querySelector('[data-scene-play]');
+  const label = demo.querySelector('[data-scene-label]');
+  const status = demo.querySelector('[data-scene-status]');
+  const detail = demo.querySelector('[data-scene-detail]');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  let current = 0, rotating = motion.matches, inView = false, hovered = false, timer;
+  let step = 0, playing = motion.matches, visible = false, timer;
   function schedule() {
     clearTimeout(timer);
-    if (rotating && motion.matches && inView && !hovered && !document.hidden) {
-      timer = setTimeout(() => show((current + 1) % panels.length), 4700);
+    if (playing && motion.matches && visible && !document.hidden) {
+      timer = setTimeout(() => show((step + 1) % stages.length), step === 1 ? 2900 : 3400);
     }
   }
   function show(index) {
-    current = index;
-    panels.forEach((panel, i) => {panel.hidden = i !== index;});
-    views.forEach((view, i) => view.setAttribute('aria-pressed', String(i === index)));
+    step = index;
+    const stage = stages[index];
+    demo.dataset.scene = stage.key;
+    label.textContent = stage.title;
+    status.textContent = stage.status;
+    detail.textContent = stage.detail;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     schedule();
   }
-  function setRotation(enabled) {
-    rotating = enabled;
-    play.setAttribute('aria-label', enabled ? 'Pause product preview' : 'Play product preview');
+  function setPlayback(enabled) {
+    playing = enabled;
+    demo.toggleAttribute('data-playing', enabled);
+    play.setAttribute('aria-label', enabled ? 'Pause workflow animation' : 'Play workflow animation');
     play.firstElementChild.textContent = enabled ? 'Ⅱ' : '▶';
     schedule();
   }
-  views.forEach((view, index) => view.addEventListener('click', () => {setRotation(false);show(index);}));
-  reel.addEventListener('focusin', event => {if (!play.contains(event.target)) setRotation(false);});
-  reel.addEventListener('pointerenter', event => {if(event.pointerType==='mouse'){hovered=true;schedule();}});
-  reel.addEventListener('pointerleave', () => {hovered=false;schedule();});
-  play.addEventListener('click', () => setRotation(!rotating));
+  buttons.forEach((button, i) => button.addEventListener('click', () => {setPlayback(false);show(i);}));
+  demo.addEventListener('focusin', event => {if (!play.contains(event.target)) setPlayback(false);});
+  play.addEventListener('click', () => setPlayback(!playing));
   document.addEventListener('visibilitychange', schedule);
-  motion.addEventListener('change', () => {play.hidden = !motion.matches;setRotation(false);});
+  motion.addEventListener('change', () => {play.hidden = !motion.matches;setPlayback(false);});
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {inView = entry.isIntersecting;schedule();}, {threshold:.35}).observe(reel);
-  } else inView = true;
+    new IntersectionObserver(([entry]) => {visible = entry.isIntersecting;schedule();}, {threshold:.28}).observe(demo);
+  } else visible = true;
   play.hidden = !motion.matches;
-  reel.querySelector('.hero-reel-controls').hidden = false;
-  schedule();
+  demo.querySelector('.motion-controls').hidden = false;
+  setPlayback(playing);
 }
