@@ -164,3 +164,56 @@ if (form) {
     }
   });
 }
+
+const story = document.querySelector('[data-workflow-story]');
+if (story) {
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const desktop = matchMedia('(min-width: 940px) and (min-height: 620px)');
+  const steps = [...story.querySelectorAll('[data-story-step]')];
+  const panels = [...story.querySelectorAll('.story-panel')];
+  const scan = story.querySelector('.story-inline-scan');
+  let frame = 0, current = -1, observer;
+  function drawStory() {
+    frame = 0;
+    const line = innerHeight * .47;
+    const first = steps[0].getBoundingClientRect().top;
+    const last = steps.at(-1).getBoundingClientRect().top;
+    if (first > innerHeight || last < -innerHeight) return;
+    const progress = Math.min(1, Math.max(0, (line - first) / Math.max(1, last - first)));
+    story.style.setProperty('--story-progress', progress.toFixed(3));
+    const index = steps.findLastIndex(step => step.getBoundingClientRect().top <= line);
+    const next = Math.max(0, index);
+    if (next === current) return;
+    current = next;
+    steps.forEach((step, i) => step.classList.toggle('is-current', i === current));
+    panels.forEach((panel, i) => panel.classList.toggle('is-current', i === current));
+  }
+  function requestDraw() {
+    if (!frame) frame = requestAnimationFrame(drawStory);
+  }
+  function configureStory() {
+    const pinned = motion.matches && desktop.matches;
+    story.classList.toggle('story-enhanced', pinned);
+    window.removeEventListener('scroll', requestDraw);
+    window.removeEventListener('resize', requestDraw);
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    observer?.disconnect();
+    if (pinned) {
+      window.addEventListener('scroll', requestDraw, {passive:true});
+      window.addEventListener('resize', requestDraw);
+      requestDraw();
+    } else if (motion.matches && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          scan.classList.add('is-scanning');
+          observer.disconnect();
+        }
+      }, {threshold:.35});
+      observer.observe(scan);
+    }
+  }
+  motion.addEventListener('change', configureStory);
+  desktop.addEventListener('change', configureStory);
+  configureStory();
+}

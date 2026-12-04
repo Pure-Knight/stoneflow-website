@@ -128,7 +128,7 @@ function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=trial-2"><script defer src="/site.js?v=trial-1"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=workflow-1"><script defer src="/site.js?v=workflow-1"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -136,22 +136,34 @@ const shot = (name, label, alt, width = 1440, height = 900, eager = false) => `<
 const tick = list => `<ul class="ticks">${list.map(item => `<li>${item}</li>`).join('')}</ul>`;
 const tag = text => ` <span class="tag">${text}</span>`;
 
-const flow = [
-  ['Enquiry', 'Forward the email, drawings or schedule. AI drafts the component schedule with evidence.'],
-  ['Quote', 'Price from your library and rates. Review, then issue a branded PDF and online quotation.'],
-  ['Order', 'The customer accepts online with a PO. Check the PO, convert to an order and release call-offs.'],
-  ['Production', 'Plan against capacity, print works orders and record pieces made and passed by QC.', true],
-  ['Delivery', 'Label pieces, pack pallets, load and deliver with signed proof.', true],
-  ['Invoice', 'Invoice what was delivered, chase overdue accounts and take payment online.'],
+const workflow = [
+  {title:'Draw it. Quote it.', label:'Estimating', text:'Start from an enquiry, drawing or schedule. Review the take-off, price it with your own material rates and issue a quotation the customer can accept online.', asset:'multi-plot-quotation', alt:'StoneFlow quotation with house types and plot quantities'},
+  {title:'Release it to production.', label:'Orders and production', text:'Check the customer’s purchase order, release work by plot or phase and see what’s ready to make on the production queue.', asset:'production', alt:'StoneFlow production queue showing work released to the factory'},
+  {title:'Scan it onto a pallet.', label:'Pick & Pack', text:'Scan the piece’s QR barcode. StoneFlow confirms the piece and the pallet, then updates the packed quantity on the works order.', scan:true},
+  {title:'Invoice what went out.', label:'Invoicing', text:'Use deliveries to create invoice drafts for the quantities that went out. Accounts can check and issue them from the same job.', asset:'invoices', alt:'StoneFlow invoice register showing draft and issued invoices'},
 ];
-const flowList = `<ol class="flow">${flow.map(([title, copy, optional], i) => `<li><span class="flow-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${title}${optional ? tag('Optional') : ''}</h3><p>${copy}</p></li>`).join('')}</ol>`;
+
+const storyImage = step => step.scan ? `
+ <div class="story-scan"><div class="story-label"><strong>STONEFLOW</strong><div class="story-qr"><img src="/assets/workflow-piece-qr.png" alt="Sample QR barcode for piece P000501" width="128" height="128" loading="lazy"><span class="scan-sweep" aria-hidden="true"></span></div><span>P000501</span><small>Sample piece label</small></div>
+ <img class="story-phone" src="/assets/workflow-pick-pack.webp" alt="StoneFlow Pick & Pack confirms piece P000501 was packed and shows one of four pieces packed" width="780" height="1688" loading="lazy" decoding="async"></div>` : `
+ <img class="story-screen" src="/assets/${step.asset}.webp?v=stone-202612" alt="${step.alt}" width="1440" height="900" loading="lazy" decoding="async">`;
+
+const workflowStory = `<section class="workflow-story" id="workflow" aria-labelledby="workflow-heading" data-workflow-story>
+ <div class="wrap"><header class="story-heading"><h2 id="workflow-heading">One job.<br><em>From drawing to invoice.</em></h2><p>Follow the job from the estimator’s desk to the yard and on to accounts.</p></header>
+ <div class="story-grid">
+  <ol class="story-steps">${workflow.map(step => `<li data-story-step><div class="story-copy"><p class="eyebrow">${step.label}</p><h3>${step.title}</h3><p>${step.text}</p></div><figure class="story-inline${step.scan ? ' story-inline-scan' : ''}">${storyImage(step)}</figure></li>`).join('')}</ol>
+  <div class="story-display" aria-hidden="true"><div class="story-progress"></div><div class="story-stage">${workflow.map((step,i)=>`<figure class="story-panel${i===0?' is-current':''}">${storyImage(step)}</figure>`).join('')}</div></div>
+ </div>
+ </div></section>`;
 
 const home = `
 <div class="hero-band"><section class="hero wrap">
-  <div class="hero-copy"><p class="eyebrow pill"><span></span>CAST STONE · GRC · NATURAL STONE</p><h1>From first drawing<br>to <em>final delivery.</em></h1><p class="lead">Job management for cast stone and bespoke natural stone. Quote one-off pieces, repeat products and multi-plot schedules, then carry the agreed quantities right through to invoicing.</p><div class="actions">${trialButton()}<a class="text-link" href="#product">See the workflow</a><a class="text-link" data-trial-open hidden href="/contact/">Talk to us</a></div>${trialNote}</div>
+  <div class="hero-copy"><p class="eyebrow pill"><span></span>CAST STONE · GRC · NATURAL STONE</p><h1>From first drawing<br>to <em>final delivery.</em></h1><p class="lead">Job management for cast stone and bespoke natural stone. Quote one-off pieces, repeat products and multi-plot schedules, then carry the agreed quantities right through to invoicing.</p><div class="actions">${trialButton()}<a class="text-link" href="#workflow">See the workflow</a><a class="text-link" data-trial-open hidden href="/contact/">Talk to us</a></div>${trialNote}</div>
   <figure class="hero-visual">${shot('multi-plot-quotation', 'Multi-plot quotation', 'StoneFlow multi-plot quotation editor showing house types, plot allocations and rolled-up quantities', 1440, 900, true)}</figure>
 </section></div>
 <div class="material-strip"><div class="wrap"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><div>Natural stone <i>+</i> Wetcast <i>+</i> Semi-dry <i>+</i> GRC</div></div></div>
+
+${workflowStory}
 
 <section class="section wrap problem"><div class="section-heading"><h2>From one piece to a whole site</h2></div><div class="cards three">
   <article><h3>Bespoke natural stone</h3><p>Quote a one-off surround, coping or carved piece with its own dimensions, material and price. Keep the specification and drawings with the job.</p></article>
@@ -159,7 +171,7 @@ const home = `
   <article><h3>Multi-plot developments</h3><p>Price each house type once, then combine schedules using the supplied plot allocations or house counts. Release quantities in stages as the site needs them.</p></article>
 </div></section>
 
-<section class="section workflow"><div class="wrap"><div class="section-heading"><h2>One record from<br>enquiry to invoice.</h2><p>Carry the agreed quantities from the quote into the order. Enable production, stock and despatch modules as your team needs them.</p></div>${flowList}</div></section>
+
 
 <section class="section wrap feature" id="estimating"><div class="feature-copy"><p class="eyebrow">ESTIMATING AND AI IMPORT</p><h2>Draft schedules from enquiries and drawings</h2><p class="lead">Forward the enquiry to your workspace. StoneFlow reads the email and its attachments and drafts the schedule. Your estimator stays in control of every line that reaches the customer.</p>${tick([
   'Reads emails, PDFs including scans, drawings, photos, Word and Excel',

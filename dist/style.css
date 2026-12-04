@@ -364,3 +364,50 @@ main:has(.contact-grid)>.page-heading{padding-block:54px 40px}
  html{scroll-behavior:auto}
  .hero-band :is(.button,.text-link),.problem .cards>article,.workflow-shots>article{transition:none}
 }
+
+/* Scroll-led workflow. Keep the complete sequence in the page without motion or JavaScript. */
+.workflow-story{--story-progress:0;background:radial-gradient(ellipse at 80% 38%,#204550 0%,#111d25 45%,#10161e 76%);color:var(--on-dark);padding:clamp(62px,8vw,120px) 0;scroll-margin-top:32px}
+.story-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:38px}
+.story-heading h2{font-size:clamp(36px,6.4vw,86px);line-height:.99;margin:0}
+.story-heading em,.workflow-story .eyebrow{color:#8ee0d4}
+.story-heading>p{max-width:31ch;margin:0;color:#bdcdd0}
+.story-steps{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.story-steps>li{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:center;gap:clamp(22px,4vw,60px);padding:20px 0;border-top:1px solid #a4d4d337}
+.story-copy .eyebrow{margin-bottom:9px}
+.story-copy h3{font-size:clamp(25px,3.1vw,47px);line-height:1.05;margin-bottom:15px;text-wrap:wrap}
+.story-copy>p:last-child{max-width:43ch;margin:0;color:#bfcfd3}
+.story-inline,.story-panel{min-width:0;margin:0;border:1px solid #a4d4d348;border-radius:20px;background:radial-gradient(ellipse at 52% 35%,#355c62,#182831 68%);overflow:hidden}
+.story-inline{padding:clamp(12px,2vw,22px)}
+.story-screen{width:100%;height:auto;border-radius:9px;box-shadow:0 18px 44px #071116a8}
+.story-display{display:none}
+.story-enhanced .story-grid{display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr);gap:clamp(32px,6vw,94px);align-items:start}
+.story-enhanced .story-steps{gap:0}
+.story-enhanced .story-steps>li{display:flex;min-height:50vh;padding:27px 0}
+.story-enhanced .story-inline{display:none}
+.story-enhanced .story-copy{opacity:.69;transition:opacity .3s,transform .45s cubic-bezier(.2,.75,.25,1)}
+.story-enhanced .is-current .story-copy{opacity:1;transform:translateX(8px)}
+.story-enhanced .story-display{position:sticky;top:max(106px,calc((100vh - min(48vw,550px))/2));display:block}
+.story-progress{height:3px;margin:0 14px 12px;background:#9ed8d23b;overflow:hidden;border-radius:99px}
+.story-progress::before{content:'';display:block;height:100%;background:#8ee0d4;transform:scaleX(var(--story-progress));transform-origin:left}
+.story-stage{display:grid;aspect-ratio:1.42;max-height:calc(100vh - 161px)}
+.story-panel{grid-area:1/1;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(19px) scale(.97);transition:opacity .42s ease,transform .62s cubic-bezier(.2,.75,.25,1),visibility 0s .62s;padding:clamp(12px,2vw,24px)}
+.story-panel.is-current{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.story-panel .story-screen{max-height:100%;object-fit:contain}
+.story-scan{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px);min-width:0}
+.story-panel .story-scan{height:100%;width:100%;min-height:0}
+.story-phone{width:clamp(110px,23vw,208px);height:auto;max-height:100%;object-fit:contain;border:5px solid #10161e;border-radius:16px;box-shadow:0 16px 38px #081217c7;background:#fff}
+.story-label{background:#f4f6ef;color:#13252a;transform:rotate(-6deg);padding:12px;max-width:145px;min-width:0;border-radius:8px;box-shadow:0 14px 30px #08121799;display:grid;justify-items:center;gap:5px;font:600 11px/1.25 var(--body);text-align:center}
+.story-label strong{letter-spacing:.06em}.story-label small{color:#536468;font-size:9px}
+.story-qr{position:relative;overflow:hidden;min-width:0;max-width:100px;background:#fff}
+.story-qr img{width:100%;height:auto}
+.scan-sweep{display:none;position:absolute;z-index:1;top:7%;left:3%;right:3%;height:2px;background:#5ce8a6;box-shadow:0 0 12px 3px #5ce8a6c9}
+@keyframes story-scan-sweep{0%{top:7%;opacity:0}15%{opacity:1}80%{opacity:1}100%{top:92%;opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ .story-panel.is-current .scan-sweep,.story-inline.is-scanning .scan-sweep{display:block;animation:story-scan-sweep 1.1s ease-in-out .2s both}
+}
+@media(max-width:730px){
+ .story-heading{display:block;margin-bottom:25px}.story-heading>p{margin-top:16px}
+ .story-steps>li{grid-template-columns:1fr;gap:17px;padding:24px 0}
+ .story-phone{width:min(47%,185px)}.story-label{width:min(37%,138px)}
+ .workflow-story{scroll-margin-top:14px}
+}
