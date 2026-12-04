@@ -1,5 +1,5 @@
 // Builds dist/ from content.mjs. The contact page is kept here.
-import {app, appHelp, arrow, button, plans, supportEmail, writeSite} from './content.mjs';
+import {app, appHelp, arrow, plans, supportEmail, writeSite} from './content.mjs';
 
 const contact = `<section class="contact-entry"><div class="wrap contact-layout">
  <header class="contact-intro">
@@ -25,7 +25,25 @@ const contact = `<section class="contact-entry"><div class="wrap contact-layout"
   </form>
  </div>
 </div></section>
-<section class="wrap contact-bottom" id="support"><h2>StoneFlow support</h2><p>If you can sign in, open Help in StoneFlow and choose New support request. You can attach screenshots and follow replies there.</p><p>If you’re having trouble signing in, email <a href="${supportEmail}">info@pureknight.co.uk</a> with your company name, sign-in email and a short description of the problem.</p><div class="actions">${button('Open StoneFlow Help', appHelp, 'outline')}<a class="text-link" href="${supportEmail}">Email Pure Knight support</a></div></section>
+<section class="support-band" id="support" aria-labelledby="support-title"><div class="wrap support-layout">
+ <header class="support-intro">
+  <p class="eyebrow">StoneFlow support</p>
+  <h2 id="support-title">We’re here to help.</h2>
+  <p>Stuck on a job, setting up your workspace or having trouble signing in? Tell us where you got stuck and we’ll help you get moving again.</p>
+ </header>
+ <div class="support-options">
+  <div class="support-option">
+   <h3>Help with your workspace</h3>
+   <p>Open Help in StoneFlow to find step-by-step guidance or choose <strong>New support request</strong>. You can attach a screenshot and follow our replies there.</p>
+   <a class="button" href="${appHelp}">Open StoneFlow Help <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="support-option">
+   <h3>Can’t sign in?</h3>
+   <p>Email us with your company name, sign-in email and what you’re seeing on screen. We’ll help you work out what to do next.</p>
+   <a class="button outline" href="${supportEmail}">Email support <span aria-hidden="true">↗</span></a>
+  </div>
+ </div>
+</div></section>
 <section class="wrap contact-bottom" id="privacy"><h2>How we handle your enquiry.</h2><p>The form prepares an email on your device. If you send it, Pure Knight Limited uses your details to respond to your enquiry. To ask about access, correction or deletion of enquiry information, email info@pureknight.co.uk. Hosting providers may process technical request data to serve and protect the website.</p></section>`;
 
 await writeSite(contact);

@@ -128,7 +128,7 @@ function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-editorial"><script defer src="/site.js?v=stone-editorial"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-detail"><script defer src="/site.js?v=stone-editorial"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -158,6 +158,9 @@ const workflowStory = `<section class="workflow-story" id="workflow" aria-labell
 
 const home = `
 <section class="hero-band" aria-labelledby="home-title">
+  <input class="hero-motion-input sr-only" type="checkbox" id="hero-motion">
+  <label class="hero-motion-label" for="hero-motion">Pause background motion</label>
+  <span class="hero-light" aria-hidden="true"></span>
   <picture class="hero-landscape" aria-hidden="true">
    <img src="/assets/architectural-hero-1600.webp" srcset="/assets/architectural-hero-840.webp 840w, /assets/architectural-hero-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high">
   </picture>
@@ -229,7 +232,7 @@ ${workflowStory}
 const cell = value => value === Y ? '<td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td>' : value === N ? '<td><span class="no" aria-hidden="true">—</span><span class="sr-only">Not included</span></td>' : `<td>${value}</td>`;
 const planHead = `<thead><tr><th scope="col"><span class="sr-only">Feature</span></th>${plans.map(plan => `<th scope="col" data-catalogue-name="${plan.id}">${plan.name}</th>`).join('')}</tr></thead>`;
 const groupTable = (id, title, rows, note = '') => `<section class="feature-group" aria-labelledby="g-${id}"><h3 id="g-${id}">${title}${note}</h3><table>${planHead}<tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${label}</th>${cells.map(cell).join('')}</tr>`).join('')}</tbody></table></section>`;
-const planArt = plan => `<div class="stone-stack" aria-hidden="true">${Array.from({length:{starter:1,professional:2,business:3}[plan.id]},()=>'<img src="/assets/cast-stone-cill.webp" width="1000" height="249" alt="" loading="lazy" decoding="async">').join('')}</div>`;
+const planArt = plan => `<img class="plan-art" src="/assets/plan-${plan.id}.webp" width="256" height="144" alt="" decoding="async">`;
 const cards = plans.map((plan, index) => `<article class="plan ${index === 1 ? 'featured' : ''}" data-catalogue-plan="${plan.id}">
 <div class="plan-heading"><h2 class="plan-name" data-catalogue-name="${plan.id}">${plan.name}</h2>${planArt(plan)}</div><p class="price" data-plan-price data-loading><span class="sr-only">Loading prices…</span></p><noscript><p>Enable JavaScript to see current prices or <a href="/contact/">talk to us</a>.</p></noscript><p class="plan-meta" data-billing-note>Per company workspace · excluding VAT</p><p class="plan-desc">${plan.desc}</p>
 ${trialButton('Request a free trial', index === 1 ? '' : 'outline', plan.id)}${tick(plan.summary)}<p data-ai-plan="${plan.id}" hidden></p><a class="plan-more" href="#features">See every feature</a></article>`).join('');
