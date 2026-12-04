@@ -42,17 +42,23 @@ if (trialButtons.length) {
   const catalogueOrigin = preview ? 'https://dev-stoneflow.pureknight.co.uk' : 'https://stoneflowapp.pureknight.co.uk';
   let catalogue;
   function renderTrialLinks() {
-    if (preview || catalogue?.signup_open !== true) return;
+    const open = !preview && catalogue?.signup_open === true;
     for (const link of trialButtons) {
-      const destination = new URL('/signup', catalogueOrigin);
       const plan = catalogue.plans.find(item => item.key === link.dataset.trialPlan);
+      if (!open && !plan) continue;
+      const destination = open ? new URL('/signup', catalogueOrigin) : new URL('/contact/', location.origin);
+      if (!open) {
+        destination.searchParams.set('intent', 'trial');
+        destination.hash = 'enquiry-form';
+      }
       if (plan) destination.searchParams.set('plan', plan.key);
       if (annualSelected()) destination.searchParams.set('billing_interval', 'year');
+      const label = open ? 'Start a free trial' : 'Request a free trial';
       link.href = destination.href;
-      link.querySelector('.button-label').textContent = 'Start a free trial';
-      if (plan) link.setAttribute('aria-label', 'Start a free trial of '+plan.name);
+      link.querySelector('.button-label').textContent = label;
+      if (plan) link.setAttribute('aria-label', label+' of '+plan.name);
     }
-    for (const item of document.querySelectorAll('[data-trial-open]')) item.hidden = false;
+    for (const item of document.querySelectorAll('[data-trial-open]')) item.hidden = !open;
   }
   const cents = value => Number.isSafeInteger(value) && value >= 0;
   function renderPricing(event) {
@@ -132,13 +138,27 @@ if (trialButtons.length) {
 const form = document.querySelector('#enquiry-form');
 if (form) {
   const params = new URLSearchParams(location.search);
-  const {plan, intent} = form.elements;
+  const {plan, intent, billing_interval: billing} = form.elements;
+  const formHeading = document.querySelector('[data-enquiry-title]');
+  const billingField = form.querySelector('[data-billing-preference]');
   const status = document.querySelector('#form-status');
   const prepared = document.querySelector('#prepared-message');
   const recipient = 'info@pureknight.co.uk';
   if ([...plan.options].some(option => option.value === params.get('plan'))) plan.value = params.get('plan');
   if ([...intent.options].some(option => option.value === params.get('intent'))) intent.value = params.get('intent');
+  if (params.get('billing_interval') === 'year') billing.value = 'year';
+  function describeEnquiry() {
+    const requestedTrial = intent.value === 'trial';
+    billingField.hidden = !requestedTrial;
+    billing.disabled = !requestedTrial;
+    const chosenPlan = plan.value === 'undecided' ? '' : plan.selectedOptions[0].textContent;
+    formHeading.textContent = requestedTrial ? (chosenPlan ? `Request a ${chosenPlan} trial` : 'Request a free trial') : 'Send us an enquiry';
+  }
+  intent.addEventListener('change', describeEnquiry);
+  plan.addEventListener('change', describeEnquiry);
+  describeEnquiry();
   const wording = {
+    trial: ['StoneFlow free trial', 'I’d like to request a free trial of StoneFlow.'],
     demo: ['StoneFlow demo', 'I’d like to book a demo of StoneFlow.'],
     pilot: ['StoneFlow founding-client pilot', 'I’d like to hear about the StoneFlow founding-client pilot.'],
     question: ['StoneFlow product enquiry', 'I have a question about StoneFlow.'],
@@ -157,6 +177,7 @@ if (form) {
       `Company: ${data.get('company').trim()}`,
       `Plan interest: ${plan.selectedOptions[0].textContent}`,
     ];
+    if (intent.value === 'trial') details.push('Billing preference: '+billing.selectedOptions[0].textContent);
     if (message) details.push('', message);
     prepared.value = details.join('\n');
     document.querySelector('#email-fallback').hidden = false;
@@ -228,52 +249,3 @@ if (story) {
 }
 
 
-const demo = document.querySelector('[data-stone-demo]');
-if (demo) {
-  const stages = [
-    {key:'draw', title:'Drawing', status:'Ready to make', detail:'Window cill · South elevation'},
-    {key:'scan', title:'QR scan', status:'Piece identified', detail:'P000501 · Window cill'},
-    {key:'pack', title:'Pick & Pack', status:'Packed on pallet P01', detail:'1 of 4 pieces packed'},
-  ];
-  const buttons = [...demo.querySelectorAll('[data-scene-step]')];
-  const play = demo.querySelector('[data-scene-play]');
-  const label = demo.querySelector('[data-scene-label]');
-  const status = demo.querySelector('[data-scene-status]');
-  const detail = demo.querySelector('[data-scene-detail]');
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  let step = 0, playing = motion.matches, visible = false, timer;
-  function schedule() {
-    clearTimeout(timer);
-    if (playing && motion.matches && visible && !document.hidden) {
-      timer = setTimeout(() => show((step + 1) % stages.length), step === 1 ? 2900 : 3400);
-    }
-  }
-  function show(index) {
-    step = index;
-    const stage = stages[index];
-    demo.dataset.scene = stage.key;
-    label.textContent = stage.title;
-    status.textContent = stage.status;
-    detail.textContent = stage.detail;
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    schedule();
-  }
-  function setPlayback(enabled) {
-    playing = enabled;
-    demo.toggleAttribute('data-playing', enabled);
-    play.setAttribute('aria-label', enabled ? 'Pause workflow animation' : 'Play workflow animation');
-    play.firstElementChild.textContent = enabled ? 'Ⅱ' : '▶';
-    schedule();
-  }
-  buttons.forEach((button, i) => button.addEventListener('click', () => {setPlayback(false);show(i);}));
-  demo.addEventListener('focusin', event => {if (!play.contains(event.target)) setPlayback(false);});
-  play.addEventListener('click', () => setPlayback(!playing));
-  document.addEventListener('visibilitychange', schedule);
-  motion.addEventListener('change', () => {play.hidden = !motion.matches;setPlayback(false);});
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {visible = entry.isIntersecting;schedule();}, {threshold:.28}).observe(demo);
-  } else visible = true;
-  play.hidden = !motion.matches;
-  demo.querySelector('.motion-controls').hidden = false;
-  setPlayback(playing);
-}
