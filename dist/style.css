@@ -797,3 +797,14 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
  .hero-flow-map .flow-pound{font-size:23px}
  .hero-flow-figure{width:calc(100% + 16px);margin-left:-8px}
 }
+
+.flow-traveller{opacity:0;stroke:#fff0c9;stroke-width:6px;stroke-dasharray:1.15 98.85;fill:none}
+@media(prefers-reduced-motion:no-preference){
+ .flow-traveller{animation:follow-job-route 12.4s linear infinite both;filter:drop-shadow(0 0 5px #ffe4aaa0)}
+}
+@keyframes follow-job-route{
+ 0%{stroke-dashoffset:0;opacity:0}
+ 4%{opacity:1}
+ 84%{stroke-dashoffset:-100;opacity:1}
+ 87%,100%{stroke-dashoffset:-100;opacity:0}
+}
