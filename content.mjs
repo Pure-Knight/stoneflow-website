@@ -116,7 +116,7 @@ const trialButton = (label = 'Talk to us', classes = '', plan = '') => `<a class
 const trialNote = '<p class="trial-note" data-trial-open hidden>14-day free trial for eligible companies. Your paid plan starts automatically unless you cancel before the trial ends.</p>';
 const nav = (id, label, href, current) => `<a href="${href}"${id === current ? ' aria-current="page"' : ''}>${label}</a>`;
 const header = current => `<a class="skip" href="#main">Skip to content</a><header class="header"><div class="wrap nav">${brand()}<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation">${nav('home', 'Product', '/', current)}${nav('pricing', 'Pricing', '/pricing/', current)}<a href="/#pilot">Founding clients</a>${nav('contact', 'Contact', '/contact/', current)}<span class="nav-divider"></span><a href="${app}" class="login">Log in ${arrow}</a>${trialButton('Talk to us', 'small')}</nav></div></header>`;
-const footer = `<footer><div class="wrap footer-top">${brand('stoneflow-mark-on-dark')}<p>Quoting, production and invoicing for cast and natural stone.</p><div><a href="/pricing/">Pricing</a><a href="/#pilot">Founding clients</a><a href="/contact/">Contact</a><a href="${supportContact}">Support</a><a href="${app}?page=changelog">What’s new</a><a href="${app}">App login ↗</a></div></div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Pure Knight Limited</span><a href="https://pureknight.co.uk/">A Pure Knight product ↗</a><a href="/contact/#privacy">Privacy &amp; enquiries</a></div></footer>`;
+const footer = `<footer><div class="wrap footer-top">${brand('stoneflow-mark-on-dark')}<p>Quoting, production and invoicing for cast and natural stone.</p><div><a href="/pricing/">Pricing</a><a href="/#pilot">Founding clients</a><a href="/contact/">Contact</a><a href="${supportContact}">Support</a><a href="${app}?page=changelog">What’s new</a><a href="${app}">App login ↗</a></div></div><div class="footer-word" aria-hidden="true">StoneFlow</div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Pure Knight Limited</span><a href="https://pureknight.co.uk/">A Pure Knight product ↗</a><a href="/contact/#privacy">Privacy &amp; enquiries</a></div></footer>`;
 const dialog = `<dialog class="image-dialog" id="image-dialog" aria-label="Enlarged screenshot"><button class="dialog-close">Close ×</button><img alt=""><p>StoneFlow with example records.</p></dialog>`;
 const jsonLd = JSON.stringify({'@context':'https://schema.org', '@graph':[
   {'@type':'Organization', '@id':`${origin}/#org`, name:'Pure Knight Limited', url:'https://pureknight.co.uk/', logo:`${origin}/assets/apple-touch-icon.png`},
@@ -128,7 +128,7 @@ function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-motion"><script defer src="/site.js?v=stone-editorial"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-bold"><script defer src="/site.js?v=stone-bold"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -174,11 +174,11 @@ const home = `
    </div>
   </div>
  </section>
- <div class="material-strip"><div class="wrap"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><div>Natural stone <i>+</i> Wetcast <i>+</i> Semi-dry <i>+</i> GRC</div></div></div>
+ <div class="material-strip"><p class="sr-only">Set up with your own products, materials and rates: natural stone, wetcast, semi-dry and GRC.</p><div class="marquee" aria-hidden="true"><div class="marquee-track">${Array(2).fill(`<span>Natural stone</span><i>✦</i><span>Wetcast</span><i>✦</i><span>Semi-dry</span><i>✦</i><span>GRC</span><i>✦</i><span>Your materials</span><i>✦</i><span>Your rates</span><i>✦</i>`.repeat(2)).join('')}</div></div></div>
 
 ${workflowStory}
 
-<section class="section wrap problem"><div class="section-heading"><h2>From one piece to a whole site</h2></div><div class="cards three">
+<section class="section wrap problem"><div class="section-heading"><h2>From one piece<br><em>to a whole site.</em></h2><p>Whether it’s a single carved surround or six hundred cills across forty plots, the job runs the same way.</p></div><div class="cards three">
   <article><h3>Bespoke natural stone</h3><p>Quote a one-off surround, coping or carved piece with its own dimensions, material and price. Keep the specification and drawings with the job.</p></article>
   <article><h3>Repeat cast stone</h3><p>Reuse standard components and their drawings. Price with your own material rates and mould charges, and track drawing approvals and casting batches where needed.</p></article>
   <article><h3>Multi-plot developments</h3><p>Price each house type once, then combine schedules using the supplied plot allocations or house counts. Release quantities in stages as the site needs them.</p></article>
@@ -186,7 +186,7 @@ ${workflowStory}
 
 
 
-<section class="section wrap feature" id="estimating"><div class="feature-copy"><p class="eyebrow">ESTIMATING AND AI IMPORT</p><h2>Draft schedules from enquiries and drawings</h2><p class="lead">Forward the enquiry to your workspace. StoneFlow reads the email and its attachments and drafts the schedule. Your estimator stays in control of every line that reaches the customer.</p>${tick([
+<section class="section dark ai-band" id="estimating"><div class="wrap feature"><div class="feature-copy"><p class="eyebrow">ESTIMATING AND AI IMPORT</p><h2>Enquiries in.<br><em>Schedules out.</em></h2><p class="lead">Forward the enquiry to your workspace. StoneFlow reads the email and its attachments and drafts the schedule. Your estimator stays in control of every line that reaches the customer.</p>${tick([
   'Reads emails, PDFs including scans, drawings, photos, Word and Excel',
   'A second, independent AI check highlights the values to check first',
   'Review source references and highlighted fields alongside the draft',
@@ -194,40 +194,40 @@ ${workflowStory}
   'Teach it your abbreviations with a workspace and customer dictionary',
   'Customer amendments are compared with the quotation they replied to',
 ])}<p class="small-print">AI import is on every plan. <a href="/pricing/#g-allowances">Compare the included AI allowances</a>. You can also work from your product library, Excel paste and CSV import.</p></div>
-<div class="feature-shot">${shot('quotations', 'Quotations', 'StoneFlow quotation register with status tabs, project references and quote values')}</div></section>
+<div class="feature-shot">${shot('quotations', 'Quotations', 'StoneFlow quotation register with status tabs, project references and quote values')}</div></div></section>
 
-<section class="section workflow"><div class="wrap"><div class="section-heading"><h2>Quotations customers<br>can say yes to.</h2><p>Issue a branded PDF and a private online page. The customer can download it, ask a question, request changes, or accept with their purchase order.</p></div><div class="workflow-shots">
+<section class="section workflow"><div class="wrap"><div class="section-heading"><h2>Quotes customers<br><em>say yes to.</em></h2><p>Issue a branded PDF and a private online page. The customer can download it, ask a question, request changes, or accept with their purchase order.</p></div><div class="workflow-shots">
   <article><div>${shot('online-quotation', 'Online quotation', 'The customer-facing StoneFlow quote with a schedule, price summary and response actions')}</div><h3>Online quotation</h3><p>Customers can view and respond to the issued quote from a private link.</p></article>
   <article><div>${shot('quotation-pdf', 'Branded quotation PDF', 'Example cast stone quotation PDF with grouped component lines, VAT and totals', 1440, 900)}</div><h3>Branded quotation PDF</h3><p>Component groups, terms, VAT and a clear breakdown. Every issue is frozen, so revisions can be compared.</p></article>
   <article><div>${shot('sales-orders', 'Sales orders', 'StoneFlow sales order register with accepted work, customer PO references and call-off progress')}</div><h3>Accepted, checked, ordered</h3><p>Turn an accepted quotation into a sales order. On Professional, check the customer’s PO against the issue and decide each difference. On Business, release work by plot, section or quantity.</p></article>
 </div></div></section>
 
-<section class="section wrap" id="product"><div class="section-heading"><h2>From accepted quote<br>to paid invoice.</h2><p>Track what has been released, made, despatched, delivered and invoiced on the same job. Production, despatch and invoicing come with Business. Switch production and despatch on when your team is ready.</p></div>
+<section class="section dark product-band" id="product"><div class="wrap"><div class="section-heading"><h2>The heavy lifting,<br><em>handled.</em></h2><p>Track what has been released, made, despatched, delivered and invoiced on the same job. Production, despatch and invoicing come with Business. Switch production and despatch on when your team is ready.</p></div>
 <div class="workflow-shots">
   <article><div>${shot('production', 'Production queue', 'StoneFlow production queue with call-offs, required dates and production estimates')}</div><h3>Production, QC and stock${tag('Business')}</h3><p>Plan against material capacity, mould counts and curing time. Print works orders, hold manufacture until the drawing is approved, inspect with checklists and trace each casting batch.</p></article>
   <article><div>${shot('deliveries', 'Delivery notes', 'StoneFlow delivery notes register showing delivery destinations, quantities and delivery status')}</div><h3>Labels and despatch${tag('Business')}</h3><p>Print a QR label for each piece, scan pieces onto pallets and pallets onto the load. Schedule delivery windows, check load limits and track returnable packaging. Capture signed proof and link shortages or returns to the original delivery.</p></article>
   <article class="text-card"><h3>Invoices and accounts${tag('Business')}</h3><p>Invoice deliveries or bill via deposits, stages or valuations. Record returns, credits and refunds, manage customer accounts, and offer online invoice payment through your own Stripe account.</p></article>
   <article class="text-card"><h3>Reports and cash flow</h3><p>See the quotation pipeline with competing tenders counted once, aged debt, retentions and a 13-week cash-flow forecast. Export accounting import files and Bibby factoring CSVs where configured.</p><h3>On your phone</h3><p>Check a job, re-send a quotation or pull a report from your phone. Quotations are built at the desk, where the schedule has room.</p></article>
-</div><p class="caption">Screenshots use example companies and records. Select a screenshot to enlarge it.</p></section>
+</div><p class="caption">Screenshots use example companies and records. Select a screenshot to enlarge it.</p></div></section>
 
-<section class="section workflow" id="workspace"><div class="wrap"><div class="section-heading"><h2>The StoneFlow workspace</h2><p>See what needs attention on the dashboard and sign in with a passkey or authenticator app.</p></div><div class="workflow-shots">
+<section class="section workflow" id="workspace"><div class="wrap"><div class="section-heading"><h2>Everything<br><em>in its place.</em></h2><p>See what needs attention on the dashboard and sign in with a passkey or authenticator app.</p></div><div class="workflow-shots">
   <article><div>${shot('dashboard', 'Dashboard', 'StoneFlow dashboard with quote values and work that needs attention')}</div><h3>Dashboard</h3></article>
   <article><div>${shot('sign-in', 'Sign-in', 'The redesigned StoneFlow sign-in page with the split-block logo')}</div><h3>Sign-in</h3></article>
 </div></div></section>
 
-<section class="section dark" id="security"><div class="wrap"><div class="section-heading"><h2>Your prices and customers,<br>protected.</h2><p>Your price book and customer list are the business. StoneFlow is built so only the right people see them.</p></div><div class="cards three plain">
+<section class="section dark" id="security"><div class="wrap"><div class="section-heading"><h2>Your price book.<br><em>Under lock and key.</em></h2><p>Your price book and customer list are the business. StoneFlow is built so only the right people see them.</p></div><div class="cards three plain">
   <article><h3>Sign-in and permissions</h3><p>Users can secure sign-in with a passkey or authenticator app. Role permissions decide who can see prices, issue quotations, release work or handle accounts, with presets for accounts, production and despatch staff.</p></article>
   <article><h3>Separation and audit</h3><p>Your records are kept separate from every other company’s, so nobody else on StoneFlow can see your prices, customers or files. The activity log records who issued, changed, sent or exported what, and can be filtered and downloaded.</p></article>
   <article><h3>Workspace exports</h3><p>Administrators can download a workspace export. Access to records and exports is controlled through workspace roles.</p></article>
 </div></div></section>
 
-<section class="section wrap pilot" id="pilot"><div class="pilot-copy"><p class="eyebrow">FOUNDING CLIENTS</p><h2>Start with a founding-client pilot.</h2><p class="lead">We are working closely with a small number of UK manufacturers before general launch. Founding clients get hands-on set-up and a direct line to the people building StoneFlow.</p></div><div class="pilot-card"><ol class="pilot-steps">
+<section class="section wrap pilot" id="pilot"><div class="pilot-copy"><p class="eyebrow">FOUNDING CLIENTS</p><h2>Be one of<br><em>the first few.</em></h2><p class="lead">We are working closely with a small number of UK manufacturers before general launch. Founding clients get hands-on set-up and a direct line to the people building StoneFlow.</p></div><div class="pilot-card"><ol class="pilot-steps">
   <li><h3>Set up from your files</h3><p>Bring your material rates, product list and quotation template. We’ll work through the set-up with you.</p></li>
   <li><h3>Prove it on your enquiries</h3><p>Work through a recent enquiry with your estimator, from the original schedule to an online quotation.</p></li>
   <li><h3>Add the rest when you are ready</h3><p>Start with quoting and orders. Switch on production, despatch and invoicing when your team asks for them.</p></li>
 </ol><div class="actions">${button('Ask about the pilot', pilot)}<a class="text-link" href="/pricing/">See plans and pricing ${arrow}</a></div></div></section>
 
-<section class="closing wrap"><div><h2>Try StoneFlow on a job<br>like yours.</h2><p>Take a recent enquiry through to a quotation using your own materials and rates.</p></div><div>${trialButton()}<a class="text-link" href="/pricing/">Compare plans ${arrow}</a></div></section>`;
+<section class="closing wrap"><div><h2>Bring us<br><em>a tricky one.</em></h2><p>Take a recent enquiry through to a quotation using your own materials and rates.</p></div><div>${trialButton()}<a class="text-link" href="/pricing/">Compare plans ${arrow}</a></div></section>`;
 
 const cell = value => value === Y ? '<td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td>' : value === N ? '<td><span class="no" aria-hidden="true">—</span><span class="sr-only">Not included</span></td>' : `<td>${value}</td>`;
 const planHead = `<thead><tr><th scope="col"><span class="sr-only">Feature</span></th>${plans.map(plan => `<th scope="col" data-catalogue-name="${plan.id}">${plan.name}</th>`).join('')}</tr></thead>`;
@@ -271,7 +271,7 @@ export async function writeSite(contact) {
     writeFile('dist/index.html', page('home', 'Job Management Software for Cast Stone and Natural Stone', 'Quote cast stone and bespoke natural stone, from one-off pieces to multi-plot schedules. Manage orders, production, deliveries and invoicing in StoneFlow.', '/', home)),
     writeFile('dist/pricing/index.html', page('pricing', 'Plans, Pricing and Features', 'Compare StoneFlow’s Starter, Professional and Business plans: every estimating, quotation, order, production, despatch, invoicing and security feature, plus AI allowances and credit packs.', '/pricing/', pricing)),
     writeFile('dist/contact/index.html', page('contact', 'Talk to Us or Ask About the Pilot', 'Get help choosing a StoneFlow plan or ask about a founding-client pilot for your cast stone, GRC or bespoke natural stone business.', '/contact/', contact)),
-    writeFile('dist/404.html', page('error', 'Page not found', 'This page could not be found.', '/404', `<section class="wrap page-heading"><h1>Page not found.</h1>${button('Back to the homepage', '/')}</section>`)),
+    writeFile('dist/404.html', page('error', 'Page not found', 'This page could not be found.', '/404', `<section class="wrap page-heading not-found"><p class="eyebrow">404</p><h1>This page has<br><em>crumbled.</em></h1><p class="lead">Even stone wears away. Let’s get you back on solid ground.</p>${button('Back to the homepage', '/')}</section>`)),
     writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`),
     writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/pricing/', '/contact/'].map(path => `<url><loc>${origin}${path}</loc></url>`).join('')}</urlset>\n`),
   ]);

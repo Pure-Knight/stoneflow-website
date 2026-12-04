@@ -578,3 +578,73 @@ main:has(.pricing-section)>.page-heading h1{font-size:clamp(45px,7.7vw,96px);let
 /* Transparent, full-height illustration cutouts in the existing plan headers. */
 .plan-art{display:block;flex:none;width:clamp(64px,8vw,103px);height:clamp(57px,6vw,79px);object-fit:cover;object-position:center;filter:drop-shadow(0 6px 6px #07121d99)}
 @media(max-width:540px){.plan-art{width:88px;height:66px}}
+
+/* ===== Bolder layer (Dec 2026): bigger type, dark/light rhythm, marquee, reveals, carved cards ===== */
+:root{--display:clamp(44px,6.4vw,96px);--glow:0 0 0 1px rgba(92,192,181,.28),0 40px 90px -30px rgba(92,192,181,.45)}
+/* Section headlines: big, tight and two-tone */
+.section-heading h2,.story-heading h2,.pilot-copy h2,.closing h2,.feature-copy h2,.faq>h2,.compare .section-heading h2{font-size:var(--display);line-height:.95;letter-spacing:-.055em;font-weight:600}
+.section-heading{align-items:flex-end}
+.section-heading>p{font-size:17px}
+.dark em,.closing em,.pilot-card em{color:var(--verdigris)}
+/* Stone grain on dark bands */
+.dark,.closing,footer{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(900px 520px at 100% 0%,rgba(92,192,181,.18),transparent 60%),radial-gradient(700px 480px at 0% 100%,rgba(31,111,107,.22),transparent 60%)}
+.dark{background-color:var(--night);overflow:hidden}
+.dark .section-heading>p,.dark .feature-copy .lead,.dark .ticks li,.dark .workflow-shots p,.dark .caption,.dark .small-print{color:var(--on-dark-muted)}
+.dark .small-print a{color:var(--verdigris);text-decoration:underline;text-underline-offset:4px}
+.dark .eyebrow{color:#8ee0d4}
+.dark .ticks li{color:#d5dde3}
+.dark .ticks li:before{background-color:rgba(92,192,181,.16)}
+/* AI band: screenshot floats in a glowing frame */
+.ai-band .feature-shot{background:linear-gradient(160deg,#22343d,#121a22);border:1px solid rgba(142,224,212,.25);box-shadow:var(--glow);transform:perspective(1400px) rotateY(-7deg) rotateX(2deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ai-band .feature-shot:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
+.ai-band .feature-shot:before{opacity:.35;filter:blur(30px)}
+/* Product band: screenshots as dark glass panels */
+.product-band .workflow-shots article>div{background:rgba(255,255,255,.04);border:1px solid rgba(142,224,212,.2);box-shadow:0 30px 60px -30px #000}
+.product-band .workflow-shots article>div:hover{box-shadow:var(--glow);transform:translateY(-6px) scale(1.01)}
+.product-band .workflow-shots .text-card{background:linear-gradient(160deg,rgba(92,192,181,.14),rgba(255,255,255,.02) 70%);border-color:rgba(142,224,212,.25)}
+.product-band .tag{background:rgba(92,192,181,.14);border-color:rgba(142,224,212,.4);color:#bdf0e8}
+/* Material strip becomes a marquee */
+.hero-band+.material-strip,.material-strip{padding:0;background:var(--verdigris);color:var(--night);border:0;overflow:hidden}
+.material-strip .marquee-track span{font:inherit;letter-spacing:inherit;color:var(--night)}
+.material-strip .marquee-track i{font:400 .6em/1 var(--body);font-style:normal;color:var(--verdigris-ink)}
+.marquee{display:flex;overflow:hidden;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;flex-shrink:0;align-items:center;gap:28px;padding-right:28px;font:600 clamp(22px,2.6vw,34px)/1 var(--heading);letter-spacing:-.03em;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.marquee-track{animation:marquee 38s linear infinite}.material-strip:hover .marquee-track{animation-play-state:paused}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* Problem cards: oversized numerals */
+.problem .cards article{padding:36px 32px 34px;border-radius:20px}
+.problem .cards article:before{width:auto;height:auto;background:none;place-items:start;font:700 clamp(64px,7vw,104px)/.85 var(--heading);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--verdigris-deep);margin-bottom:26px;transition:color .3s}
+.problem .cards article:hover:before{color:var(--verdigris-soft)}
+.problem .cards article h3{font-size:24px}
+/* Buttons: light sweep on hover */
+.button{position:relative;overflow:hidden;isolation:isolate}
+.button::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.button:hover::after{transform:translateX(120%)}
+/* Closing panel: big and glowing */
+.closing{padding:clamp(48px,7vw,96px)!important;border-radius:28px;background-color:var(--night);box-shadow:var(--glow)}
+.closing h2{margin-bottom:18px}
+/* Pilot */
+.pilot-card{box-shadow:var(--glow)}
+/* Footer: giant outlined wordmark */
+.footer-word{font:700 clamp(64px,17vw,280px)/.8 var(--heading);letter-spacing:-.07em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(142,224,212,.28);margin:10px 0 -.08em;user-select:none;overflow:hidden;white-space:nowrap}
+/* Pricing: larger hero and carved plan cards */
+main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height:.95;letter-spacing:-.055em}
+.pricing-band .plan{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.35),0 30px 60px -30px #000;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.pricing-band .plan:hover{transform:translateY(-8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--glow)}
+.pricing-band .plan.featured{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),var(--glow)}
+.pricing-band .price>span:not(.sr-only){letter-spacing:-.05em}
+/* 404 */
+.not-found{min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:90px}
+.not-found h1{font-size:clamp(56px,9vw,140px);line-height:.92;letter-spacing:-.06em;font-weight:600}
+.not-found h1 em{display:inline-block}
+@media(prefers-reduced-motion:no-preference){.not-found h1 em{animation:crumble 2.4s cubic-bezier(.5,0,.75,0) .6s both}}
+@keyframes crumble{0%{transform:none}8%{transform:rotate(-2deg)}14%{transform:rotate(1.5deg)}22%{transform:rotate(-1deg)}40%{transform:translateY(0) rotate(0)}100%{transform:translateY(.12em) rotate(4deg)}}
+/* Scroll reveals (classes added by site.js only when motion is allowed) */
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0s)}
+.reveal.is-in{opacity:1;transform:none}
+@media(max-width:730px){
+  .section-heading h2,.story-heading h2,.pilot-copy h2,.closing h2,.feature-copy h2{font-size:clamp(40px,12vw,56px)}
+  .ai-band .feature-shot{transform:none}
+  .closing{border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.ai-band .feature-shot{transform:none}}
