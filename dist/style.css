@@ -483,8 +483,9 @@ main:has(.contact-grid)>.page-heading{padding-block:54px 40px}
  .motion-demo[data-playing] .motion-stage::before{animation:stage-light 7s ease-in-out infinite alternate}
 }
 
-main:has(.pricing-section)>.page-heading{padding-block:45px 25px}
-main:has(.pricing-section)>.page-heading h1{font-size:clamp(49px,8.7vw,111px);letter-spacing:-.064em;line-height:.93}
+main:has(.pricing-section)>.page-heading{padding-block:34px 17px}
+main:has(.pricing-section)>.page-heading h1{font-size:clamp(45px,7.7vw,96px);letter-spacing:-.064em;line-height:.93}
+.pricing-band .pricing-controls{margin-block:15px 17px}
 .pricing-band{background:radial-gradient(ellipse at 50% 6%,#244052,#111b28 58%,#0e1722);color:#edf4fb;padding:12px 0 clamp(40px,6vw,72px)}
 .pricing-band .pricing-saving,.pricing-band .pricing-footnote{color:#c1d6e7}
 .pricing-band .billing-frequency{background:#122332;border-color:#68849b80}
