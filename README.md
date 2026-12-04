@@ -4,7 +4,7 @@ The public marketing site is https://stoneflow.pureknight.co.uk/. Existing users
 
 ## Pre-release site
 
-The homepage, pricing and contact pages are public. Pricing and AI allowances are read from StoneFlow's catalogue. The Start a trial button appears when live signup is open. Book a demo remains available on each plan card and when the pricing service is unavailable.
+The homepage, pricing and contact pages are public. Pricing and AI allowances are read from StoneFlow's catalogue. Start a free trial becomes the main action when live signup is open. The pricing links carry through the plan and billing frequency. Talk to us is the contact option when signup or the pricing service is unavailable.
 
 The public site reads the Production app's pricing endpoint. Per-deployment Cloudflare Pages previews read the Development endpoint and keep the trial link hidden. Both use the published monthly and annual GBP amounts, excluding VAT. The feature comparison in `content.mjs` describes the plan packaging. Deploy and publish the shared live catalogue in the StoneFlow app before publishing this frontend.
 

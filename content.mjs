@@ -112,8 +112,10 @@ export const groups = [
 
 const brand = (mark = 'stoneflow-mark') => `<a class="brand" href="/" aria-label="StoneFlow home"><img src="/assets/${mark}.svg" width="40" height="40" alt=""><span>StoneFlow<small>BY PURE KNIGHT</small></span></a>`;
 export const button = (label, href = demo, classes = '', aria = '') => `<a class="button ${classes}" href="${href}"${aria ? ` aria-label="${aria}"` : ''}>${label} ${arrow}</a>`;
+const trialButton = (label = 'Talk to us', classes = '', plan = '') => `<a class="button ${classes}" data-trial-cta${plan ? ` data-trial-plan="${plan}"` : ''} href="/contact/${plan ? '?plan='+plan : ''}"><span class="button-label">${label}</span> ${arrow}</a>`;
+const trialNote = '<p class="trial-note" data-trial-open hidden>14-day free trial for eligible companies. Your paid plan starts automatically unless you cancel before the trial ends.</p>';
 const nav = (id, label, href, current) => `<a href="${href}"${id === current ? ' aria-current="page"' : ''}>${label}</a>`;
-const header = current => `<a class="skip" href="#main">Skip to content</a><header class="header"><div class="wrap nav">${brand()}<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation">${nav('home', 'Product', '/', current)}${nav('pricing', 'Pricing', '/pricing/', current)}<a href="/#pilot">Founding clients</a>${nav('contact', 'Contact', '/contact/', current)}<span class="nav-divider"></span><a href="${app}" class="login">Log in ${arrow}</a>${button('Book a demo', demo, 'small')}</nav></div></header>`;
+const header = current => `<a class="skip" href="#main">Skip to content</a><header class="header"><div class="wrap nav">${brand()}<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation">${nav('home', 'Product', '/', current)}${nav('pricing', 'Pricing', '/pricing/', current)}<a href="/#pilot">Founding clients</a>${nav('contact', 'Contact', '/contact/', current)}<span class="nav-divider"></span><a href="${app}" class="login">Log in ${arrow}</a>${trialButton('Talk to us', 'small')}</nav></div></header>`;
 const footer = `<footer><div class="wrap footer-top">${brand('stoneflow-mark-on-dark')}<p>Quotation, order, production and invoicing software<br>for cast stone and bespoke natural stone businesses.</p><div><a href="/pricing/">Pricing</a><a href="/#pilot">Founding clients</a><a href="/contact/">Contact</a><a href="${supportContact}">Support</a><a href="${app}?page=changelog">What’s new</a><a href="${app}">App login ↗</a></div></div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Pure Knight Limited</span><a href="https://pureknight.co.uk/">A Pure Knight product ↗</a><a href="/contact/#privacy">Privacy &amp; enquiries</a></div></footer>`;
 const dialog = `<dialog class="image-dialog" id="image-dialog" aria-label="Enlarged screenshot"><button class="dialog-close">Close ×</button><img alt=""><p>StoneFlow with example records.</p></dialog>`;
 const jsonLd = JSON.stringify({'@context':'https://schema.org', '@graph':[
@@ -126,7 +128,7 @@ function page(id, title, description, path, content) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=palette-b-202612"><script defer src="/site.js?v=shared-pricing-1"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=trial-1"><script defer src="/site.js?v=trial-1"></script>${id === 'home' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -146,7 +148,7 @@ const flowList = `<ol class="flow">${flow.map(([title, copy, optional], i) => `<
 
 const home = `
 <div class="hero-band"><section class="hero wrap">
-  <div class="hero-copy"><p class="eyebrow pill"><span></span>CAST STONE · GRC · NATURAL STONE</p><h1>Job management for cast stone and <em>bespoke natural stone</em></h1><p class="lead">Quote one-off pieces, repeat products and multi-plot schedules. Carry the agreed quantities through sales orders, production, delivery and invoicing.</p><div class="actions">${button('Book a demo')}<a class="text-link" href="#product">See the workflow</a></div></div>
+  <div class="hero-copy"><p class="eyebrow pill"><span></span>CAST STONE · GRC · NATURAL STONE</p><h1>From first drawing<br>to <em>final delivery.</em></h1><p class="lead">Job management for cast stone and bespoke natural stone. Quote one-off pieces, repeat products and multi-plot schedules, then carry the agreed quantities right through to invoicing.</p><div class="actions">${trialButton()}<a class="text-link" href="#product">See the workflow</a><a class="text-link" data-trial-open hidden href="/contact/">Talk to us</a></div>${trialNote}</div>
   <figure class="hero-visual">${shot('multi-plot-quotation', 'Multi-plot quotation', 'StoneFlow multi-plot quotation editor showing house types, plot allocations and rolled-up quantities', 1440, 900, true)}</figure>
 </section></div>
 <div class="material-strip"><div class="wrap"><span>SET UP WITH YOUR OWN PRODUCTS, MATERIALS AND RATES</span><div>Natural stone <i>+</i> Wetcast <i>+</i> Semi-dry <i>+</i> GRC</div></div></div>
@@ -200,15 +202,15 @@ const home = `
   <li><h3>Add the rest when you are ready</h3><p>Start with quoting and orders. Switch on production, despatch and invoicing when your team asks for them.</p></li>
 </ol><div class="actions">${button('Ask about the pilot', pilot)}<a class="text-link" href="/pricing/">See plans and pricing ${arrow}</a></div></div></section>
 
-<section class="closing wrap"><div><h2>See it on a job<br>like yours.</h2><p>Send us a recent enquiry and tell us how you quote and release work. We’ll walk through it in StoneFlow.</p></div><div>${button('Book a demo')}<a class="text-link" href="/pricing/">Compare plans ${arrow}</a></div></section>`;
+<section class="closing wrap"><div><h2>Try StoneFlow on a job<br>like yours.</h2><p>Take a recent enquiry through to a quotation using your own materials and rates.</p></div><div>${trialButton()}<a class="text-link" href="/pricing/">Compare plans ${arrow}</a></div></section>`;
 
 const cell = value => value === Y ? '<td><span class="yes" aria-hidden="true">✓</span><span class="sr-only">Included</span></td>' : value === N ? '<td><span class="no" aria-hidden="true">—</span><span class="sr-only">Not included</span></td>' : `<td>${value}</td>`;
 const planHead = `<thead><tr><th scope="col"><span class="sr-only">Feature</span></th>${plans.map(plan => `<th scope="col" data-catalogue-name="${plan.id}">${plan.name}</th>`).join('')}</tr></thead>`;
 const groupTable = (id, title, rows, note = '') => `<section class="feature-group" aria-labelledby="g-${id}"><h3 id="g-${id}">${title}${note}</h3><table>${planHead}<tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${label}</th>${cells.map(cell).join('')}</tr>`).join('')}</tbody></table></section>`;
 const planArt = plan => `<div class="plan-art plan-art--${plan.id}" aria-hidden="true"><i></i><i></i><i></i></div>`;
 const cards = plans.map((plan, index) => `<article class="plan ${index === 1 ? 'featured' : ''}" data-catalogue-plan="${plan.id}">
-${planArt(plan)}<h2 class="plan-name" data-catalogue-name="${plan.id}">${plan.name}</h2><p class="plan-desc">${plan.desc}</p><p class="price" data-plan-price>Ask for pricing</p><p class="plan-meta" data-billing-note>Per company workspace · excluding VAT</p>
-${button('Book a demo', `${demo}&amp;plan=${plan.id}`, index === 1 ? '' : 'outline', `Book a demo about the ${plan.name} plan`)}${tick(plan.summary)}<p data-ai-plan="${plan.id}" hidden></p><a class="plan-more" href="#features">See every feature</a></article>`).join('');
+<div class="plan-heading"><h2 class="plan-name" data-catalogue-name="${plan.id}">${plan.name}</h2>${planArt(plan)}</div><p class="price" data-plan-price data-loading><span class="sr-only">Loading prices…</span></p><noscript><p>Enable JavaScript to see current prices or <a href="/contact/">talk to us</a>.</p></noscript><p class="plan-meta" data-billing-note>Per company workspace · excluding VAT</p><p class="plan-desc">${plan.desc}</p>
+${trialButton('Talk to us about '+plan.name, index === 1 ? '' : 'outline', plan.id)}${tick(plan.summary)}<p data-ai-plan="${plan.id}" hidden></p><a class="plan-more" href="#features">See every feature</a></article>`).join('');
 const allowances = [
   ['Emails per month (quotations and follow-ups are always sent)', ...plans.map(plan => plan.limits[0])],
   ['File saves per month', ...plans.map(plan => plan.limits[1])],
@@ -216,7 +218,7 @@ const allowances = [
   ['AI-read enquiries included each month', ...plans.map(plan => `<span data-ai-compare="${plan.id}">See plan</span>`)],
   ['AI credit packs', Y, Y, Y],
 ];
-const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">PLANS AND PRICING</p><h1>StoneFlow plans and pricing</h1><p class="lead">UK pricing per company workspace, excluding VAT. Compare what each plan includes, from quotations to production and accounts.</p><p data-signup-link hidden>${button('Start a trial', `${app}signup`)}</p></section>
+const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">PLANS AND PRICING</p><h1>StoneFlow plans and pricing</h1><p class="lead">UK pricing per company workspace, excluding VAT. Compare what each plan includes, from quotations to production and accounts.</p>${trialNote}</section>
 <section class="wrap pricing-section"><label class="billing-frequency">View pricing <select id="billing-frequency" disabled><option value="month">Monthly</option><option value="year">Annual upfront</option></select></label><div class="plans">${cards}</div><p class="pricing-footnote">Annual upfront pricing covers 12 months. Usage and AI allowances stay monthly. Unlimited users on every plan, and no setup fee.</p></section>
 
 <section class="wrap section ai-pricing" aria-labelledby="ai-heading"><div><p class="eyebrow">AI ENQUIRY IMPORT</p><h2 id="ai-heading">AI on every plan, with credit when you need more.</h2><p>Every plan includes AI enquiry import. Large scanned drawing packs use more than a short email. Administrators are emailed at 80% of the allowance.</p><p>Above the allowance, scans and photos are read with a standard model. From 120%, new enquiries are drafted without AI until the next month, unless you have credit.</p><p class="small-print">See the monthly allowances in the comparison below.</p></div><div class="packs"><h3>AI credit packs</h3><p>Buy credit on any plan, at any time. It is used only after the monthly allowance and never expires. VAT is added at checkout.</p><table data-credit-packs hidden><thead><tr><th scope="col">Pack price</th><th scope="col">AI usage added</th></tr></thead><tbody></tbody></table></div></section>
@@ -235,7 +237,7 @@ const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">
 <details><summary>How is our data protected?</summary><p>Users secure sign-in with a passkey or authenticator app. Role permissions control who sees prices and accounts, each company’s records are kept apart by the database, and the activity log records who did what. Administrators can export the workspace.</p></details>
 <details><summary>Can we use it on a phone?</summary><p>Yes, to check jobs, re-send quotations and view reports. Quotations are built on a desktop or laptop, where the schedule has room.</p></details>
 </div></section>
-<section class="closing wrap"><div><h2>Not sure which plan?</h2><p>Tell us how you quote and what you make. We’ll show you the plan that fits in a short demo.</p></div><div>${button('Book a demo')}<a class="text-link" href="${pilot}">Ask about the pilot ${arrow}</a></div></section>`;
+<section class="closing wrap"><div><h2>Not sure which plan?</h2><p>Tell us how you quote and what you make. We’ll help you choose a plan.</p></div><div>${trialButton()}<a class="text-link" data-trial-open hidden href="/contact/">Talk to us ${arrow}</a></div></section>`;
 
 export async function writeSite(contact) {
   await mkdir('dist/pricing', {recursive:true});
@@ -243,7 +245,7 @@ export async function writeSite(contact) {
   await Promise.all([
     writeFile('dist/index.html', page('home', 'Job Management Software for Cast Stone and Natural Stone', 'Quote cast stone and bespoke natural stone, from one-off pieces to multi-plot schedules. Manage orders, production, deliveries and invoicing in StoneFlow.', '/', home)),
     writeFile('dist/pricing/index.html', page('pricing', 'Plans, Pricing and Features', 'Compare StoneFlow’s Starter, Professional and Business plans: every estimating, quotation, order, production, despatch, invoicing and security feature, plus AI allowances and credit packs.', '/pricing/', pricing)),
-    writeFile('dist/contact/index.html', page('contact', 'Book a Demo or Founding-Client Pilot', 'Book a StoneFlow demo or ask about a founding-client pilot for your cast stone, GRC or bespoke natural stone business.', '/contact/', contact)),
+    writeFile('dist/contact/index.html', page('contact', 'Talk to Us or Ask About the Pilot', 'Get help choosing a StoneFlow plan or ask about a founding-client pilot for your cast stone, GRC or bespoke natural stone business.', '/contact/', contact)),
     writeFile('dist/404.html', page('error', 'Page not found', 'This page could not be found.', '/404', `<section class="wrap page-heading"><h1>Page not found.</h1>${button('Back to the homepage', '/')}</section>`)),
     writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`),
     writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/pricing/', '/contact/'].map(path => `<url><loc>${origin}${path}</loc></url>`).join('')}</urlset>\n`),
