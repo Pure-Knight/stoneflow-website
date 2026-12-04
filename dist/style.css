@@ -789,7 +789,7 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 }
 @keyframes flow-handoff-art{
  0%,16%,100%{transform:scale(1);filter:drop-shadow(0 3px 4px #07171e90)}
- 5%,8%{transform:scale(1.13);filter:drop-shadow(0 4px 6px #a9f5dd65)}
+ 5%,8%{transform:scale(1.22);filter:drop-shadow(0 4px 6px #a9f5dd65)}
 }
 
 .flow-pickpack{--flow-delay:2.54s}
