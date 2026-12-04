@@ -672,3 +672,13 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
  48%,60%{clip-path:inset(0);opacity:1}
  100%{clip-path:inset(0 0 0 100%);opacity:0}
 }
+
+/* Enquiry form: sent state, errors and the hidden spam trap */
+.enquiry-trap{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact-layout .form-status.is-error{color:#9b2c2c}
+.form-status.is-error a{text-decoration:underline;font-weight:600}
+.enquiry-sent{padding:clamp(28px,5vw,48px) 4px;outline:none}
+.enquiry-sent h2{font-size:clamp(30px,3.4vw,44px);line-height:1.02;letter-spacing:-.045em;margin-bottom:14px}
+.enquiry-sent h2::before{content:'✓';display:grid;place-items:center;width:52px;height:52px;margin-bottom:22px;border-radius:50%;background:var(--verdigris-soft);color:var(--verdigris-deep);font-size:24px;font-weight:700}
+.enquiry-sent p{color:var(--pewter);margin:0}
+@media(prefers-reduced-motion:no-preference){.enquiry-sent{animation:site-card-in .5s cubic-bezier(.2,.7,.2,1) both}}
