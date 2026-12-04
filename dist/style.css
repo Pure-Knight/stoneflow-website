@@ -660,7 +660,7 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 @media(prefers-reduced-motion:no-preference){
  .hero-drawing{
   display:block;position:absolute;inset:0;pointer-events:none;
-  background:url('/assets/hero-setting-out.webp') 65% center / cover no-repeat;
+  background:url('/assets/hero-setting-out-fine.webp') 65% center / cover no-repeat;
   animation:facade-drawing 3.18s linear both;opacity:0
  }
  .hero-motion-input:checked~.hero-landscape .hero-drawing{visibility:hidden;animation:none}
