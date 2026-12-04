@@ -41,8 +41,13 @@
   function removeAnalyticsCookies() {
     for (const cookie of document.cookie.split(';')) {
       const name = cookie.trim().split('=')[0];
-      if (/^_?stoneflow_ga(?:_|$)/.test(name)) {
-        document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+      if (/^_?stoneflow_ga(?:_|$)/.test(name) || name === '_ga_' + measurementId.slice(2)) {
+        const expires = name + '=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+        document.cookie = expires;
+        document.cookie = expires + '; Domain=' + location.hostname;
+        if (production && name === '_ga_' + measurementId.slice(2)) {
+          document.cookie = expires + '; Domain=pureknight.co.uk';
+        }
       }
     }
   }
@@ -68,24 +73,26 @@
     started = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('set', {
+      cookie_domain: location.hostname,
+      cookie_prefix: 'stoneflow',
+      cookie_expires: cookieLifetime,
+      cookie_update: false,
+    });
     window.gtag('consent', 'default', {
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied',
       analytics_storage: 'denied',
     });
-    window.gtag('consent', 'update', { analytics_storage: 'granted' });
     window.gtag('js', new Date());
     window.gtag('config', measurementId, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      cookie_domain: 'none',
-      cookie_prefix: 'stoneflow',
-      cookie_expires: cookieLifetime,
-      cookie_update: false,
       page_location: pageLocation(),
       page_referrer: pageReferrer(),
     });
+    window.gtag('consent', 'update', { analytics_storage: 'granted' });
     const tag = document.createElement('script');
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
@@ -138,6 +145,10 @@
 
   document.querySelector('#enquiry-form')?.addEventListener('submit', () => {
     record('enquiry_email_open');
+  });
+
+  window.addEventListener('storage', event => {
+    if (event.key === consentKey && readChoice() !== consent) location.reload();
   });
 
   if (consent === 'granted') startAnalytics();
