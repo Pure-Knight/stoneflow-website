@@ -32,8 +32,9 @@ if (dialog) {
 
 const frequency = document.querySelector('#billing-frequency');
 if (frequency) {
-  const pounds = new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP', minimumFractionDigits:0, maximumFractionDigits:2});
-  const money = pence => pounds.format(pence / 100);
+  const pounds = new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP', maximumFractionDigits:0});
+  const withPence = new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP'});
+  const money = pence => (pence % 100 ? withPence : pounds).format(pence / 100);
   const cards = [...document.querySelectorAll('[data-catalogue-plan]')];
   const preview = location.hostname.endsWith('.stoneflow-website.pages.dev');
   const catalogueOrigin = preview ? 'https://dev-stoneflow.pureknight.co.uk' : 'https://stoneflowapp.pureknight.co.uk';
