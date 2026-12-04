@@ -728,17 +728,7 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 .flow-node-light{fill:#a9f5dd}
 .flow-stem{fill:none;stroke:#aad4ccad;stroke-width:1.5px}
 .flow-icon path,.flow-icon circle{stroke-linecap:round;stroke-linejoin:round}
-.flow-icon .flow-metal{fill:url(#flow-metal);stroke:#a6d2cb;stroke-width:1.7px}
-.flow-icon .flow-paper{fill:#f0eee1;stroke:#b9d8cf;stroke-width:1.6px}
-.flow-icon .flow-stone{fill:url(#flow-stone);stroke:#ffe6c6;stroke-width:1.4px}
-.flow-icon .flow-ink{fill:none;stroke:#bbe4d9;stroke-width:1.45px}
-.flow-order .flow-ink,.flow-invoice .flow-ink{stroke:#4e756d}
-.flow-icon .flow-ghost{fill:none;stroke:#70a19870;stroke-width:.8px}
-.flow-icon .flow-hot{fill:#b2fbe3}
-.flow-icon .flow-seal{fill:#235549;stroke:#beffe8;stroke-width:1.7px}
 .flow-icon .flow-check{stroke:#e3fff1;stroke-width:2.6px;fill:none}
-.flow-icon .flow-tyre{fill:#0d202a;stroke:#b0cfc7;stroke-width:1.7px}
-.hero-flow-map .flow-pound{font-size:22px;stroke:none;fill:#e5fff0}
 .flow-estimate{--flow-delay:0.43s}
 .flow-order{--flow-delay:2.28s}
 .flow-production{--flow-delay:4.11s}
@@ -811,10 +801,6 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 
 /* Illuminate each handoff as the moving highlight reaches its node. */
 .flow-node-ripple{fill:none;stroke:#f5d3ae;stroke-width:1.2px;opacity:0;transform-origin:0 0}
-.flow-icon .flow-draft{fill:#193f42;stroke:#caf2e2;stroke-width:1.65px}
-.flow-icon .flow-details{fill:none;stroke:#e1b58e;stroke-width:1.4px}
-.flow-icon .flow-invoice-seal{fill:#6f472f;stroke:#ffe0b8}
-.flow-icon .flow-wheel-hub{fill:#85b8af;stroke:none}
 @media(prefers-reduced-motion:no-preference){
  .flow-node-ripple{animation:flow-handoff-ripple 12.4s ease-out var(--flow-delay) infinite both}
  .flow-step > text{animation:flow-handoff-label 12.4s ease-out var(--flow-delay) infinite both}
@@ -836,9 +822,6 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 
 .flow-pickpack{--flow-delay:6.3s}
 
-.flow-icon .flow-qr-modules{fill:#214b44}
-.flow-icon .flow-scan-guide{fill:none;stroke:#91d6c3;stroke-width:1.5px}
-.flow-icon .flow-scan-line{fill:none;stroke:#e5ffe9;stroke-width:2px;opacity:0}
 @media(prefers-reduced-motion:no-preference){
  .flow-scan-line{animation:scan-pallet-label 12.4s ease-out var(--flow-delay) infinite both}
 }
@@ -848,3 +831,21 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
  9%{opacity:1;translate:0 19px}
  12%{opacity:0;translate:0 19px}
 }
+
+/* Consistent architectural linework for the six workflow stages. */
+.flow-icon{--drawing-edge:#c6f0df;--drawing-accent:#f4c99e;--drawing-muted:#83b3ae}
+.flow-icon .flow-icon-surface{fill:#173640;stroke:var(--drawing-edge);stroke-width:1.7px}
+.flow-icon .flow-icon-shape{fill:#254b50;stroke:var(--drawing-edge);stroke-width:1.7px}
+.flow-icon .flow-icon-stone{fill:#725245;stroke:var(--drawing-accent);stroke-width:1.6px}
+.flow-icon .flow-icon-detail{fill:none;stroke:var(--drawing-muted);stroke-width:1.4px}
+.flow-icon .flow-icon-accent{fill:none;stroke:var(--drawing-accent);stroke-width:1.55px}
+.flow-icon .flow-icon-label{fill:#dbf2e7;stroke:var(--drawing-edge);stroke-width:1.3px}
+.flow-icon .flow-qr-modules{fill:#193f39}
+.flow-icon .flow-scan-guide{fill:none;stroke:var(--drawing-edge);stroke-width:1.45px}
+.flow-icon .flow-scan-line{fill:none;stroke:#e5ffe9;stroke-width:2px;opacity:0}
+.flow-icon .flow-icon-badge{fill:#245a50;stroke:#b3fbe2;stroke-width:1.65px}
+.flow-icon .flow-icon-currency{fill:#493b36;stroke:#ffdfb8;stroke-width:1.65px}
+.flow-icon .flow-icon-window{fill:#70a6a5;stroke:var(--drawing-edge);stroke-width:1.2px}
+.flow-icon .flow-icon-wheel{fill:#102129;stroke:var(--drawing-edge);stroke-width:1.6px}
+.flow-icon .flow-wheel-hub{fill:#91bfbb;stroke:none}
+.hero-flow-map .flow-pound{font-size:21px;stroke:none;fill:#ffe0b8}
