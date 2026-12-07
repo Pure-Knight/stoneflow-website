@@ -55,6 +55,7 @@ export const groups = [
     ['Tasks and milestones with dependencies, staff alerts and a morning digest', Y, Y, Y],
     ['Private calendar feed for Outlook or Google Calendar', Y, Y, Y],
     ['Project team, commission rates and specified-supplier tracking', Y, Y, Y],
+    ['Windows Project Filing (Business pilot)', N, N, Y],
   ]},
   {id:'orders', title:'Orders, PO check and call-offs', rows:[
     ['Convert an accepted quotation to a sales order, with acknowledgement PDF and email', Y, Y, Y],
@@ -285,6 +286,16 @@ ${workflowStory}
   <article><div>${shot('sign-in', 'Sign-in', 'The redesigned StoneFlow sign-in page with the split-block logo')}</div><h3>Sign-in</h3></article>
 </div></div></section>
 
+<section class="section" id="project-filing" aria-labelledby="project-filing-heading"><div class="wrap">
+  <div class="section-heading"><h2 id="project-filing-heading">Project Filing<br><em>for Windows.</em></h2><p>Keep offline copies of your StoneFlow documents in numbered project folders on your Windows computer or network share. Project Filing is an optional Business feature currently in pilot testing.</p></div>
+  <div class="cards three plain">
+    <article><h3>File issued documents automatically</h3><p>Choose a folder template and the documents to file, including issued quotations and their terms, invoices, delivery notes, signed proof of delivery and selected correspondence.</p></article>
+    <article><h3>Pick up when your share reconnects</h3><p>If your VPN or network share goes offline, StoneFlow keeps the filing queue. The Windows connector catches up when it can reach the share again.</p></article>
+    <article><h3>Check folders and recover copies</h3><p>See whether filing is up to date, waiting or unverified on each project. Set up folders for existing jobs and restore missing copies of previously issued documents.</p></article>
+  </div>
+  <div class="actions"><a class="text-link" href="${pilot}">Ask about the Project Filing pilot ${arrow}</a></div>
+</div></section>
+
 <section class="section dark" id="security"><div class="wrap"><div class="section-heading"><h2>Your price book.<br><em>Under lock and key.</em></h2><p>Your price book and customer list are the business. StoneFlow is built so only the right people see them.</p></div><div class="cards three plain">
   <article><h3>Sign-in and permissions</h3><p>Users can secure sign-in with a passkey or authenticator app. Role permissions decide who can see prices, issue quotations, release work or handle accounts, with presets for accounts, production and despatch staff.</p></article>
   <article><h3>Separation and audit</h3><p>Your records are kept separate from every other company’s, so nobody else on StoneFlow can see your prices, customers or files. The activity log records who issued, changed, sent or exported what, and can be filtered and downloaded.</p></article>
@@ -335,6 +346,7 @@ const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">
 <details><summary>What happens if we go over the email allowance?</summary><p>Quotations and follow-ups are always sent. Administrators are warned from 80%, and if you go over we’ll get in touch to talk about the right plan. New incoming enquiries wait until the allowance resets at the start of the month.</p></details>
 <details><summary>What is a founding-client pilot?</summary><p>We help set up your materials, product library and quotation layout, then walk through a recent enquiry with your team. <a href="${pilot}">Ask about the pilot.</a></p></details>
 <details><summary>Which accounting packages are supported?</summary><p>Business includes invoice download files for Xero, Sage 50, QuickBooks Online, FreeAgent and KashFlow, plus Bibby factoring CSVs. Ask us to show the export format you use during your demo.</p></details>
+<details><summary>Is Windows Project Filing available on my plan?</summary><p>Project Filing is an optional Business feature currently in pilot testing. It uses a Windows connector to save copies of selected issued project documents to a folder or network share your team already uses. <a href="/#project-filing">See how Project Filing works.</a></p></details>
 <details><summary>How is our data protected?</summary><p>Users secure sign-in with a passkey or authenticator app. Role permissions control who sees prices and accounts, your records are kept separate from every other company’s, and the activity log records who did what. Administrators can export the workspace.</p></details>
 <details><summary>Can we use it on a phone?</summary><p>Yes, to check jobs, re-send quotations and view reports. Quotations are built on a desktop or laptop, where the schedule has room.</p></details>
 </div></section>
