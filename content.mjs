@@ -134,7 +134,7 @@ function page(id, title, description, path, content) {
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
 ${id === 'pricing' ? `<link rel="preload" as="image" href="/assets/pricing-architecture-640.webp" media="(width <= 640px)"><link rel="preload" as="image" href="/assets/pricing-architecture-1024.webp" media="(width > 640px)">` : ''}
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=stone-seo-202612"><script defer src="/site.js?v=stone-support"></script>${id !== 'error' ? '<link rel="stylesheet" href="/analytics.css"><script defer src="/analytics.js"></script>' : ''}${id !== 'error' ? `<script type="application/ld+json">${jsonLd(id, title, description, path)}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=mobile-layout-20261208"><script defer src="/site.js?v=mobile-menu-20261208"></script>${id !== 'error' ? '<link rel="stylesheet" href="/analytics.css?v=mobile-layout-20261208"><script defer src="/analytics.js"></script>' : ''}${id !== 'error' ? `<script type="application/ld+json">${jsonLd(id, title, description, path)}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer(id !== 'error')}${id !== 'error' ? analyticsChoice : ''}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -176,7 +176,10 @@ const home = `
    <div class="hero-copy">
     <h1 id="home-title"><span class="eyebrow">Cast stone · GRC · Natural stone</span><span class="hero-title-line">Let’s get this</span><br><em class="hero-title-line">set in stone.</em></h1>
     <p class="lead">One job, from estimate to invoice. Job management for cast and natural stone.</p>
-    <div class="actions">${trialButton()}<a class="text-link" href="#workflow">See it in action <span aria-hidden="true">↓</span></a><a class="text-link" data-trial-open hidden href="/contact/">Talk to us</a></div>
+    <div class="actions">
+      ${trialButton()}
+      <div class="hero-secondary"><a class="text-link" href="#workflow">See it in action <span aria-hidden="true">↓</span></a><a class="text-link" data-trial-open hidden href="/contact/">Talk to us</a></div>
+    </div>
     ${trialNote}
    </div>
    <figure class="hero-flow-figure">

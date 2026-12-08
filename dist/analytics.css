@@ -5,7 +5,7 @@
 .analytics-choice h2{margin:0 0 .2rem;font-size:1.05rem;letter-spacing:normal;line-height:1.4}
 .analytics-choice p{margin:0;font-size:.875rem;line-height:1.45}
 .analytics-choice p a{text-decoration:underline;text-underline-offset:2px}
-.analytics-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.analytics-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:none;gap:.5rem}
 .analytics-actions button{min-height:44px;padding:.5rem .8rem;border:1px solid #21675e;border-radius:8px;background:#fff;color:#164b44;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
 .analytics-actions button:hover{background:#ddf3ed}
 @media(max-width:650px){.analytics-choice{display:block}.analytics-actions{margin-top:.75rem}}
