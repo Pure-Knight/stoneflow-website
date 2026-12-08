@@ -85,9 +85,10 @@ if (trialButtons.length) {
         amount.animate([{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
       }
       const saving = (plan.monthly_pence * 12) - plan.annual_pence;
-      card.querySelector('[data-billing-note]').textContent = annual && saving > 0
-        ? `Save ${money(saving)} a year · excluding VAT`
-        : 'Per company workspace · excluding VAT';
+      const annualNote = saving > 0 ? `Save ${money(saving)} a year · excluding VAT` : 'Per company workspace · excluding VAT';
+      card.querySelector('[data-billing-note]').textContent = annual
+        ? annualNote
+        : `${money(plan.annual_pence)} per year paid upfront · excluding VAT`;
     }
   }
   async function loadCatalogue() {
