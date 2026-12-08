@@ -3,8 +3,8 @@ import {app, appHelp, arrow, plans, supportEmail, writeSite} from './content.mjs
 
 const contact = `<section class="contact-entry"><div class="wrap contact-layout">
  <header class="contact-intro">
-  <p class="eyebrow">Talk to Pure Knight</p><h1>Let’s talk<br><em>stone.</em></h1>
-  <p class="lead">A question about the software, a trial or setting up your team? Tell us what you make and where you need a hand.</p>
+  <p class="eyebrow">Talk to Pure Knight</p><h1>Contact<br><em>StoneFlow.</em></h1>
+  <p class="lead">Ask for a demo, discuss a free trial or get help setting up your team. Tell us what you make and which part of the job you’d like to work through.</p>
   <a class="text-link" href="mailto:info@pureknight.co.uk?subject=StoneFlow%20enquiry">info@pureknight.co.uk ${arrow}</a>
  </header>
  <div class="contact-form">
