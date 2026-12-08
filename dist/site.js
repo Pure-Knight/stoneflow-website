@@ -5,6 +5,10 @@ function setMenu(open) {
   nav.classList.toggle('open', open);
 }
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+nav.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+matchMedia('(max-width: 860px)').addEventListener('change', () => setMenu(false));
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && nav.classList.contains('open')) {
     setMenu(false);
