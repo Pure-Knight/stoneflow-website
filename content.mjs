@@ -13,11 +13,11 @@ export const arrow = '<span aria-hidden="true">↗</span>';
 // Billing amounts and AI allowances are loaded from StoneFlow’s published Stripe catalogue.
 export const plans = [
   {id:'starter', name:'Starter', desc:'For teams quoting bespoke pieces and repeat products.', limits:['250', '500', '2 GB'],
-    summary:['Product library, material rates and mould charges', 'Branded quotations, revisions and online acceptance', 'Projects, customers, project email and tasks', 'Sales orders with acknowledgements', 'AI reads enquiries, drawings and scans, with a second check', 'Two-factor sign-in, roles and activity log']},
+    summary:['Product library, material rates and mould charges', 'Branded quotes, optional extras and online acceptance', 'Projects, sample requests, email and tasks', 'Sales orders with acknowledgements', 'AI reads enquiries, drawings and scans, with a second check', 'Two-factor sign-in, roles and activity log']},
   {id:'professional', name:'Professional', desc:'For estimators handling repeat enquiries, drawings and larger sites.', limits:['1,000', '2,500', '10 GB'],
-    summary:['Everything in Starter', 'Multi-plot and house-type quotations', 'Customer PO check and order revisions', 'Scheduled quotation follow-ups']},
+    summary:['Everything in Starter', 'Multi-plot quotations with a PDF for each plot', 'Customer PO check and order revisions', 'Scheduled quotation follow-ups']},
   {id:'business', name:'Business', desc:'For teams managing production, stock, deliveries and accounts.', limits:['5,000', '10,000', '50 GB'],
-    summary:['Everything in Professional', 'Call-offs, works orders, production planning, QC and stock', 'Piece labels, pick-and-pack and delivery runs', 'Invoicing, statements, reminders and retentions', 'Online invoice payments and cash-flow forecast']},
+    summary:['Everything in Professional', 'Call-offs, works orders, production planning, QC and stock', 'QR labels, pallet scanning, delivery runs and couriers', 'Invoicing, statements, reminders and retentions', 'Online invoice payments and cash-flow forecast']},
 ];
 
 // Full feature list by area. Columns: Starter, Professional, Business.
@@ -29,12 +29,15 @@ export const groups = [
     ['Bulk catalogue import from a spreadsheet with a review step', Y, Y, Y],
     ['Material rates, mould charges, markup, trade discount and price rounding', Y, Y, Y],
     ['Weight-based sundries and technical warnings such as slenderness', Y, Y, Y],
-    ['Paste from Excel, import Excel or CSV schedules, templates and copies', Y, Y, Y],
+    ['Paste from Excel or import Excel and CSV schedules', Y, Y, Y],
+    ['Reusable house-type templates from Excel or CSV, with saved or current rates', Y, Y, Y],
     ['Metric or imperial units, currency and tax wording per workspace', Y, Y, Y],
     ['AI reads emails, PDFs (including scans), photos, Word and Excel', Y, Y, Y],
+    ['Drawing packs sent as ZIP, TAR or GZIP attachments', Y, Y, Y],
     ['Independent AI second check, with the values to check first highlighted', Y, Y, Y],
     ['Every imported line keeps its source file, page and evidence for review', Y, Y, Y],
     ['House-type drawing take-off and drawing opening marks', Y, Y, Y],
+    ['Measure lengths on PDFs and images using a known dimension', Y, Y, Y],
     ['Import Dictionary for your masonry shorthand, workspace-wide or per customer', Y, Y, Y],
     ['Customer amendments compared with the earlier quotation', Y, Y, Y],
   ]},
@@ -43,19 +46,23 @@ export const groups = [
     ['Review before issue, frozen revisions and comparison with the last issue', Y, Y, Y],
     ['Online quotation page: download, ask a question, request changes or decline', Y, Y, Y],
     ['Online acceptance with purchase order and terms acknowledgement', Y, Y, Y],
+    ['Customers can select priced extras online and receive a branded acceptance receipt', Y, Y, Y],
     ['Follow-up dates and a chase list for issued quotations', Y, Y, Y],
     ['Scheduled quotation follow-ups', N, Y, Y],
     ['Send from your own verified email domain, with the estimator as reply-to', Y, Y, Y],
-    ['Multi-plot, sectional and house-type quotations with combined PDF and Excel', N, Y, Y],
+    ['Multi-plot, sectional and house-type quotations with combined PDF, Excel and individual plot PDFs', N, Y, Y],
   ]},
   {id:'projects', title:'Projects and correspondence', rows:[
     ['Projects with sites, customers, contacts, branches, notes, calls and files', Y, Y, Y],
+    ['Import projects from a spreadsheet, mark jobs lost or complete and archive automatically', Y, Y, Y],
+    ['Sample requests with photos, mix notes and approved colours for draft quotes', Y, Y, Y],
+    ['Move quotations between projects and search by the old reference', Y, Y, Y],
     ['Several buyer quotations on one project, with competing tenders grouped', Y, Y, Y],
     ['Project email address: replies and attachments filed on the project', Y, Y, Y],
     ['Tasks and milestones with dependencies, staff alerts and a morning digest', Y, Y, Y],
-    ['Private calendar feed for Outlook or Google Calendar', Y, Y, Y],
+    ['Private calendar feed for Outlook, Google Calendar and Apple Calendar', Y, Y, Y],
     ['Project team, commission rates and specified-supplier tracking', Y, Y, Y],
-    ['Windows Project Filing (Business pilot)', N, N, Y],
+    ['Windows Project Filing with separate folders by number series and offline alerts (pilot)', N, N, Y],
   ]},
   {id:'orders', title:'Orders, PO check and call-offs', rows:[
     ['Convert an accepted quotation to a sales order, with acknowledgement PDF and email', Y, Y, Y],
@@ -63,11 +70,13 @@ export const groups = [
     ['Call-offs by plot, section or quantity, with holds and balance close-out', N, N, Y],
     ['Apply a revised quotation to an open order without losing progress', N, Y, Y],
     ['Catalogue drawings and revisions on repeat products', Y, Y, Y],
-    ['Bespoke drawings on orders, with drawing transmittals', N, N, Y],
+    ['Drawings linked to order lines, with a printable register and drawing transmittals', N, N, Y],
   ]},
   {id:'production', title:'Production planning, QC and stock', optional:true, rows:[
     ['Capacity planning by material volume, mould count, curing and closure days', N, N, Y],
     ['Works orders, frozen production packs and lead-time warnings', N, N, Y],
+    ['Production queue for samples waiting to be made', N, N, Y],
+    ['Drawing revision alerts and a list of changes on reprinted works orders', N, N, Y],
     ['Record production, or scan pieces as made by QR code', N, N, Y],
     ['Drawing-approval gate before manufacture, with revision history', N, N, Y],
     ['QC inspections with checklists, quarantine and curing release', N, N, Y],
@@ -79,16 +88,19 @@ export const groups = [
     ['Scan pieces onto pallets and pallets onto the load', N, N, Y],
     ['Delivery runs with driver, vehicle, stops and run sheets', N, N, Y],
     ['Delivery booking windows, load limits and failed delivery tracking', N, N, Y],
+    ['Email delivery bookings to site contacts with a calendar invitation', N, N, Y],
+    ['Courier and consignment details, tracking numbers and proof of delivery for invoicing', N, N, Y],
     ['Returnable packaging and customer returns', N, N, Y],
-    ['Delivery notes with signatures, photos and signing links', N, N, Y],
+    ['Delivery signing links with photos, signatures and reports of damage or missing pieces', N, N, Y],
     ['Plot readiness, complete-plot despatch, shortages and replacements', N, N, Y],
   ]},
   {id:'invoicing', title:'Invoicing, accounts and payments', rows:[
     ['Delivery invoices, credit notes and recorded refunds', N, N, Y],
+    ['Invoice drafts include quoted delivery and other charges', N, N, Y],
     ['Deposits, pro-formas and staged billing', N, N, Y],
     ['Customer terms, credit limits, account stops, receipts and allocations', N, N, Y],
     ['Statements, automatic overdue reminders and monthly statement emails', N, N, Y],
-    ['Retentions, valuations and applications for payment', N, N, Y],
+    ['Retention balances, release invoices, valuations and applications for payment', N, N, Y],
     ['Online card and bank payments through your own Stripe account', N, N, Y],
     ['Accounting import files and Bibby factoring CSVs', N, N, Y],
   ]},
@@ -146,7 +158,7 @@ const workflow = [
   {title:'Draw it. Quote it.', label:'Estimating', text:'Start from an enquiry, drawing or schedule. Review the take-off, price it with your own material rates and issue a quotation the customer can accept online.', asset:'multi-plot-quotation', alt:'StoneFlow quotation with house types and plot quantities'},
   {title:'Release it to production.', label:'Orders and production', plan:'Business', text:'Turn the accepted quotation into a sales order, release work by plot or phase and see what’s ready to make on the production queue.', asset:'production', alt:'StoneFlow production queue showing work released to the factory'},
   {title:'Scan it onto a pallet.', label:'Pick & Pack', plan:'Business', text:'Scan the piece’s QR code. StoneFlow confirms the piece and the pallet, then updates the packed quantity on the works order.', scan:true},
-  {title:'Invoice what went out.', label:'Invoicing', plan:'Business', text:'Use deliveries to create invoice drafts for the quantities that went out. Accounts can check and issue them from the same job.', asset:'invoices', alt:'StoneFlow invoice register showing draft and issued invoices'},
+  {title:'Invoice what went out.', label:'Invoicing', plan:'Business', text:'StoneFlow drafts an invoice for the pieces delivered and adds the quoted charges. Accounts can check it against the delivery paperwork before issue.', asset:'invoices', alt:'StoneFlow invoice register showing draft and issued invoices'},
 ];
 
 const storyImage = step => step.scan ? `
@@ -255,46 +267,46 @@ ${workflowStory}
 <section class="section wrap problem"><div class="section-heading"><h2>From one piece<br><em>to a whole site.</em></h2><p>Whether it’s a single carved surround or six hundred cills across forty plots, the job runs the same way.</p></div><div class="cards three">
   <article><h3>Bespoke natural stone</h3><p>Quote a one-off surround, coping or carved piece with its own dimensions, material and price. Keep the specification and drawings with the job.</p></article>
   <article><h3>Repeat cast stone</h3><p>Reuse standard cills, heads and copings with their drawings. Price cast stone and glassfibre reinforced concrete (GRC) components using your own material rates and mould charges.</p></article>
-  <article><h3>Multi-plot developments</h3><p>Price each house type once. Use the plot list or house counts to work out the total number of pieces. On Business, call them off plot by plot as the site needs them.</p></article>
+  <article><h3>Multi-plot developments</h3><p>On Professional and Business, price each house type once and send a separate PDF for each plot in one email. On Business, call them off plot by plot as the site needs them.</p></article>
 </div></section>
 
 
 
 <section class="section dark ai-band" id="estimating"><div class="wrap feature"><div class="feature-copy"><p class="eyebrow">ESTIMATING AND AI IMPORT</p><h2>Enquiries in.<br><em>Schedules out.</em></h2><p class="lead">Forward a customer’s enquiry to StoneFlow. It reads the email and attachments and drafts a stone schedule for your estimator to check. Your estimator stays in control of every line that reaches the customer.</p>${tick([
-  'Reads emails, PDFs including scans, drawings, photos, Word and Excel',
+  'Read PDFs, scans, photos, Word and Excel files, including drawing packs sent as ZIP files',
   'A second, independent AI check highlights the values to check first',
   'Review source references and highlighted fields alongside the draft',
-  'Draft one schedule per house type and combine them by plot',
+  'Set the scale from a known dimension and measure lengths on a PDF or image',
   'Teach it your abbreviations with a workspace and customer dictionary',
   'Customer amendments are compared with the quotation they replied to',
-])}<p class="small-print">AI import is on every plan. <a href="/pricing/#g-allowances">Compare the included AI allowances</a>. You can also work from your product library, Excel paste and CSV import.</p></div>
+])}<p class="small-print">AI import is on every plan. <a href="/pricing/#g-allowances">Compare the included AI allowances</a>. Already priced a house type in Excel? Import it as a template and reuse your prices or apply current material rates.</p></div>
 <div class="feature-shot">${shot('quotations', 'Quotations', 'StoneFlow quotation register with status tabs, project references and quote values')}</div></div></section>
 
 <section class="section workflow"><div class="wrap"><div class="section-heading"><h2>Quotes customers<br><em>say yes to.</em></h2><p>Issue a branded PDF and a private online page. The customer can download it, ask a question, request changes, or accept with their purchase order.</p></div><div class="workflow-shots">
-  <article><div>${shot('online-quotation', 'Online quotation', 'The customer-facing StoneFlow quote with a schedule, price summary and response actions')}</div><h3>Online quotation</h3><p>Customers can view and respond to the issued quote from a private link.</p></article>
+  <article><div>${shot('online-quotation', 'Online quotation', 'The customer-facing StoneFlow quote with a schedule, price summary and response actions')}</div><h3>Online quotation</h3><p>Customers choose which extras to include. Only selected extras count towards the accepted total, and a branded receipt confirms acceptance.</p></article>
   <article><div>${shot('quotation-pdf', 'Branded quotation PDF', 'Example cast stone quotation PDF with grouped component lines, VAT and totals', 1440, 900)}</div><h3>Branded quotation PDF</h3><p>Component groups, terms, VAT and a clear breakdown. StoneFlow keeps each issued version so you can compare revisions.</p></article>
   <article><div>${shot('sales-orders', 'Sales orders', 'StoneFlow sales order register with accepted work, customer PO references and call-off progress')}</div><h3>Accepted, checked, ordered</h3><p>Turn an accepted quotation into a sales order. On Professional and Business, compare the customer’s purchase order with the issued quotation and review each difference. On Business, release work by plot, section or quantity.</p></article>
 </div></div></section>
 
 <section class="section dark product-band" id="product"><div class="wrap"><div class="section-heading"><h2>The heavy lifting,<br><em>handled.</em></h2><p>Track what has been released, made, despatched, delivered and invoiced on the same job. Production, despatch and invoicing come with Business. Switch production and despatch on when your team is ready.</p></div>
 <div class="workflow-shots">
-  <article><div>${shot('production', 'Production queue', 'StoneFlow production queue with call-offs, required dates and production estimates')}</div><h3>Production, QC and stock${tag('Business')}</h3><p>Plan against material capacity, mould counts and curing time. Print works orders, hold manufacture until the drawing is approved, inspect with checklists and trace each casting batch.</p></article>
-  <article><div>${shot('deliveries', 'Delivery notes', 'StoneFlow delivery notes register showing delivery destinations, quantities and delivery status')}</div><h3>Labels and despatch${tag('Business')}</h3><p>Print a QR label for each piece, scan pieces onto pallets and pallets onto the load. Schedule delivery windows, check load limits and track returnable packaging. Capture signed proof and link shortages or returns to the original delivery.</p></article>
-  <article class="text-card"><h3>Invoices and accounts${tag('Business')}</h3><p>Invoice deliveries or bill via deposits, stages or valuations. Record returns, credits and refunds, manage customer accounts, and offer online invoice payment through your own Stripe account.</p></article>
+  <article><div>${shot('production', 'Production queue', 'StoneFlow production queue with call-offs, required dates and production estimates')}</div><h3>Production, QC and stock${tag('Business')}</h3><p>Plan around moulds and curing times. Hold work until drawings are approved, then record inspections and trace batches. If a drawing changes after printing, the team gets an alert and the reprinted works order lists the changes.</p></article>
+  <article><div>${shot('deliveries', 'Delivery notes', 'StoneFlow delivery notes register showing delivery destinations, quantities and delivery status')}</div><h3>Labels and despatch${tag('Business')}</h3><p>Scan pieces onto pallets and send the site a calendar invitation for delivery. Customers can flag damage or missing pieces when signing. Using a courier? Record the tracking number and attach their proof of delivery for accounts.</p></article>
+  <article class="text-card"><h3>Invoices and accounts${tag('Business')}</h3><p>Check quoted charges on delivery invoices, bill in stages or take deposits. Track retention balances and release invoices separately, issue credits and take online payments through Stripe.</p></article>
   <article class="text-card"><h3>Reports and cash flow</h3><p>See the quotation pipeline with competing tenders counted once, aged debt, retentions and a 13-week cash-flow forecast. Export invoices for your accounts package and download Bibby factoring CSVs where configured.</p><h3>On your phone</h3><p>Check a job, resend a quotation or view a report from your phone. Quotations are built at the desk, where the schedule has room.</p></article>
 </div><p class="caption">Screenshots use example companies and records. Select a screenshot to enlarge it.</p></div></section>
 
-<section class="section workflow" id="workspace"><div class="wrap"><div class="section-heading"><h2>Everything<br><em>in its place.</em></h2><p>See what needs attention on the dashboard and sign in with a passkey or authenticator app.</p></div><div class="workflow-shots">
-  <article><div>${shot('dashboard', 'Dashboard', 'StoneFlow dashboard with quote values and work that needs attention')}</div><h3>Dashboard</h3></article>
-  <article><div>${shot('sign-in', 'Sign-in', 'The redesigned StoneFlow sign-in page with the split-block logo')}</div><h3>Sign-in</h3></article>
+<section class="section workflow" id="workspace"><div class="wrap"><div class="section-heading"><h2>From sample<br><em>to sign-off.</em></h2><p>A project can start with a sample request. Keep photos and mix notes with the job, track despatch and approval, then use the approved colour on draft quotations.</p></div><div class="workflow-shots">
+  <article><div>${shot('dashboard', 'Dashboard', 'StoneFlow dashboard with quote values and work that needs attention')}</div><h3>Project progress</h3><p>Import existing projects from a spreadsheet. See what needs attention, mark jobs lost or complete and set up automatic archiving.</p></article>
+  <article><div>${shot('sign-in', 'Sign-in', 'The redesigned StoneFlow sign-in page with the split-block logo')}</div><h3>Team access</h3><p>Give estimators and production staff access to the parts of the job they need. Each person signs in with a passkey or authenticator app.</p></article>
 </div></div></section>
 
 <section class="section" id="project-filing" aria-labelledby="project-filing-heading"><div class="wrap">
   <div class="section-heading"><h2 id="project-filing-heading">Project Filing<br><em>for Windows.</em></h2><p>Keep offline copies of your StoneFlow documents in numbered project folders on your Windows computer or network share. Project Filing is an optional Business feature currently in pilot testing.</p></div>
   <div class="cards three plain">
     <article><h3>File issued documents automatically</h3><p>Choose a folder template and the documents to file, including issued quotations and their terms, invoices, delivery notes, signed proof of delivery and selected correspondence.</p></article>
-    <article><h3>Pick up when your share reconnects</h3><p>If your VPN or network share goes offline, StoneFlow keeps the filing queue. The Windows connector catches up when it can reach the share again.</p></article>
-    <article><h3>Check folders and recover copies</h3><p>See whether filing is up to date, waiting or unverified on each project. Set up folders for existing jobs and restore missing copies of previously issued documents.</p></article>
+    <article><h3>Pick up when your share reconnects</h3><p>If the VPN or share goes offline, the Windows app alerts you and keeps the queue. Filing resumes when the share reconnects.</p></article>
+    <article><h3>Keep references in step</h3><p>Keep each project number series in its own folder. When you move a quotation, filing follows it to the new project. You can still find it in StoneFlow by its old reference.</p></article>
   </div>
   <div class="actions"><a class="text-link" href="${pilot}">Ask about the Project Filing pilot ${arrow}</a></div>
 </div></section>
@@ -344,7 +356,9 @@ const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">
 
 <section class="wrap section faq"><h2>Common questions.</h2><div class="faq-grid">
 <details><summary>Can I quote bespoke natural stone pieces?</summary><p>Yes. Give each piece its own description, dimensions, material and price. Keep drawings on the project or attach them to the product record for repeat work. You can quote one piece on a single schedule or work across multiple house types and plots.</p></details>
-<details><summary>How does AI-assisted estimating work?</summary><p>Forward a supported enquiry and StoneFlow drafts a component schedule for your estimator to review. It reads emails, PDFs (including scans and drawings), spreadsheets, Word documents and photos. A second AI check compares the schedule with the source and marks the values to check first, and each line keeps a link to where it came from. Your team checks the source and controls what goes into the issued quotation.</p></details>
+  <details><summary>Can we reuse our Excel quotations?</summary><p>Yes. Import a house-type quotation from Excel or CSV as a template on any plan. Start a new draft with the saved unit prices or apply today’s material rates. Professional and Business also let you combine house types across a site and send a PDF for each plot.</p></details>
+  <details><summary>Can we send a sample before we quote?</summary><p>Yes. Record the request on the project and track it through to approval. The approved colour carries through to draft quotations. Business also gives production staff a queue of samples to make.</p></details>
+<details><summary>How does AI-assisted estimating work?</summary><p>Forward a supported enquiry and StoneFlow drafts a component schedule for your estimator to review. It reads emails, PDFs (including scans and drawings), spreadsheets, Word documents and photos. Send drawing packs as ZIP, TAR or GZIP files. A second AI check compares the schedule with the source and marks the values to check first, and each line keeps a link to where it came from. Your team checks the source and controls what goes into the issued quotation.</p></details>
 <details><summary>Do we have to use the factory and despatch modules?</summary><p>No. You can start with quoting and sales orders. Production planning, QC, stock, labels and despatch are switched on when you want them, so the workspace only shows the parts your team uses.</p></details>
 <details><summary>What happens if we go over the email allowance?</summary><p>Quotations and follow-ups are always sent. Administrators are warned from 80%, and if you go over we’ll get in touch to talk about the right plan. New incoming enquiries wait until the allowance resets at the start of the month.</p></details>
 <details><summary>What is a founding-client pilot?</summary><p>We help set up your materials, product library and quotation layout, then walk through a recent enquiry with your team. <a href="${pilot}">Ask about the pilot.</a></p></details>
