@@ -5,7 +5,7 @@ const contact = `<section class="contact-entry"><div class="wrap contact-layout"
  <header class="contact-intro">
   <p class="eyebrow">Talk to Pure Knight</p><h1>Contact<br><em>StoneFlow.</em></h1>
   <p class="lead">Ask for a demo, discuss a free trial or get help setting up your team. Tell us what you make and which part of the job you’d like to work through.</p>
-  <a class="text-link" href="mailto:info@pureknight.co.uk?subject=StoneFlow%20enquiry">info@pureknight.co.uk ${arrow}</a>
+  <a class="text-link" href="mailto:support@pureknight.co.uk?subject=StoneFlow%20enquiry">support@pureknight.co.uk ${arrow}</a>
  </header>
  <div class="contact-form">
   <form id="enquiry-form" aria-labelledby="enquiry-title">
@@ -21,7 +21,7 @@ const contact = `<section class="contact-entry"><div class="wrap contact-layout"
    </div>
    <div class="enquiry-footer"><button class="button" type="submit">Open email draft ${arrow}</button><p class="form-hint">Your email app opens with a draft ready for you to send.</p></div>
    <p class="form-status" id="form-status" role="status"></p>
-   <div id="email-fallback" hidden><p>You can also copy the message and email it to <a href="mailto:info@pureknight.co.uk">info@pureknight.co.uk</a>.</p><textarea id="prepared-message" rows="9" readonly aria-label="Prepared enquiry message"></textarea><button class="button outline small" type="button" id="copy-message">Copy message</button></div>
+   <div id="email-fallback" hidden><p>You can also copy the message and email it to <a href="mailto:support@pureknight.co.uk">support@pureknight.co.uk</a>.</p><textarea id="prepared-message" rows="9" readonly aria-label="Prepared enquiry message"></textarea><button class="button outline small" type="button" id="copy-message">Copy message</button></div>
   </form>
  </div>
 </div></section>
@@ -44,7 +44,7 @@ const contact = `<section class="contact-entry"><div class="wrap contact-layout"
   </div>
  </div>
 </div></section>
-<section class="wrap contact-bottom" id="privacy"><h2>How we handle your enquiry.</h2><p>The form prepares an email on your device. If you send it, Pure Knight Limited uses your details to respond to your enquiry. To ask about access, correction or deletion of enquiry information, email info@pureknight.co.uk. Hosting providers may process technical request data to serve and protect the website.</p><h3 id="analytics">Website analytics</h3><p>If you allow analytics cookies, Pure Knight Limited uses Google Analytics to understand visits to the StoneFlow marketing site and interactions such as free trial and email links. We remember your choice for six months. You can change it at any time using Cookie settings in the footer. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this information</a>.</p></section>`;
+<section class="wrap contact-bottom" id="privacy"><h2>How we handle your enquiry.</h2><p>The form prepares an email on your device. If you send it, Pure Knight Limited uses your details to respond to your enquiry. To ask about access, correction or deletion of enquiry information, email support@pureknight.co.uk. Hosting providers may process technical request data to serve and protect the website.</p><h3 id="analytics">Website analytics</h3><p>If you allow analytics cookies, Pure Knight Limited uses Google Analytics to understand visits to the StoneFlow marketing site and interactions such as free trial and email links. We remember your choice for six months. You can change it at any time using Cookie settings in the footer. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this information</a>.</p></section>`;
 
 await writeSite(contact);
 console.log('Built the StoneFlow marketing site.');

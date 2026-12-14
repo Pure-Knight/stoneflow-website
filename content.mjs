@@ -5,7 +5,7 @@ export const origin = 'https://stoneflow.pureknight.co.uk';
 export const app = 'https://stoneflowapp.pureknight.co.uk/';
 export const appHelp = `${app}?page=help`;
 export const supportContact = '/contact/#support';
-export const supportEmail = 'mailto:info@pureknight.co.uk?subject=StoneFlow%20support';
+export const supportEmail = 'mailto:support@pureknight.co.uk?subject=StoneFlow%20support';
 export const demo = '/contact/?intent=demo';
 export const pilot = '/contact/?intent=pilot';
 export const arrow = '<span aria-hidden="true">↗</span>';
@@ -29,6 +29,8 @@ export const groups = [
     ['Bulk catalogue import from a spreadsheet with a review step', Y, Y, Y],
     ['Material rates, mould charges, markup, trade discount and price rounding', Y, Y, Y],
     ['Weight-based sundries and technical warnings such as slenderness', Y, Y, Y],
+    ['Quantity calculator that works out a line from other lines on the quote', Y, Y, Y],
+    ['Fixings such as cramps and dowels priced per item on their own lines', Y, Y, Y],
     ['Paste from Excel or import Excel and CSV schedules', Y, Y, Y],
     ['Reusable house-type templates from Excel or CSV, with saved or current rates', Y, Y, Y],
     ['Metric or imperial units, currency and tax wording per workspace', Y, Y, Y],
