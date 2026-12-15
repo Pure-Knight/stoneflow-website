@@ -1,5 +1,6 @@
 // Builds dist/ from content.mjs. The contact page is kept here.
-import {app, appHelp, arrow, plans, supportEmail, writeSite} from './content.mjs';
+import {app, appHelp, arrow, emailSetup, plans, supportEmail, writeSite} from './content.mjs';
+import {emailGuide} from './email-guide.mjs';
 
 const contact = `<section class="contact-entry"><div class="wrap contact-layout">
  <header class="contact-intro">
@@ -35,6 +36,7 @@ const contact = `<section class="contact-entry"><div class="wrap contact-layout"
   <div class="support-option">
    <h3>Help with your workspace</h3>
    <p>Open Help in StoneFlow to find step-by-step guidance or choose <strong>New support request</strong>. You can attach a screenshot and follow our replies there.</p>
+   <p>Setting up email? Follow the <a href="${emailSetup}">email setup guide</a>.</p>
    <a class="button" href="${appHelp}">Open StoneFlow Help <span aria-hidden="true">↗</span></a>
   </div>
   <div class="support-option">
@@ -46,6 +48,6 @@ const contact = `<section class="contact-entry"><div class="wrap contact-layout"
 </div></section>
 <section class="wrap contact-bottom" id="privacy"><h2>How we handle your enquiry.</h2><p>The form prepares an email on your device. If you send it, Pure Knight Limited uses your details to respond to your enquiry. To ask about access, correction or deletion of enquiry information, email support@pureknight.co.uk. Hosting providers may process technical request data to serve and protect the website.</p><h3 id="analytics">Website analytics</h3><p>If you allow analytics cookies, Pure Knight Limited uses Google Analytics to understand visits to the StoneFlow marketing site and interactions such as free trial and email links. We remember your choice for six months. You can change it at any time using Cookie settings in the footer. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this information</a>.</p></section>`;
 
-await writeSite(contact);
+await writeSite(contact, emailGuide);
 console.log('Built the StoneFlow marketing site.');
 

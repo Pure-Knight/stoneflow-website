@@ -4,7 +4,7 @@ The public marketing site is https://stoneflow.pureknight.co.uk/. Existing users
 
 ## Pre-release site
 
-The homepage, pricing and contact pages are public. Pricing and AI allowances are read from StoneFlow's catalogue. Start a free trial becomes the main action when live signup is open. The pricing links carry through the plan and billing frequency. Talk to us is the contact option when signup or the pricing service is unavailable.
+The homepage, pricing, contact and email setup pages are public. Keep `email-guide.mjs` in step with the email guide in StoneFlow Help. Pricing and AI allowances are read from StoneFlow's catalogue. Start a free trial becomes the main action when live signup is open. The pricing links carry through the plan and billing frequency. Talk to us is the contact option when signup or the pricing service is unavailable.
 
 The public site reads the Production app's pricing endpoint. Per-deployment Cloudflare Pages previews read the Development endpoint and keep the trial link hidden. Both use the published monthly and annual GBP amounts, excluding VAT. The feature comparison in `content.mjs` describes the plan packaging. Deploy and publish the shared live catalogue in the StoneFlow app before publishing this frontend.
 
@@ -12,9 +12,9 @@ The workflow images were captured from the redesigned StoneFlow application at a
 
 ## Build and deploy
 
-Run `npm run build` with Node 22 or newer. The dependency-free `build.mjs` generates the homepage, pricing, contact, sitemap, robots and 404 in `dist/`. Static styles, scripts and images are tracked in `dist/`. Cloudflare Pages deploys `main` automatically and creates previews for other branches.
+Run `npm run build` with Node 22 or newer. The dependency-free `build.mjs` generates the homepage, pricing, contact, email setup, sitemap, robots and 404 in `dist/`. Static styles, scripts and images are tracked in `dist/`. Cloudflare Pages deploys `main` automatically and creates previews for other branches.
 
-Check the three pages, the mobile menu, screenshot viewer, annual selector, demo form and app signup hold. Before paid launch, confirm packaging and pricing against app entitlements and verify live billing and tax end to end.
+Check the four pages, the mobile menu, screenshot viewer, annual selector, demo form and app signup hold. Before paid launch, confirm packaging and pricing against app entitlements and verify live billing and tax end to end.
 
 ## Marketing hostname and email
 
