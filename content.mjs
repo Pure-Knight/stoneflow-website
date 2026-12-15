@@ -5,6 +5,7 @@ export const origin = 'https://stoneflow.pureknight.co.uk';
 export const app = 'https://stoneflowapp.pureknight.co.uk/';
 export const appHelp = `${app}?page=help`;
 export const supportContact = '/contact/#support';
+export const emailSetup = '/email-setup/';
 export const supportEmail = 'mailto:support@pureknight.co.uk?subject=StoneFlow%20support';
 export const demo = '/contact/?intent=demo';
 export const pilot = '/contact/?intent=pilot';
@@ -32,8 +33,10 @@ export const groups = [
     ['Quantity calculator that works out a line from other lines on the quote', Y, Y, Y],
     ['Fixings such as cramps and dowels priced per item on their own lines', Y, Y, Y],
     ['Paste from Excel or import Excel and CSV schedules', Y, Y, Y],
+    ['Drag products, templates and house-type schedules onto a quotation', Y, Y, Y],
     ['Reusable house-type templates from Excel or CSV, with saved or current rates', Y, Y, Y],
     ['Metric or imperial units, currency and tax wording per workspace', Y, Y, Y],
+    ['Keep your own enquiries address and forward it to StoneFlow', Y, Y, Y],
     ['AI reads emails, PDFs (including scans), photos, Word and Excel', Y, Y, Y],
     ['Drawing packs sent as ZIP, TAR or GZIP attachments', Y, Y, Y],
     ['Independent AI second check, with the values to check first highlighted', Y, Y, Y],
@@ -45,13 +48,15 @@ export const groups = [
   ]},
   {id:'quotations', title:'Quotations and customer acceptance', rows:[
     ['Branded quotation PDFs with component groups, terms and VAT', Y, Y, Y],
+    ['Customer notes, such as exclusions and assumptions, below the items', Y, Y, Y],
+    ['White-label copies with a reseller markup for customers who sell on', Y, Y, Y],
     ['Review before issue, frozen revisions and comparison with the last issue', Y, Y, Y],
     ['Online quotation page: download, ask a question, request changes or decline', Y, Y, Y],
     ['Online acceptance with purchase order and terms acknowledgement', Y, Y, Y],
     ['Customers can select priced extras online and receive a branded acceptance receipt', Y, Y, Y],
     ['Follow-up dates and a chase list for issued quotations', Y, Y, Y],
     ['Scheduled quotation follow-ups', N, Y, Y],
-    ['Send from your own verified email domain, with the estimator as reply-to', Y, Y, Y],
+    ['Send from your own email domain, with replies going to the person who sent it', Y, Y, Y],
     ['Multi-plot, sectional and house-type quotations with combined PDF, Excel and individual plot PDFs', N, Y, Y],
   ]},
   {id:'projects', title:'Projects and correspondence', rows:[
@@ -75,7 +80,8 @@ export const groups = [
     ['Drawings linked to order lines, with a printable register and drawing transmittals', N, N, Y],
   ]},
   {id:'production', title:'Production planning, QC and stock', optional:true, rows:[
-    ['Capacity planning by material volume, mould count, curing and closure days', N, N, Y],
+    ['Drag-and-drop planner that shows what would move or run late before you save', N, N, Y],
+    ['Capacity planning by material volume, mould making, curing and closure days', N, N, Y],
     ['Works orders, frozen production packs and lead-time warnings', N, N, Y],
     ['Production queue for samples waiting to be made', N, N, Y],
     ['Drawing revision alerts and a list of changes on reprinted works orders', N, N, Y],
@@ -131,7 +137,7 @@ const trialButton = (label = 'Talk to us', classes = '', plan = '') => `<a class
 const trialNote = '<p class="trial-note" data-trial-open hidden>14-day free trial for eligible companies. Your paid plan starts automatically unless you cancel before the trial ends.</p>';
 const nav = (id, label, href, current) => `<a href="${href}"${id === current ? ' aria-current="page"' : ''}>${label}</a>`;
 const header = current => `<a class="skip" href="#main">Skip to content</a><header class="header"><div class="wrap nav">${brand()}<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation">${nav('home', 'Product', '/', current)}${nav('pricing', 'Pricing', '/pricing/', current)}<a href="/#pilot">Founding clients</a>${nav('contact', 'Contact', '/contact/', current)}<span class="nav-divider"></span><a href="${app}" class="login">Log in ${arrow}</a>${trialButton('Talk to us', 'small')}</nav></div></header>`;
-const footer = (showAnalytics) => `<footer><div class="wrap footer-top">${brand('stoneflow-mark-on-dark')}<p>Quoting, production and invoicing for cast and natural stone.</p><div><a href="/pricing/">Pricing</a><a href="/#pilot">Founding clients</a><a href="/contact/">Contact</a><a href="${supportContact}">Support</a><a href="${app}?page=changelog">What’s new</a><a href="${app}">App login ↗</a></div></div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Pure Knight Limited</span><a href="https://pureknight.co.uk/">A Pure Knight product ↗</a><a href="/contact/#privacy">Privacy &amp; enquiries</a>${showAnalytics ? '<button type="button" class="analytics-settings" data-analytics-settings>Cookie settings</button>' : ''}</div></footer>`;
+const footer = (showAnalytics) => `<footer><div class="wrap footer-top">${brand('stoneflow-mark-on-dark')}<p>Quoting, production and invoicing for cast and natural stone.</p><div><a href="/pricing/">Pricing</a><a href="/#pilot">Founding clients</a><a href="/contact/">Contact</a><a href="${supportContact}">Support</a><a href="${emailSetup}">Email setup</a><a href="${app}?page=changelog">What’s new</a><a href="${app}">App login ↗</a></div></div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Pure Knight Limited</span><a href="https://pureknight.co.uk/">A Pure Knight product ↗</a><a href="/contact/#privacy">Privacy &amp; enquiries</a>${showAnalytics ? '<button type="button" class="analytics-settings" data-analytics-settings>Cookie settings</button>' : ''}</div></footer>`;
 const analyticsChoice = `<section class="analytics-choice" aria-labelledby="analytics-choice-title" data-analytics-choice hidden><div><h2 id="analytics-choice-title" tabindex="-1">Analytics cookies</h2><p>Help us understand how people use StoneFlow’s website. <a href="/contact/#analytics">About analytics cookies</a></p></div><div class="analytics-actions"><button type="button" data-analytics-consent="denied">Decline analytics</button><button type="button" data-analytics-consent="granted">Allow analytics</button></div></section>`;
 const dialog = `<dialog class="image-dialog" id="image-dialog" aria-label="Enlarged screenshot"><button class="dialog-close">Close ×</button><img alt=""><p>StoneFlow with example records.</p></dialog>`;
 const jsonLd = (id, title, description, path) => JSON.stringify({'@context':'https://schema.org', '@graph':[
@@ -148,7 +154,7 @@ function page(id, title, description, path, content) {
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
 ${id === 'pricing' ? `<link rel="preload" as="image" href="/assets/pricing-architecture-640.webp" media="(width <= 640px)"><link rel="preload" as="image" href="/assets/pricing-architecture-1024.webp" media="(width > 640px)">` : ''}
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=mobile-layout-20261208"><script defer src="/site.js?v=pricing-html-20261208"></script>${id !== 'error' ? '<link rel="stylesheet" href="/analytics.css?v=mobile-layout-20261208"><script defer src="/analytics.js"></script>' : ''}${id !== 'error' ? `<script type="application/ld+json">${jsonLd(id, title, description, path)}</script>` : ''}</head>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=email-guide-20261215"><script defer src="/site.js?v=pricing-html-20261208"></script>${id !== 'error' ? '<link rel="stylesheet" href="/analytics.css?v=mobile-layout-20261208"><script defer src="/analytics.js"></script>' : ''}${id !== 'error' ? `<script type="application/ld+json">${jsonLd(id, title, description, path)}</script>` : ''}</head>
 <body>${header(id)}<main id="main">${content}</main>${footer(id !== 'error')}${id !== 'error' ? analyticsChoice : ''}${id === 'home' ? dialog : ''}</body></html>`;
 }
 
@@ -158,7 +164,7 @@ const tag = text => ` <span class="tag">${text}</span>`;
 
 const workflow = [
   {title:'Draw it. Quote it.', label:'Estimating', text:'Start from an enquiry, drawing or schedule. Review the take-off, price it with your own material rates and issue a quotation the customer can accept online.', asset:'multi-plot-quotation', alt:'StoneFlow quotation with house types and plot quantities'},
-  {title:'Release it to production.', label:'Orders and production', plan:'Business', text:'Turn the accepted quotation into a sales order, release work by plot or phase and see what’s ready to make on the production queue.', asset:'production', alt:'StoneFlow production queue showing work released to the factory'},
+  {title:'Release it to production.', label:'Orders and production', plan:'Business', text:'Turn the accepted quotation into a sales order, release work by plot or phase and drag it onto a start date in the planner.', asset:'production', alt:'StoneFlow production queue showing work released to the factory'},
   {title:'Scan it onto a pallet.', label:'Pick & Pack', plan:'Business', text:'Scan the piece’s QR code. StoneFlow confirms the piece and the pallet, then updates the packed quantity on the works order.', scan:true},
   {title:'Invoice what went out.', label:'Invoicing', plan:'Business', text:'StoneFlow drafts an invoice for the pieces delivered and adds the quoted charges. Accounts can check it against the delivery paperwork before issue.', asset:'invoices', alt:'StoneFlow invoice register showing draft and issued invoices'},
 ];
@@ -279,6 +285,7 @@ ${workflowStory}
   'A second, independent AI check highlights the values to check first',
   'Review source references and highlighted fields alongside the draft',
   'Set the scale from a known dimension and measure lengths on a PDF or image',
+  'Keep your own enquiries address and have it forward to StoneFlow',
   'Teach it your abbreviations with a workspace and customer dictionary',
   'Customer amendments are compared with the quotation they replied to',
 ])}<p class="small-print">AI import is on every plan. <a href="/pricing/#g-allowances">Compare the included AI allowances</a>. Already priced a house type in Excel? Import it as a template and reuse your prices or apply current material rates.</p></div>
@@ -292,7 +299,7 @@ ${workflowStory}
 
 <section class="section dark product-band" id="product"><div class="wrap"><div class="section-heading"><h2>The heavy lifting,<br><em>handled.</em></h2><p>Track what has been released, made, despatched, delivered and invoiced on the same job. Production, despatch and invoicing come with Business. Switch production and despatch on when your team is ready.</p></div>
 <div class="workflow-shots">
-  <article><div>${shot('production', 'Production queue', 'StoneFlow production queue with call-offs, required dates and production estimates')}</div><h3>Production, QC and stock${tag('Business')}</h3><p>Plan around moulds and curing times. Hold work until drawings are approved, then record inspections and trace batches. If a drawing changes after printing, the team gets an alert and the reprinted works order lists the changes.</p></article>
+  <article><div>${shot('production', 'Production queue', 'StoneFlow production queue with call-offs, required dates and production estimates')}</div><h3>Production, QC and stock${tag('Business')}</h3><p>Drag work onto a start date and see what would run late before you save. The plan allows for moulds and curing. Hold work until drawings are approved, then record inspections and trace batches. If a drawing changes after printing, the team gets an alert and the reprinted works order lists the changes.</p></article>
   <article><div>${shot('deliveries', 'Delivery notes', 'StoneFlow delivery notes register showing delivery destinations, quantities and delivery status')}</div><h3>Labels and despatch${tag('Business')}</h3><p>Scan pieces onto pallets and send the site a calendar invitation for delivery. Customers can flag damage or missing pieces when signing. Using a courier? Record the tracking number and attach their proof of delivery for accounts.</p></article>
   <article class="text-card"><h3>Invoices and accounts${tag('Business')}</h3><p>Check quoted charges on delivery invoices, bill in stages or take deposits. Track retention balances and release invoices separately, issue credits and take online payments through Stripe.</p></article>
   <article class="text-card"><h3>Reports and cash flow</h3><p>See the quotation pipeline with competing tenders counted once, aged debt, retentions and a 13-week cash-flow forecast. Export invoices for your accounts package and download Bibby factoring CSVs where configured.</p><h3>On your phone</h3><p>Check a job, resend a quotation or view a report from your phone. Quotations are built at the desk, where the schedule has room.</p></article>
@@ -362,6 +369,7 @@ const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">
   <details><summary>Can we send a sample before we quote?</summary><p>Yes. Record the request on the project and track it through to approval. The approved colour carries through to draft quotations. Business also gives production staff a queue of samples to make.</p></details>
 <details><summary>How does AI-assisted estimating work?</summary><p>Forward a supported enquiry and StoneFlow drafts a component schedule for your estimator to review. It reads emails, PDFs (including scans and drawings), spreadsheets, Word documents and photos. Send drawing packs as ZIP, TAR or GZIP files. A second AI check compares the schedule with the source and marks the values to check first, and each line keeps a link to where it came from. Your team checks the source and controls what goes into the issued quotation.</p></details>
 <details><summary>Do we have to use the factory and despatch modules?</summary><p>No. You can start with quoting and sales orders. Production planning, QC, stock, labels and despatch are switched on when you want them, so the workspace only shows the parts your team uses.</p></details>
+<details><summary>Can we use our own email addresses?</summary><p>Yes, on every plan. Your enquiries mailbox can forward new mail to StoneFlow, and quotations and invoices can go out from your own domain. Your mailboxes stay with your current provider. <a href="${emailSetup}">See how to set up email.</a></p></details>
 <details><summary>What happens if we go over the email allowance?</summary><p>Quotations and follow-ups are always sent. Administrators are warned from 80%, and if you go over we’ll get in touch to talk about the right plan. New incoming enquiries wait until the allowance resets at the start of the month.</p></details>
 <details><summary>What is a founding-client pilot?</summary><p>We help set up your materials, product library and quotation layout, then walk through a recent enquiry with your team. <a href="${pilot}">Ask about the pilot.</a></p></details>
 <details><summary>Which accounting packages are supported?</summary><p>Business exports invoices for Xero, Sage 50, QuickBooks Online, FreeAgent and KashFlow, plus CSVs for Bibby factoring. If you issue estimates or invoices in QuickBooks Online UK, <a href="${pilot}">ask about the pilot for linking them to StoneFlow jobs</a>.</p></details>
@@ -371,15 +379,17 @@ const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">
 </div></section>
 <section class="closing wrap"><div><h2>Not sure which plan?</h2><p>Tell us how you quote and what you make. We’ll help you choose a plan.</p></div><div>${trialButton()}<a class="text-link" data-trial-open hidden href="/contact/">Talk to us ${arrow}</a></div></section>`;
 
-export async function writeSite(contact) {
+export async function writeSite(contact, emailGuide) {
   await mkdir('dist/pricing', {recursive:true});
   await mkdir('dist/contact', {recursive:true});
+  await mkdir('dist/email-setup', {recursive:true});
   await Promise.all([
     writeFile('dist/index.html', page('home', 'Cast & Natural Stone Estimating Software', 'Estimate architectural masonry, quote cast stone, GRC and natural stone, and manage each job from sales order through production, despatch and invoicing.', '/', home)),
     writeFile('dist/pricing/index.html', page('pricing', 'Pricing and Plans for Stone Manufacturers', 'Compare StoneFlow’s Starter, Professional and Business plans for stone businesses: features, AI allowances, credit packs and support, priced per workspace.', '/pricing/', pricing)),
     writeFile('dist/contact/index.html', page('contact', 'Contact, Demos and Support', 'Contact Pure Knight to arrange a StoneFlow demo, discuss a trial for your stone business or get help with your existing workspace.', '/contact/', contact)),
+    writeFile('dist/email-setup/index.html', page('email-setup', 'Set Up Incoming and Outgoing Email', 'Step-by-step guide to forwarding enquiries into StoneFlow from Microsoft 365 or Google, and sending quotations and invoices from your own domain.', emailSetup, emailGuide)),
     writeFile('dist/404.html', page('error', 'Page not found', 'This page could not be found.', '/404', `<section class="wrap page-heading not-found"><p class="eyebrow">404</p><h1>This page has<br><em>crumbled.</em></h1><p class="lead">Even stone wears away. Let’s get you back on solid ground.</p>${button('Back to the homepage', '/')}</section>`)),
     writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`),
-    writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/pricing/', '/contact/'].map(path => `<url><loc>${origin}${path}</loc></url>`).join('')}</urlset>\n`),
+    writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/pricing/', '/contact/', emailSetup].map(path => `<url><loc>${origin}${path}</loc></url>`).join('')}</urlset>\n`),
   ]);
 }
