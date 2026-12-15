@@ -8,7 +8,7 @@ The homepage, pricing, contact and email setup pages are public. Keep `email-gui
 
 The public site reads the Production app's pricing endpoint. Per-deployment Cloudflare Pages previews read the Development endpoint and keep the trial link hidden. Both use the published monthly and annual GBP amounts, excluding VAT. The feature comparison in `content.mjs` describes the plan packaging. Deploy and publish the shared live catalogue in the StoneFlow app before publishing this frontend.
 
-The workflow images were captured from the redesigned StoneFlow application at app revision `19c0f9d`, using an isolated workspace with fictional companies and records. The quotation PDF is from that same example workflow. Do not add customer records, private attachments or secrets to this public repository.
+The product images were captured from the StoneFlow application at app revision `1cacc5b3`, using an isolated workspace with fictional companies and records. The quotation PDF is from that same example workspace. To retake them, run `node scripts/help-screenshots.mjs --website <path to this repository>/dist/assets` in the app repository, then change the image version (`?v=app-…`) in `content.mjs`. Do not add customer records, private attachments or secrets to this public repository.
 
 ## Build and deploy
 
