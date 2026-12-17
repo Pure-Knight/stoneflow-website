@@ -9,7 +9,8 @@ export async function onRequestGet(context) {
   try {
     const response = await fetch(catalogueOrigin + '/api/public/pricing', {
       signal: AbortSignal.timeout(2500),
-      cf: {cacheEverything: true, cacheTtlByStatus: {'200-299': 60, '400-599': 0}},
+      // site.js always checks the live prices, so this copy only has to be recent.
+      cf: {cacheEverything: true, cacheTtlByStatus: {'200-299': 3600, '400-599': 0}},
     });
     if (!response.ok) return page;
     catalogue = await response.json();

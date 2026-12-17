@@ -1,5 +1,7 @@
 // Site content and page templates. build.mjs adds the contact page and writes dist/.
 import {mkdir, writeFile} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 
 export const origin = 'https://stoneflow.pureknight.co.uk';
 export const app = 'https://stoneflowapp.pureknight.co.uk/';
@@ -149,13 +151,27 @@ const jsonLd = (id, title, description, path) => JSON.stringify({'@context':'htt
     description:'Estimating and job management software for cast stone, glassfibre reinforced concrete (GRC) and natural stone manufacturers.'}] : []),
 ]});
 
+// Addresses carry a hash of the file, so browsers can keep each file until it changes.
+// Fonts and the pricing background are left alone because style.css names them too.
+const versions = new Map();
+const version = path => {
+  if (!versions.has(path)) {
+    const file = readFileSync('dist' + path);
+    const body = /\.(?:css|js|svg)$/.test(path) ? file.toString('utf8').replaceAll('\r\n', '\n') : file;
+    versions.set(path, createHash('sha256').update(body).digest('hex').slice(0, 10));
+  }
+  return `${path}?v=${versions.get(path)}`;
+};
+const versioned = html => html.replace(/(?<=["\s]|https:\/\/stoneflow\.pureknight\.co\.uk)(\/(?:assets\/(?!pricing-architecture)[\w-]+\.(?:webp|png|jpg|svg)|(?:style|analytics)\.css|(?:site|analytics)\.js))(?:\?v=[\w-]+)?(?=["\s])/g, (match, path) => version(path));
+
 function page(id, title, description, path, content) {
-  return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  return versioned(`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | StoneFlow</title><meta name="description" content="${description}"><meta name="robots" content="${id === 'error' ? 'noindex' : 'index,follow'}"><link rel="canonical" href="${origin}${path}">
 <meta name="theme-color" content="#f4f6f7"><meta property="og:type" content="website"><meta property="og:site_name" content="StoneFlow"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${title} | StoneFlow"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/assets/og-image.jpg?v=stone-202612"><meta name="twitter:card" content="summary_large_image">
 ${id === 'pricing' ? `<link rel="preload" as="image" href="/assets/pricing-architecture-640.webp" media="(width <= 640px)"><link rel="preload" as="image" href="/assets/pricing-architecture-1024.webp" media="(width > 640px)">` : ''}
-<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=email-guide-20261215"><script defer src="/site.js?v=pricing-html-20261208"></script>${id !== 'error' ? '<link rel="stylesheet" href="/analytics.css?v=mobile-layout-20261208"><script defer src="/analytics.js"></script>' : ''}${id !== 'error' ? `<script type="application/ld+json">${jsonLd(id, title, description, path)}</script>` : ''}</head>
-<body>${header(id)}<main id="main">${content}</main>${footer(id !== 'error')}${id !== 'error' ? analyticsChoice : ''}${id === 'home' ? dialog : ''}</body></html>`;
+<link rel="preload" as="font" type="font/woff2" href="/assets/space-grotesk-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/dm-sans-latin.woff2" crossorigin>
+<link rel="icon" href="/assets/stoneflow-mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>${id !== 'error' ? '<link rel="stylesheet" href="/analytics.css"><script defer src="/analytics.js"></script>' : ''}${id !== 'error' ? `<script type="application/ld+json">${jsonLd(id, title, description, path)}</script>` : ''}</head>
+<body>${header(id)}<main id="main">${content}</main>${footer(id !== 'error')}${id !== 'error' ? analyticsChoice : ''}${id === 'home' ? dialog : ''}</body></html>`);
 }
 
 const shot = (name, label, alt, width = 1440, height = 900, eager = false) => `<button class="screenshot-button" type="button" data-image="/assets/${name}.webp?v=app-20261215" aria-label="Enlarge ${label} screenshot"><img src="/assets/${name}-768.webp?v=app-20261215" srcset="/assets/${name}-768.webp?v=app-20261215 768w, /assets/${name}.webp?v=app-20261215 ${width}w" sizes="(max-width: 680px) calc(100vw - 48px), 620px" width="${width}" height="${height}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></button>`;
