@@ -5,4 +5,16 @@
   Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /assets/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=2592000
+
+/style.css
+  Cache-Control: public, max-age=2592000
+
+/site.js
+  Cache-Control: public, max-age=2592000
+
+/analytics.css
+  Cache-Control: public, max-age=2592000
+
+/analytics.js
+  Cache-Control: public, max-age=2592000
