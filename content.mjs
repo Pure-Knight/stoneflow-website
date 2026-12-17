@@ -305,6 +305,18 @@ ${workflowStory}
   <article class="text-card"><h3>Reports and cash flow</h3><p>See the quotation pipeline with competing tenders counted once, aged debt, retentions and a 13-week cash-flow forecast. Export invoices for your accounts package and download Bibby factoring CSVs where configured.</p><h3>On your phone</h3><p>Check a job, resend a quotation or view a report from your phone. Quotations are built at the desk, where the schedule has room.</p></article>
 </div><p class="caption">Screenshots use example companies and records. Select a screenshot to enlarge it.</p></div></section>
 
+<section class="section" id="revisions" aria-labelledby="revisions-heading"><div class="wrap">
+  <div class="section-heading"><h2 id="revisions-heading">What changed.<br><em>And who did it.</em></h2><p>Sizes, quantities and drawings move during a job. StoneFlow keeps the earlier versions and shows the differences, from the first quotation to the works order.</p></div>
+  <div class="cards three plain">
+    <article><h3>Quotation revisions</h3><p>Each issued quotation is kept as it was sent. Compare a new revision with the last issue before it goes out, and list the changes on the customer’s PDF.</p></article>
+    <article><h3>PO check${tag('Professional and Business')}</h3><p>Compare the customer’s purchase order with the quotation you issued, including quantities, rates and the required date. Record a decision on every difference. Each check is kept with the order.</p></article>
+    <article><h3>Order revisions${tag('Professional and Business')}</h3><p>Give a reason, then review every line added, removed or changed and the order value before and after. The order stays as it is until you apply the revision.</p></article>
+    <article><h3>Revised acknowledgements</h3><p>If an order changes after you acknowledge it, StoneFlow marks the acknowledgement as out of date. The revised copy tells the customer what has changed since the last one.</p></article>
+    <article><h3>Drawing revisions${tag('Business')}</h3><p>Earlier drawings stay with the works orders printed from them. Send a new revision to the people making the pieces and see who has yet to acknowledge it.</p></article>
+    <article><h3>Activity log</h3><p>See who issued, changed, sent or exported a record, and when. Filter by person, activity, record type or date, search by reference and download the results as a CSV. Workspace roles control who can open it.</p></article>
+  </div>
+</div></section>
+
 <section class="section workflow" id="workspace"><div class="wrap"><div class="section-heading"><h2>From sample<br><em>to sign-off.</em></h2><p>A project can start with a sample request. Keep photos and mix notes with the job, track despatch and approval, then use the approved colour on draft quotations.</p></div><div class="workflow-shots">
   <article><div>${shot('dashboard', 'Dashboard', 'StoneFlow dashboard with charts for work to cash, won and lost quotes, quotes going cold and quotations by material')}</div><h3>Project progress</h3><p>Import existing projects from a spreadsheet. See what needs attention, mark jobs lost or complete and set up automatic archiving.</p></article>
   <article><div>${shot('sign-in', 'Sign-in', 'The StoneFlow sign-in page with password and passkey sign-in')}</div><h3>Team access</h3><p>Give estimators and production staff access to the parts of the job they need. Each person signs in with a passkey or authenticator app.</p></article>
