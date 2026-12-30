@@ -10,7 +10,7 @@ The public site reads the Production app's pricing endpoint. Per-deployment Clou
 
 The product images were captured from the StoneFlow application at app revision `1cacc5b3`, using an isolated workspace with fictional companies and records. The quotation PDF is from that same example workspace. To retake them, run `node scripts/help-screenshots.mjs --website <path to this repository>/dist/assets` in the app repository, then run the build. It adds a version to each file's address so browsers fetch the new one. Files named inside `style.css` (fonts, the pricing background and the contact background) have no version: give a replacement a new file name. Do not add customer records, private attachments or secrets to this public repository.
 
-The Drawings page is `drawings.mjs`, with `dist/drawings.css` and `dist/drawings.js`. Its pictures, demo video and slider sheets were captured on 30 December 2026 from the app's `develop` branch at `e6ae4de5`, using the made-up Millbrook Cast Stone. The slider plays back saved sheets, so no drawing engine code is in this public repository. If the drawings change, give `drawings-cill-v1.json` a new number, because browsers keep it for 30 days.
+The Drawings page is `drawings.mjs`, with `dist/drawings.css` and `dist/drawings.js`. Its pictures, demo video and slider sheets were captured on 30 December 2026 from the app's `develop` branch at `e6ae4de5`, using the made-up Millbrook Cast Stone. The slider plays back saved sheets, so no drawing engine code is in this public repository. The pictures of arches, surrounds and curved copings are from `4bafbf68`. If the drawings change, give `drawings-cill-v1.json` a new number, because browsers keep it for 30 days.
 
 ## Build and deploy
 

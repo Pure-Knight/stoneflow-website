@@ -7,8 +7,8 @@ const interest = '/contact/?intent=question&about=drawings';
 const firstSheet = readFileSync('drawings-sheet.svg.txt', 'utf8').trim();
 const register = `<a class="button" href="${interest}">Register your interest ${arrow}</a>`;
 const items = [
-  ['cill', 'Cills', 'Stooled or slip, square or bullnose'], ['head', 'Heads', 'One window or several'], ['jamb', 'Jambs and mullions', 'With cast-in channels if you use them'],
-  ['coping', 'Copings', 'Once, twice or flat topped, with corners'], ['pier-cap', 'Pier caps', 'Weathered four ways'], ['string', 'Strings and plinths', 'Courses, corners and returned ends'],
+  ['cill', 'Cills', 'Stooled or slip, square or bullnose'], ['head', 'Heads', 'One window or several'], ['arch', 'Arches', 'Tudor, segmental, half round or pointed'], ['jamb', 'Jambs and mullions', 'With cast-in channels if you use them'], ['surround', 'Window and door surrounds', 'The whole set, with a sheet for each piece'],
+  ['coping', 'Copings', 'Once, twice or flat topped, with corners'], ['ramp', 'Curved and turned-down copings', 'Up to a higher wall, or down at the end'], ['pier-cap', 'Pier caps', 'Weathered four ways'], ['string', 'Strings and plinths', 'Courses, corners and returned ends'],
   ['quoin', 'Quoins and ashlar', 'Corner blocks and facing stones'], ['keystone', 'Keystones', 'Including clip-over'], ['corbel', 'Corbels', 'Scrolled and shaped ends'],
   ['ring', 'Circular surrounds', 'With or without keystones'], ['label', 'Label moulds', 'Over a head and down each side'],
 ];
