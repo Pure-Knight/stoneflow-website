@@ -151,8 +151,10 @@ if (form) {
   const formHeading = document.querySelector('[data-enquiry-title]');
   const billingField = form.querySelector('[data-billing-preference]');
   const status = document.querySelector('#form-status');
-  const prepared = document.querySelector('#prepared-message');
-  const recipient = 'info@pureknight.co.uk';
+  const recipient = 'support@pureknight.co.uk';
+  const enquiryOrigin = location.hostname.endsWith('.stoneflow-website.pages.dev') ? 'https://dev-stoneflow.pureknight.co.uk' : 'https://stoneflowapp.pureknight.co.uk';
+  const started = Date.now();
+  const enquiryId = crypto.randomUUID ? crypto.randomUUID() : '';
   if ([...plan.options].some(option => option.value === params.get('plan'))) plan.value = params.get('plan');
   if ([...intent.options].some(option => option.value === params.get('intent'))) intent.value = params.get('intent');
   if (params.get('billing_interval') === 'year') billing.value = 'year';
@@ -161,45 +163,56 @@ if (form) {
     billingField.hidden = !requestedTrial;
     billing.disabled = !requestedTrial;
     const chosenPlan = plan.value === 'undecided' ? '' : plan.selectedOptions[0].textContent;
-    formHeading.textContent = requestedTrial ? (chosenPlan ? `Request a ${chosenPlan} trial` : 'Request a free trial') : 'Send us an enquiry';
+    formHeading.textContent = requestedTrial ? (chosenPlan ? `Request a ${chosenPlan} trial` : 'Request a free trial') : intent.value === 'demo' ? 'Book a 20-minute demo' : 'Send us an enquiry';
+    form.querySelector('[data-message-label]').textContent = intent.value === 'demo' ? 'What do you make, and when suits you?' : 'How can we help?';
   }
   intent.addEventListener('change', describeEnquiry);
   plan.addEventListener('change', describeEnquiry);
   describeEnquiry();
-  const wording = {
-    trial: ['StoneFlow free trial', 'I’d like to request a free trial of StoneFlow.'],
-    demo: ['StoneFlow demo', 'I’d like to book a demo of StoneFlow.'],
-    pilot: ['StoneFlow founding-client pilot', 'I’d like to hear about the StoneFlow founding-client pilot.'],
-    question: ['StoneFlow product enquiry', 'I have a question about StoneFlow.'],
-  };
-
-  form.addEventListener('submit', event => {
+  const submit = form.querySelector('button[type=submit]');
+  const submitLabel = submit.querySelector('.button-label');
+  function showStatus(text, failed) {
+    status.replaceChildren(text);
+    status.classList.toggle('is-error', !!failed);
+    if (failed) {
+      const link = document.createElement('a');
+      link.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent('StoneFlow enquiry');
+      link.textContent = recipient;
+      status.append(' ', link, '.');
+    }
+  }
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    const data = new FormData(form);
-    const [subject, opening] = wording[intent.value] || wording.demo;
-    const message = data.get('message').trim();
-    const details = [
-      'Hello Pure Knight,', '',
-      opening, '',
-      `Name: ${data.get('name').trim()}`,
-      `Work email: ${data.get('email').trim()}`,
-      `Company: ${data.get('company').trim()}`,
-      `Plan interest: ${plan.selectedOptions[0].textContent}`,
-    ];
-    if (intent.value === 'trial') details.push('Billing preference: '+billing.selectedOptions[0].textContent);
-    if (message) details.push('', message);
-    prepared.value = details.join('\n');
-    document.querySelector('#email-fallback').hidden = false;
-    status.textContent = 'Your email is ready to send. You can also copy the message below.';
-    location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(prepared.value)}`;
-  });
-  document.querySelector('#copy-message').addEventListener('click', async () => {
+    if (submit.disabled) return;
+    const data = Object.fromEntries(new FormData(form));
+    submit.disabled = true;
+    submitLabel.textContent = 'Sending…';
+    showStatus('');
     try {
-      await navigator.clipboard.writeText(prepared.value);
-      status.textContent = `Message copied. Paste it into an email to ${recipient}.`;
-    } catch {
-      prepared.select();
-      status.textContent = `Copy the selected message and email it to ${recipient}.`;
+      const response = await fetch(enquiryOrigin + '/api/public/enquiry', {
+        method:'POST', credentials:'omit', headers:{'content-type':'application/json'},
+        body:JSON.stringify({...data, started, id:enquiryId}), signal:AbortSignal.timeout(20000),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.sent) throw Error(result.error || '');
+      form.dispatchEvent(new Event('enquiry-sent'));
+      const done = document.createElement('div');
+      done.className = 'enquiry-sent';
+      done.setAttribute('role', 'status');
+      done.tabIndex = -1;
+      const heading = document.createElement('h2');
+      heading.textContent = 'Thanks, ' + String(data.name).trim().split(/\s+/)[0] + '. It’s on its way.';
+      const note = document.createElement('p');
+      note.textContent = result.copySent
+        ? 'We’ve sent a copy to ' + data.email + '. We’ll reply to that address soon.'
+        : 'We’ve got your enquiry and will reply to ' + data.email + ' soon. Your copy didn’t send, so keep an eye out for our reply.';
+      done.append(heading, note);
+      form.replaceChildren(done);
+      done.focus();
+    } catch (error) {
+      submit.disabled = false;
+      submitLabel.textContent = 'Send enquiry';
+      showStatus((error.message && error.name !== 'TimeoutError' && error.name !== 'TypeError' ? error.message : 'Your enquiry couldn’t be sent just now.') + ' Try again, or email us at', true);
     }
   });
 }
@@ -273,3 +286,8 @@ if (story) {
   }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
   items.forEach(el => observer.observe(el));
 })();
+
+// These sections moved from the homepage to Features. Keep old links working.
+if (location.pathname === '/' && ['#estimating', '#product', '#revisions', '#workspace', '#project-filing'].includes(location.hash) && !document.querySelector(location.hash)) {
+  location.replace('/features/' + location.hash);
+}
