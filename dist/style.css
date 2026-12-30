@@ -852,3 +852,8 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 .home-trust .section-heading{margin-bottom:0}
 .home-trust .text-link{display:block;width:fit-content;margin-top:14px}
 [data-message-label]{font-weight:inherit}
+.maker{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:72px;align-items:center}
+.maker img{width:100%;height:auto;border-radius:20px}
+.maker h2{font-size:var(--display);line-height:.95;letter-spacing:-.055em;font-weight:600}
+.maker .lead{max-width:620px;margin-bottom:16px}
+@media(max-width:760px){.maker{grid-template-columns:minmax(0,1fr);gap:28px}.maker img{max-width:220px}.maker h2{font-size:clamp(40px,12vw,56px)}}
