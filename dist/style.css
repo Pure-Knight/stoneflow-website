@@ -166,7 +166,7 @@ em{font-style:normal;color:var(--verdigris-deep)}
 footer{background:var(--night);color:var(--on-dark)}
 footer .brand small{color:var(--on-dark-muted)}
 .footer-top{padding-block:52px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.footer-top>p{font-size:14px;color:var(--on-dark-muted);margin:0}.footer-top>div{display:flex;gap:24px;font-size:14px;font-weight:600}
+.footer-top>p{font-size:14px;color:var(--on-dark-muted);margin:0}.footer-top>div{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px;font-weight:600}
 .footer-top>div a,.footer-bottom a{transition:color .15s;white-space:nowrap}.footer-top>div a:hover,.footer-bottom a:hover{color:var(--verdigris)}
 .footer-bottom{padding-block:22px;border-top:1px solid var(--on-dark-line);display:flex;justify-content:space-between;font-size:13px;color:var(--on-dark-muted);gap:20px}
 
@@ -857,3 +857,6 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 .maker h2{font-size:var(--display);line-height:.95;letter-spacing:-.055em;font-weight:600}
 .maker .lead{max-width:620px;margin-bottom:16px}
 @media(max-width:760px){.maker{grid-template-columns:minmax(0,1fr);gap:28px}.maker img{max-width:220px}.maker h2{font-size:clamp(40px,12vw,56px)}}
+
+/* Keep the menu on one line on small laptops and tablets. */
+@media(min-width:861px) and (max-width:980px){.nav nav{gap:0;font-size:13px;white-space:nowrap}.nav nav>a:not(.button){padding:8px 7px}.nav-divider{margin:0 3px}.nav nav .button.small{padding:9px 13px;font-size:13px;gap:8px}}

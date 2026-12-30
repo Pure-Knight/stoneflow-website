@@ -18,3 +18,9 @@
 
 /analytics.js
   Cache-Control: public, max-age=2592000
+
+/drawings.css
+  Cache-Control: public, max-age=2592000
+
+/drawings.js
+  Cache-Control: public, max-age=2592000

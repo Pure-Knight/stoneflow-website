@@ -1,0 +1,62 @@
+/* StoneFlow Drawings page. The stand-alone product is orange; full StoneFlow stays teal. */
+.drawings{--verdigris:#f0913f;--verdigris-deep:#a84a0c;--verdigris-ink:#8f3f0a;--verdigris-soft:#fbeee3;--verdigris-line:#efc9a8}
+.drawings .button{box-shadow:0 8px 20px -8px rgba(168,74,12,.55)}
+.drawings .hero-band{background:radial-gradient(900px 580px at 83% 38%,rgba(240,145,63,.2),transparent 64%),linear-gradient(135deg,#10161e 17%,#1d2027 72%,#33261c 100%)}
+.drawings .hero-band .eyebrow.pill{background:#f0913f1a;border-color:#f0913f66;color:#f9cda6}
+.drawings .hero-band .eyebrow>span{box-shadow:0 0 0 4px rgba(240,145,63,.22)}
+.drawings :is(.hero-band,.closing) .button:hover{background:#f7ad6d;border-color:#f7ad6d}
+.drawings .closing{background:radial-gradient(620px 320px at 92% 120%,rgba(240,145,63,.32),transparent 65%),var(--night)}
+.drawings .closing .text-link{text-decoration-color:rgba(240,145,63,.5)}
+.drawings .dark{background:radial-gradient(800px 420px at 100% 0%,rgba(240,145,63,.14),transparent 60%),var(--night)}
+.drawings .dark .lead{color:var(--on-dark-muted)}
+.drawings .ticks li:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.5' fill='none' stroke='%238f3f0a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.drawings .dark .ticks li:before{background-color:#f3c79f}
+.drawings .checks h2{font-size:clamp(32px,3.2vw,46px)}
+.drawings h1+.lead{max-width:520px}
+
+.drawings-hero{position:relative;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;gap:56px;padding-block:72px 84px}
+.drawings-hero h1{font-size:clamp(38px,3.7vw,54px)}
+.sheet-paper{background:#fff;border-radius:6px;padding:6px;box-shadow:0 30px 70px #05080cb3}
+.sheet-crop{overflow:hidden}.sheet-crop svg{display:block;width:100%;height:auto}
+.sheet-controls{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;margin-top:18px;padding:16px 20px;border:1px solid var(--on-dark-line);border-radius:var(--radius);background:rgba(18,24,32,.6)}
+.sheet-controls[hidden]{display:none}
+.sheet-controls label{font-size:14px;color:var(--on-dark-muted)}
+.sheet-controls output{display:block;font:600 24px/1.2 var(--heading);color:#fff;min-width:118px;font-variant-numeric:tabular-nums}
+.sheet-controls input{width:100%;height:32px;accent-color:var(--verdigris);cursor:pointer}
+.sheet-controls p{grid-column:1/-1;margin:0;font-size:15px;color:var(--on-dark);font-variant-numeric:tabular-nums}
+.sheet-hint{margin:10px 2px 0;font-size:13px;color:var(--on-dark-muted)}
+.drawings-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:var(--night);box-shadow:var(--shadow-lg)}
+
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.way{background:#fff;border:1px solid var(--mist);border-top:4px solid #f0913f;border-radius:var(--radius);padding:24px 24px 18px;box-shadow:var(--shadow-sm)}
+.way-in{--verdigris-soft:#e7f3f1;border-top-color:#5cc0b5}
+.drawings .way-in .ticks li:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.5' fill='none' stroke='%231F6F6B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.way-shot{border:1px solid var(--mist);border-radius:9px;overflow:hidden}.way-shot img{width:100%;height:auto}
+.way h3{font:600 26px/1.2 var(--heading);margin:24px 0 8px}.way>p{color:var(--pewter);margin:0 0 18px}
+
+.stone-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+.stone-grid img{width:100%;height:auto;padding:14px;background:#e6eaed;border-radius:var(--radius)}
+.stone-grid h3{font-size:18px;margin:14px 0 2px}.stone-grid p{font-size:14px;line-height:1.5;color:var(--pewter);margin:0}
+.stone-more{align-self:start;border-top:2px solid var(--night);padding-top:4px}.stone-more p+p{margin-top:10px}.stone-more a{color:var(--verdigris-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+.checks{grid-template-columns:1.15fr 1fr}
+.checks-shot{background:#fff;border:1px solid var(--mist);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}.checks-shot img{width:100%;height:auto}
+.outputs{margin:0}.outputs div{padding:18px 0;border-top:1px solid var(--mist-2)}.outputs div:first-child{border-top:0;padding-top:0}
+.outputs dt{font:600 20px/1.3 var(--heading)}.outputs dd{margin:4px 0 0;color:var(--pewter)}
+.drawings .issue{align-items:start}
+
+@media(max-width:1000px){.drawings-hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:56px 64px}.stone-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.ways,.checks,.drawings .feature{grid-template-columns:minmax(0,1fr);gap:36px}.checks .checks-shot{order:2}}
+@media(max-width:700px){
+ .stone-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
+ /* The notes column is too small to read on a phone, so show the views and leave it off the edge. */
+ .sheet-crop svg{width:141%;max-width:none}
+ .checks-shot{padding:12px;overflow-x:auto}.checks-shot img{width:620px;max-width:none}
+ .way{padding:14px 14px 10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .is-drawing path:not([stroke-dasharray]){stroke-dasharray:1;stroke-dashoffset:1;animation:sheet-line .5s ease-out forwards;animation-delay:var(--at)}
+ .is-drawing :is(text,image,path[stroke-dasharray]){opacity:0;animation:sheet-ink .3s ease-out forwards;animation-delay:var(--at)}
+ @keyframes sheet-line{to{stroke-dashoffset:0}}
+ @keyframes sheet-ink{to{opacity:1}}
+}

@@ -1,6 +1,7 @@
 // Builds dist/ from content.mjs. The contact page is kept here.
 import {app, appHelp, arrow, emailSetup, plans, supportEmail, writeSite} from './content.mjs';
 import {emailGuide} from './email-guide.mjs';
+import {drawings} from './drawings.mjs';
 
 const contact = `<section class="contact-entry"><div class="wrap contact-layout">
  <header class="contact-intro">
@@ -49,6 +50,6 @@ const contact = `<section class="contact-entry"><div class="wrap contact-layout"
 </div></section>
 <section class="wrap contact-bottom" id="privacy"><h2>How we handle your enquiry.</h2><p>When you send the form, our email provider delivers your enquiry to Pure Knight Limited and a copy to you. We use your details only to respond to it. To ask about access, correction or deletion of enquiry information, email support@pureknight.co.uk. Hosting providers may process technical request data to serve and protect the website.</p><h3 id="analytics">Website analytics</h3><p>If you allow analytics cookies, Pure Knight Limited uses Google Analytics to understand visits to the StoneFlow marketing site and interactions such as free trial links, email links and sent enquiries. We remember your choice for six months. You can change it at any time using Cookie settings in the footer. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this information</a>.</p></section>`;
 
-await writeSite(contact, emailGuide);
+await writeSite(contact, emailGuide, drawings);
 console.log('Built the StoneFlow marketing site.');
 
