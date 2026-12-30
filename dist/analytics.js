@@ -143,8 +143,8 @@
     }
   });
 
-  document.querySelector('#enquiry-form')?.addEventListener('submit', () => {
-    record('enquiry_email_open');
+  document.querySelector('#enquiry-form')?.addEventListener('enquiry-sent', () => {
+    record('enquiry_sent');
   });
 
   window.addEventListener('storage', event => {
