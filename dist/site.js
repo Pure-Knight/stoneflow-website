@@ -158,6 +158,7 @@ if (form) {
   if ([...plan.options].some(option => option.value === params.get('plan'))) plan.value = params.get('plan');
   if ([...intent.options].some(option => option.value === params.get('intent'))) intent.value = params.get('intent');
   if (params.get('billing_interval') === 'year') billing.value = 'year';
+  if (params.get('about') === 'drawings') form.elements.message.value = 'I’m interested in StoneFlow Drawings.\n';
   function describeEnquiry() {
     const requestedTrial = intent.value === 'trial';
     billingField.hidden = !requestedTrial;
