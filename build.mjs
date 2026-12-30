@@ -6,6 +6,7 @@ const contact = `<section class="contact-entry"><div class="wrap contact-layout"
  <header class="contact-intro">
   <p class="eyebrow">Talk to Pure Knight</p><h1>Contact<br><em>StoneFlow.</em></h1>
   <p class="lead">Book a 20-minute demo and we’ll work through one of your own drawings. Or ask us a question about StoneFlow.</p>
+  <p><a class="text-link" href="tel:+441282901909">01282 901 909</a></p>
   <a class="text-link" href="mailto:support@pureknight.co.uk?subject=StoneFlow%20enquiry">support@pureknight.co.uk ${arrow}</a>
  </header>
  <div class="contact-form">
