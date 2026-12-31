@@ -37,7 +37,7 @@ if (dialog) {
 const frequency = document.querySelector('#billing-frequency');
 const annualSelected = () => frequency?.querySelector('input:checked')?.value === 'year';
 const trialButtons = [...document.querySelectorAll('[data-trial-cta]')];
-if (trialButtons.length) {
+if (trialButtons.length || document.querySelector('[data-drawing-prices]')) {
   const pounds = new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP', maximumFractionDigits:0});
   const withPence = new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP'});
   const money = pence => (pence % 100 ? withPence : pounds).format(pence / 100);
@@ -91,6 +91,39 @@ if (trialButtons.length) {
         : `${money(plan.annual_pence)} per year paid upfront · excluding VAT`;
     }
   }
+  // StoneFlow Drawings appears only while its packages are on sale.
+  function renderDrawings(drawings) {
+    const section = document.querySelector('[data-drawing-prices]');
+    const credit = drawings?.credit_pack;
+    if (!section || !Array.isArray(drawings?.packages) || !drawings.packages.length || !cents(credit?.price_pence) || !cents(credit?.drawings)) return;
+    if (!drawings.packages.every(pack => /^drawings_\d+$/.test(pack.key) && typeof pack.name === 'string' && cents(pack.drawings) && cents(pack.addon_pence) && cents(pack.alone_pence))) return;
+    const open = !preview && catalogue.signup_open === true;
+    section.querySelector('[data-drawing-packages]').replaceChildren(...drawings.packages.map((pack, index) => {
+      const card = section.querySelector('[data-drawing-package]').content.cloneNode(true).firstElementChild;
+      const destination = open ? new URL('/signup', catalogueOrigin) : new URL('/contact/', location.origin);
+      if (open) destination.searchParams.set('plan', pack.key);
+      else {
+        destination.searchParams.set('intent', 'question');
+        destination.searchParams.set('about', 'drawings');
+        destination.hash = 'enquiry-form';
+      }
+      card.classList.toggle('featured', index === 1);
+      card.querySelector('.plan-name').textContent = pack.name;
+      card.querySelector('.price span').textContent = money(pack.alone_pence);
+      card.querySelector('.plan-meta').textContent = 'On its own · ' + money(pack.addon_pence) + ' a month with a StoneFlow plan';
+      card.querySelector('.plan-desc').textContent = pack.drawings + ' drawings a month, with every builder, drawing packs and customer approval.';
+      const button = card.querySelector('.button');
+      button.classList.toggle('outline', index !== 1);
+      button.href = destination.href;
+      button.querySelector('.button-label').textContent = open ? 'Start a free trial' : 'Ask about a trial';
+      button.setAttribute('aria-label', button.textContent.trim() + ' of ' + pack.name);
+      return card;
+    }));
+    section.querySelector('[data-drawing-credit]').textContent = 'Add ' + credit.drawings + ' more drawings for ' + money(credit.price_pence) + '. They are used after your monthly drawings and never expire.';
+    section.hidden = false;
+    for (const item of document.querySelectorAll('[data-drawings-soon]')) item.hidden = true;
+    for (const item of document.querySelectorAll('[data-drawings-open]')) item.hidden = false;
+  }
   async function loadCatalogue() {
     try {
       const response = await fetch(catalogueOrigin + '/api/public/pricing', {credentials:'omit', signal:AbortSignal.timeout(5000)});
@@ -100,6 +133,7 @@ if (trialButtons.length) {
       if (!cards.every(card => data.plans.some(plan => plan.key === card.dataset.cataloguePlan && typeof plan.name === 'string' &&
         cents(plan.monthly_pence) && cents(plan.annual_pence) && cents(plan.ai_enquiries ?? 0)))) throw Error('Invalid plan pricing');
       catalogue = data;
+      renderDrawings(data.drawings);
       if (frequency) frequency.disabled = false;
       renderPricing();
       if (!frequency) return;

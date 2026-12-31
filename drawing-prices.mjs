@@ -1,0 +1,7 @@
+// StoneFlow Drawings packages. The names, sizes and prices come from StoneFlow's own catalogue when the page opens,
+// so nothing is typed here, and the section stays hidden until the packages are on sale.
+export const drawingPrices = arrow => `<section class="wrap section drawing-prices" id="drawings-pricing" aria-labelledby="drawing-prices-title" data-drawing-prices hidden><div class="section-heading"><h2 id="drawing-prices-title">StoneFlow Drawings,<br><em>by the drawing.</em></h2><p>Buy it on its own, or add it to a StoneFlow plan for less. Prices are monthly, excluding VAT, with a 14-day free trial either way.</p></div>
+ <div class="plans" data-drawing-packages></div>
+ <template data-drawing-package><article class="plan"><div class="plan-heading"><h3 class="plan-name"></h3></div><p class="price"><span></span> / month</p><p class="plan-meta"></p><p class="plan-desc"></p><a class="button outline"><span class="button-label"></span> ${arrow}</a></article></template>
+ <div class="drawing-counts"><div><h3>What counts as one drawing</h3><ul class="ticks"><li>A whole bay, surround, gable, wall run or flight of steps</li><li>One stone in several lengths on the same sheet</li><li>It counts once, when you first issue it. Revisions are free</li></ul></div>
+ <div><h3>Need more in a busy month?</h3><p data-drawing-credit></p><p>Already use StoneFlow? An administrator can start the free trial in Settings › Subscription &amp; billing. It has its own monthly bill, so you can change or cancel it without touching your plan.</p></div></div></section>`;
