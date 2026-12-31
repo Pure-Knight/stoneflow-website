@@ -37,7 +37,38 @@
 .stone-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
 .stone-grid img{width:100%;height:auto;padding:14px;background:#e6eaed;border-radius:var(--radius)}
 .stone-grid h3{font-size:18px;margin:14px 0 2px}.stone-grid p{font-size:14px;line-height:1.5;color:var(--pewter);margin:0}
-.stone-more{grid-column:span 2;align-self:start;border-top:2px solid var(--night);padding-top:4px}.stone-more p+p{margin-top:10px}.stone-more a{color:var(--verdigris-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.stone-more{margin:36px 0 0;color:var(--pewter)}.stone-more a{color:var(--verdigris-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* Builders. Every one is in the page; drawings.js turns them into tabs. */
+.builder-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.builder-tabs button,.shapes button{font:600 15px/1.2 var(--body,inherit);min-height:44px;padding:10px 18px;border:1px solid var(--mist);border-radius:999px;background:#fff;color:var(--night);cursor:pointer}
+.builder-tabs button:hover,.shapes button:hover{border-color:#a84a0c}
+.builder-tabs button:focus-visible,.shapes button:focus-visible{border-radius:999px}
+.builder-tabs button[aria-selected=true]{background:var(--night);border-color:var(--night);color:#fff}
+.builder{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px;align-items:start}.builder[hidden]{display:none}
+.builder+.builder{margin-top:72px}.builders.is-tabbed .builder{margin-top:0}
+.builder-paper{border:1px solid var(--mist);border-radius:6px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.builder-paper img,.style-grid img,.quote-steps img{display:block;width:100%;height:auto}
+.shapes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.shapes[hidden]{display:none}.shapes button{font-size:14px;padding:8px 14px}
+.shapes button[aria-pressed=true]{background:#fbeee3;border-color:#a84a0c;color:#8f3f0a}
+.builder-copy h3{font:600 28px/1.2 var(--heading);margin:0 0 10px}.builder-copy>p{color:var(--pewter);margin:0 0 16px}
+.choices{margin:22px 0 0;border-top:1px solid var(--mist)}.choices div{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--mist);font-size:15px;line-height:1.45}
+.choices dt{font-weight:600}.choices dd{margin:0;color:var(--pewter)}
+
+/* The quotation is part of full StoneFlow, so this section is teal. */
+.drawings .schedule{background:radial-gradient(800px 420px at 100% 0%,rgba(92,192,181,.16),transparent 60%),var(--night)}
+.schedule .section-heading em{color:#5cc0b5}.schedule .section-heading p{color:var(--on-dark-muted)}
+.quote-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.35fr 1fr;gap:44px 32px;align-items:start}
+.quote-steps .way-shot,.quote-dialog{border:1px solid var(--on-dark-line);border-radius:12px;overflow:hidden;background:#fff}
+.quote-steps h3,.quote-more h3{font:600 21px/1.3 var(--heading);color:#fff;margin:18px 0 6px}.quote-steps p,.quote-more p{margin:0;color:var(--on-dark-muted)}
+.quote-more{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:52px;padding-top:12px;border-top:1px solid var(--on-dark-line)}
+.schedule .small-print{margin:32px 0 0;color:var(--on-dark-muted)}
+
+.option-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin:0}.option-grid div{padding:20px 0;border-top:1px solid var(--mist)}
+.option-grid dt{font:600 19px/1.3 var(--heading)}.option-grid dd{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--pewter)}
+.style-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px}
+.style-grid .drawing-sheet-button{border:1px solid var(--mist);border-radius:6px;overflow:hidden}.style-grid h3{font-size:17px;margin:12px 0 0}
+.drawing-sheet-button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
 
 .checks{grid-template-columns:1.15fr 1fr}
 .checks-shot{background:#fff;border:1px solid var(--mist);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}.checks-shot img{width:100%;height:auto}
@@ -46,11 +77,14 @@
 .drawings .issue{align-items:start}
 
 @media(max-width:1000px){.drawings-hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:56px 64px}.stone-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:860px){.ways,.checks,.drawings .feature{grid-template-columns:minmax(0,1fr);gap:36px}.checks .checks-shot{order:2}}
+@media(max-width:1000px){.option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.builder,.quote-steps,.quote-more{grid-template-columns:minmax(0,1fr)}.quote-more{gap:12px}.ways,.checks,.drawings .feature{grid-template-columns:minmax(0,1fr);gap:36px}.checks .checks-shot{order:2}}
 @media(max-width:700px){
  .stone-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
  /* The notes column is too small to read on a phone, so show the views and leave it off the edge. */
  .sheet-crop svg{width:141%;max-width:none}
+ .option-grid{grid-template-columns:minmax(0,1fr)}.option-grid div{padding:16px 0}.style-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+ .builder-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:4px 20px;scrollbar-width:none}.builder-tabs button{flex:none}
  .checks-shot{padding:12px;overflow-x:auto}.checks-shot img{width:620px;max-width:none}
  .way{padding:14px 14px 10px}
 }
