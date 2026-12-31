@@ -94,3 +94,4 @@
  @keyframes sheet-line{to{stroke-dashoffset:0}}
  @keyframes sheet-ink{to{opacity:1}}
 }
+#approval .checks-shot img{width:100%;max-width:100%;height:auto}
