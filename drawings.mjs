@@ -80,8 +80,8 @@ export const drawings = `<div class="drawings"><section class="hero-band"><div c
  </div>
 </div></section>
 
-<section class="wrap section drawings-film" id="demo" aria-labelledby="demo-title"><div class="section-heading"><h2 id="demo-title">A cill, then a bay,<br><em>in 35 seconds.</em></h2><p>Screens from StoneFlow Drawings with an example company. There is no sound, and captions are on the picture.</p></div>
- <video controls muted playsinline preload="none" width="1600" height="900" poster="/assets/drawings-demo-poster.webp" aria-label="Demo of StoneFlow Drawings. A cill is drawn from its opening width, split into two units, then a bay window is checked and drawn."><source src="/assets/drawings-demo.mp4" type="video/mp4"><a href="/assets/drawings-demo.mp4">Download the demo video</a></video>
+<section class="wrap section drawings-film" id="demo" aria-labelledby="demo-title"><div class="section-heading"><h2 id="demo-title">Drawn and priced<br><em>in 54 seconds.</em></h2><p>Drawing inside a StoneFlow quotation, with an example company. There is no sound, and captions are on the picture.</p></div>
+ <video controls muted playsinline preload="none" width="1600" height="900" poster="/assets/drawings-demo-poster.webp" aria-label="Demo of StoneFlow Drawings inside a quotation. A bay, a window surround, a gable and a flight of steps are drawn. Then a run of copings is drawn, added to the quotation as priced lines, and changed when the wall gets longer."><source src="/assets/drawings-demo.mp4" type="video/mp4"><a href="/assets/drawings-demo.mp4">Download the demo video</a></video>
 </section>
 
 <section class="workflow section" id="builders" aria-labelledby="builders-title"><div class="wrap"><div class="section-heading"><h2 id="builders-title">Type the sizes.<br><em>Draw the set.</em></h2><p>Each builder works out every stone. You get a layout with a schedule, then a sheet for each different stone.</p></div>
