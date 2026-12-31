@@ -2,6 +2,7 @@
 import {mkdir, writeFile} from 'node:fs/promises';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {drawingPrices} from './drawing-prices.mjs';
 
 export const origin = 'https://stoneflow.pureknight.co.uk';
 export const app = 'https://stoneflowapp.pureknight.co.uk/';
@@ -403,6 +404,7 @@ const pricing = `<section class="page-heading wrap centered"><p class="eyebrow">
  <li><h3>Sign-in help</h3><p>Locked out? Email us with your company and sign-in email and we’ll get you back in.</p></li>
 </ul></section>
 
+${drawingPrices(arrow)}
 <section class="wrap section ai-pricing" aria-labelledby="ai-heading"><div><p class="eyebrow">AI ENQUIRY IMPORT</p><h2 id="ai-heading">AI on every plan, with credit when you need more.</h2><p>Every plan includes AI enquiry import. Large scanned drawing packs use more than a short email. Administrators are emailed at 80% of the allowance.</p><p>Above the allowance, scans and photos are read with a standard model. From 120%, new enquiries are drafted without AI until the next month, unless you have credit.</p><p class="small-print">See the monthly allowances in the comparison below.</p></div><div class="packs"><h3>AI credit packs</h3><p>Buy credit on any plan, at any time. A company administrator buys packs in StoneFlow under Settings › Subscription & billing › Workspace usage, and pays online. Credit is used only after the monthly allowance and never expires. VAT is added at checkout.</p><table data-credit-packs hidden><thead><tr><th scope="col">Pack price</th><th scope="col">Extra AI-read enquiries</th></tr></thead><tbody></tbody></table></div></section>
 
 <section class="wrap section compare" id="features"><div class="section-heading"><h2>Every feature, by plan.</h2><p>Production, QC, stock, labels and despatch are Business modules you can enable as needed. If you move to a smaller plan, records from features it doesn’t include stay available to view and export.</p></div><nav class="feature-nav" aria-label="Feature categories">${[...groups, {id:'allowances', title:'Monthly allowances'}].map(group => `<a href="#g-${group.id}">${group.title}</a>`).join('')}</nav><div class="feature-groups">${groups.map(group => groupTable(group.id, group.title, group.rows, group.optional ? tag('Optional module') : '')).join('')}${groupTable('allowances', 'Monthly allowances', allowances)}</div></section>

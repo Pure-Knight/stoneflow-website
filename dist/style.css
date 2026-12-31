@@ -860,3 +860,5 @@ main:has(.pricing-section)>.page-heading h1{font-size:var(--display);line-height
 
 /* Keep the menu on one line on small laptops and tablets. */
 @media(min-width:861px) and (max-width:980px){.nav nav{gap:0;font-size:13px;white-space:nowrap}.nav nav>a:not(.button){padding:8px 7px}.nav-divider{margin:0 3px}.nav nav .button.small{padding:9px 13px;font-size:13px;gap:8px}}
+.drawing-counts{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px}.drawing-counts h3{margin-bottom:12px}.drawing-counts p{color:var(--pewter);font-size:16px}
+@media(max-width:760px){.drawing-counts{grid-template-columns:1fr;gap:24px}}

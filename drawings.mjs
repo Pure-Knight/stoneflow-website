@@ -2,6 +2,7 @@
 // so none of the tool's own code is on this public site.
 import {readFileSync} from 'node:fs';
 import {arrow, demo, shot, tick} from './content.mjs';
+import {drawingPrices} from './drawing-prices.mjs';
 
 const interest = '/contact/?intent=question&about=drawings';
 const firstSheet = readFileSync('drawings-sheet.svg.txt', 'utf8').trim();
@@ -132,4 +133,6 @@ export const drawings = `<div class="drawings"><section class="hero-band"><div c
  <div class="feature issue"><div class="way-shot">${shot('drawings-pack', 'drawing pack', 'A drawing pack for Larkfield Rise with six drawings in order')}</div>
  <dl class="outputs"><div><dt>PDF</dt><dd>Sheets from A4 to A1 with your logo, notes, revisions and approval boxes.</dd></div><div><dt>DXF</dt><dd>Views at full size for CAD, with the title sheet already laid out.</dd></div><div><dt>Drawing packs</dt><dd>One PDF for the job, with a cover, a register and a unit schedule. Send it for approval by link.</dd></div><div><dt>Standard products</dt><dd>Save a drawing to your library and use it on the next job.</dd></div></dl></div></div></section>
 
-<section class="closing wrap"><div><h2>Want to try it on your own stone?</h2><p>StoneFlow Drawings is still being tested. Tell us what you make and we’ll let you know when it opens.</p></div><div>${register}<a class="text-link" href="${demo}">Book a StoneFlow demo</a></div></section></div>`;
+${drawingPrices(arrow)}
+
+<section class="closing wrap"><div><h2>Want to try it on your own stone?</h2><p data-drawings-soon>StoneFlow Drawings is still being tested. Tell us what you make and we’ll let you know when it opens.</p><p data-drawings-open hidden>Start a free trial from the prices above, or tell us what you make and we’ll show you how it would be drawn.</p></div><div>${register}<a class="text-link" href="${demo}">Book a StoneFlow demo</a></div></section></div>`;
